@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Симулятор размещения градирни | Cooling Consult</title>
-<meta name="description" content="Симулятор размещения градирни в разделе «Проектирование ВОЦ/ХЦ» находится в разработке. Уже доступны схемы и перечень исходных данных для проверки площадки.">
-<meta name="robots" content="noindex, follow">
+<meta name="description" content="Инженерная 3D-модель площадки с десятью градирнями, линиями всаса, траекториями влажного воздуха и капель. Проверка рециркуляции и расстояний по СП 18.13330.2019.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html">
 <meta property="og:title" content="Симулятор размещения градирни | Cooling Consult">
-<meta property="og:description" content="Симулятор размещения градирни в разделе «Проектирование ВОЦ/ХЦ» находится в разработке. Уже доступны схемы и перечень исходных данных для проверки площадки.">
+<meta property="og:description" content="Инженерная 3D-модель площадки с десятью градирнями, линиями всаса, траекториями влажного воздуха и капель. Проверка рециркуляции и расстояний по СП 18.13330.2019.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html">
 <meta property="og:image" content="https://www.cooling-consalt.ru/assets/img/cooling-consult-cover-20261116.jpg">
@@ -25,8 +25,8 @@
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html","url":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html","name":"Симулятор размещения градирни","inLanguage":"ru-RU","description":"Симулятор размещения градирни в разделе «Проектирование ВОЦ/ХЦ» находится в разработке. Уже доступны схемы и перечень исходных данных для проверки площадки.","isPartOf":{"@id":"https://www.cooling-consalt.ru/engineering/design/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Инженерный центр","item":"https://www.cooling-consalt.ru/inzhenernyy-tsentr.html"},{"@type":"ListItem","position":3,"name":"Проектирование ВОЦ/ХЦ","item":"https://www.cooling-consalt.ru/engineering/design/"},{"@type":"ListItem","position":4,"name":"Симулятор размещения градирни","item":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html"}]}]}</script>
-<link rel="stylesheet" href="/assets/css/gradirni-articles.css?v=20261126">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html","url":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html","name":"Симулятор размещения градирни","inLanguage":"ru-RU","description":"Инженерная 3D-модель площадки с десятью градирнями, линиями всаса, траекториями влажного воздуха и капель. Проверка рециркуляции и расстояний по СП 18.13330.2019.","isPartOf":{"@id":"https://www.cooling-consalt.ru/engineering/design/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Инженерный центр","item":"https://www.cooling-consalt.ru/inzhenernyy-tsentr.html"},{"@type":"ListItem","position":3,"name":"Проектирование ВОЦ/ХЦ","item":"https://www.cooling-consalt.ru/engineering/design/"},{"@type":"ListItem","position":4,"name":"Симулятор размещения градирни","item":"https://www.cooling-consalt.ru/engineering/design/cooling-tower-layout.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/cooling-tower-layout.css?v=20261130-layout">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -98,13 +98,105 @@
   </nav>
 </header>
 
-<main id="main"><section class="page-hero eng-hero gridbg sec" aria-labelledby="h1"><div class="wrap"><div class="page-hero__main">
-<nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/inzhenernyy-tsentr.html">Инженерный центр</a></li><li><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></li><li><span aria-current="page">Симулятор размещения градирни</span></li></ol></nav><h1 class="h1--long" id="h1">Симулятор размещения градирни</h1><p class="lead">Симулятор в разработке. Пока можно проверить компоновку по схемам для трёх случаев — у стены, за экраном и в группе градирен.</p>
-</div></div></section><div class="eng-content"><div class="wrap"><div class="prose tower-copy"><h2>Что подготовить для проверки площадки</h2><p>План с размерами и ориентацией по сторонам света, разрез с отметками стен и парапетов, положение воздухозаборов, а также габаритный чертёж градирни. Для оценки влияния ветра пригодится роза ветров за период работы установки.</p>
+<main id="main" class="ct-app">
+  <div class="ct-wrap">
+    <nav class="ct-crumbs" aria-label="Хлебные крошки"><a href="/inzhenernyy-tsentr.html">Инженерный центр</a><span>›</span><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a><span>›</span><span>Градирни</span></nav>
+    <div class="ct-heading"><div><h1>Симулятор размещения градирни</h1><p>Разместите градирни на плане и проверьте перенос влаги, воздухозабор и проходы обслуживания.</p></div>
+      <a class="ct-btn" href="#ct-method" id="method-link"><i data-icon="book"></i> Методика</a>
+    </div>
+    <div class="ct-board">
+      <section class="ct-visual" aria-label="Модель площадки">
+        <div class="ct-canvas-head"><div class="ct-scene-title"><i data-icon="layers"></i><h2>Площадка</h2><span id="object-count"></span></div>
+          <div class="ct-seg view-mode" role="group" aria-label="Вид площадки"><button type="button" id="view-3d" aria-pressed="true"><i data-icon="cube"></i>3D</button><button type="button" id="view-plan" aria-pressed="false"><i data-icon="plan"></i>План</button></div></div>
+        <div class="ct-stage" id="ct-stage">
+          <canvas class="scene" tabindex="0" aria-label="Трёхмерная площадка с градирней и шлейфом"></canvas>
+          <div class="ct-wind-pill" id="wind-pill"><i data-icon="wind"></i><span id="wind-badge"></span></div>
+          <div class="ct-stage-tools">
+            <button type="button" data-cam="focus" title="Приблизить градирню" aria-label="Приблизить градирню"><i data-icon="focus"></i></button>
+            <button type="button" data-cam="fit" title="Показать всю площадку" aria-label="Показать всю площадку"><i data-icon="fit"></i></button>
+            <span></span><button type="button" data-cam="plus" title="Приблизить" aria-label="Приблизить"><i data-icon="plus"></i></button><button type="button" data-cam="minus" title="Отдалить" aria-label="Отдалить"><i data-icon="minus"></i></button>
+          </div>
+          <div id="ct-dim-labels" aria-hidden="true"></div>
+          <div id="geometry-hint" class="ct-geometry-hint" role="status" hidden>Центр выброса попал внутрь здания. Измените расположение или высоту.</div>
+          <div id="move-hint" class="ct-move" hidden><span>Укажите новое положение на плане</span><button type="button" id="cancel-move">Отмена</button></div>
+          <div class="ct-scale" aria-hidden="true"><span id="scale-text"></span><b id="scale-bar"></b></div>
+          <div class="ct-compass" title="Направление на север"><span>С</span><svg id="compass-arrow" viewBox="0 0 28 30" aria-hidden="true"><path d="M14 2 20 23 14 19Z" fill="#217367"/><path d="M14 2 8 23 14 19Z" fill="#9cbbb2"/><circle cx="14" cy="19" r="2.1" fill="#22463d"/></svg></div>
+        </div>
+        <div class="ct-scene-foot"><button type="button" id="pause"><i data-icon="pause"></i><span>Пауза</span></button><button type="button" id="scene-alert" data-action="show-issues" hidden></button><span class="ct-orbit-hint" id="orbit-hint">Тяните для поворота · колесо для масштаба</span>
+          <div><button type="button" class="ct-icon-only" aria-label="Показать или скрыть сетку" title="Сетка 1 × 1 м, утолщение через 5 м" id="grid-toggle" aria-pressed="true"><i data-icon="grid"></i><span class="ct-grid-step">1 × 1 м</span></button><button type="button" class="ct-icon-only" aria-label="Показать или скрыть марки ГР" title="Марки ГР" id="label-toggle" aria-pressed="true"><i data-icon="label"></i></button></div></div>
+        <div class="ct-layers" aria-label="Слои инженерной схемы">
+          <button type="button" data-layer="plume" aria-pressed="true"><b class="lg flow"></b>Стрелки выброса</button>
+          <button type="button" data-layer="intake" aria-pressed="true"><b class="lg inlet"></b>Всас</button>
+          <button type="button" data-layer="drift" aria-pressed="true"><b class="lg drops"></b>Капли</button>
+          <button type="button" data-layer="field" aria-pressed="true"><b class="lg footprint"></b>Проекция шлейфа</button>
+          <button type="button" data-layer="service" aria-pressed="true"><b class="lg service"></b>Обслуживание</button>
+          <button type="button" data-layer="pad" aria-pressed="true"><b class="lg pad"></b>Площадки</button>
+          <button type="button" data-layer="risks" aria-pressed="true"><b class="lg risk"></b>Контакт и риски</button>
+          <button type="button" data-layer="gaps" aria-pressed="true"><b class="lg dim"></b>Размеры, мм</button>
+          <button type="button" data-layer="mist" aria-pressed="true"><b class="lg mist"></b>Пар</button>
+          <button type="button" data-layer="traces" aria-pressed="true"><b class="lg wet"></b>Следы влаги</button>
+        </div>
+        <div class="ct-stats" aria-label="Текущие параметры">
+          <div><span><i data-icon="heat"></i>Тепловая нагрузка</span><strong id="stat-heat"></strong></div>
+          <div><span><i data-icon="drop"></i>Испарение, оценка</span><strong id="stat-evap"></strong></div>
+          <div><span><i data-icon="height"></i>Отметка выброса</span><strong id="stat-height"></strong></div>
+          <div><span><i data-icon="mist"></i>Объём шлейфа</span><strong id="stat-intensity"></strong></div>
+        </div>
+      </section>
+      <section class="ct-controls" aria-label="Параметры симуляции">
+        <div class="ct-controls-title"><i data-icon="sliders"></i><h2>Настройки</h2></div>
+        <div class="ct-tabs" role="tablist" aria-label="Разделы настроек">
+          <button role="tab" type="button" data-tab="tower" id="tab-tower" aria-selected="true" aria-controls="panel-tower">Градирня</button>
+          <button role="tab" type="button" data-tab="objects" id="tab-objects" aria-selected="false" aria-controls="panel-objects">Объекты</button>
+          <button role="tab" type="button" data-tab="pads" id="tab-pads" aria-selected="false" aria-controls="panel-pads">Площадки</button>
+          <button role="tab" type="button" data-tab="wind" id="tab-wind" aria-selected="false" aria-controls="panel-wind">Ветер</button>
+          <button role="tab" type="button" data-tab="load" id="tab-load" aria-selected="false" aria-controls="panel-load">Режим</button>
+        </div>
+        <div class="ct-pane-scroll">
+          <div id="panel-tower" role="tabpanel" aria-labelledby="tab-tower" class="ct-pane"></div>
+          <div id="panel-objects" role="tabpanel" aria-labelledby="tab-objects" class="ct-pane" hidden></div>
+          <div id="panel-pads" role="tabpanel" aria-labelledby="tab-pads" class="ct-pane" hidden></div>
+          <div id="panel-wind" role="tabpanel" aria-labelledby="tab-wind" class="ct-pane" hidden></div>
+          <div id="panel-load" role="tabpanel" aria-labelledby="tab-load" class="ct-pane" hidden></div>
+        </div>
+      </section>
+    </div>
+    <p id="ct-message" class="ct-status" role="status" aria-live="polite"></p>
+    <section class="ct-report" aria-labelledby="report-title">
+      <header><div><h2 id="report-title">Проверка компоновки</h2><p id="report-scope"></p></div><div class="ct-btn-row"><button type="button" class="ct-small-btn" data-action="demo">Пример у высокой стены</button><button type="button" class="ct-small-btn" data-action="demo-pad">Свободная площадка 12 × 8 м</button></div></header>
+      <div class="ct-verdict" id="report-overview" aria-live="polite"></div>
+      <div id="findings" class="ct-findings"></div>
+      <details class="ct-subdetails" id="fits"><summary>Размещение на площадке и кровле <span id="fit-count"></span></summary><p class="ct-results-note">Для каждой градирни показан наименьший запас до края. Жёлтые размеры на сцене относятся к выбранной градирне.</p><div class="ct-table-wrap"><table class="ct-table"><thead><tr><th>Градирня</th><th>Граница</th><th>Корпус</th><th>Опора</th><th>Проходы</th><th>Результат</th></tr></thead><tbody id="fits-body"></tbody></table></div>
+        <details class="ct-subdetails"><summary>Размеры и занятость проходов</summary><div class="ct-table-wrap"><table class="ct-table"><thead><tr><th>Градирня</th><th>Сторона</th><th>Размеры прохода</th><th>Результат</th></tr></thead><tbody id="services-body"></tbody></table></div></details></details>
+      <details class="ct-subdetails" id="distances" open><summary>Расстояния в свету и основания проверки <span id="rule-count"></span></summary>
+      <div class="ct-table-wrap"><table class="ct-table"><thead><tr><th>От градирни</th><th>До объекта</th><th>В свету</th><th>Минимум</th><th>Статус и основание</th></tr></thead><tbody id="rules-body"></tbody></table></div></details>
+      <details class="ct-subdetails" id="section-view"><summary>Вертикальный профиль шлейфа</summary><div id="section-plot"></div><p class="ct-results-note">Траектории показаны в проекции на вертикальную плоскость вдоль ветра. Серым выделены объекты в сечении через активную градирню. Контакт определяется в 3D.</p></details>
+      <details class="ct-subdetails"><summary>Координаты попадания капель</summary><p class="ct-results-note" id="probe-info"></p><div class="ct-table-wrap"><table class="ct-table"><thead><tr><th>Диаметр</th><th>Результат пробы</th><th>X · восток, мм</th><th>Y · север, мм</th><th>Z · высота, мм</th></tr></thead><tbody id="probes"></tbody></table></div></details>
+      <p class="ct-results-note" id="drop-summary"></p>
+    </section>
+    <details class="ct-method" id="ct-method"><summary><i data-icon="book"></i>Методика и источники<span class="ct-open-mark">+</span></summary>
+      <div class="ct-method-body">
+        <section><h3>Как читать план</h3><p>Ячейка сетки равна 1 × 1 м. Утолщённые линии идут через 5 м. Координата X возрастает на восток, Y — на север. Размерные линии даны в миллиметрах. При выборе объекта видны его габариты. Зазоры измеряются от наружных граней. В 3D высота нанесена вертикальной размерной линией, в плане — обозначением H.</p><p>Светло-красное поле на земле показывает проекцию влажного шлейфа. Он может пройти над дорогой. Насыщенное красное пятно на фасаде, крыше или покрытии указывает на расчётный контакт. У каждого отдельного шлейфа свой контур до момента слияния потоков.</p></section>
+        <section><h3>Границы и обслуживание</h3><p>У площадки есть собственные длина, ширина, координаты и поворот. Для кровли границей служит контур выбранного здания. Жёлтые зоны обслуживания соседних градирен могут накладываться. Корпус можно разместить в зоне соседней градирни, если он не пересекает оборудование или другие объекты. Занятую часть прохода симулятор отмечает в отчёте.</p><p>Начальные проходы составляют 2 000 мм спереди и по 800 мм с трёх остальных сторон. Эти проектные значения меняются для каждой градирни по её паспорту. В проходах проверяются препятствия в пределах 2 000 мм по высоте. Настил и ограждения для обслуживания на раме проектируются отдельно.</p></section>
+        <section><h3>Ветер, влажный выброс и туман</h3><p>Азимут задаёт, откуда приходит ветер. Роза последовательно переключает восемь румбов и штиль с заданной повторяемостью. Каждый румб проверяется отдельно. В расчёте 17 траекторий с вовлечением наружного воздуха, затуханием скорости выброса и приближённым обтеканием зданий. Ширина оболочки увеличивается по пути движения.</p>
+        <p>Бирюзовые стрелки показывают перенос влажного воздуха, в том числе за границей видимости тумана. В режиме «Наглядный перенос влаги» белое облако усилено вдоль расчётных траекторий, в том числе на спуске вдоль стены и на возврате во всас. Режим «Туман по насыщению» показывает только участки, где модель смешения предсказывает конденсацию. Оба режима доступны во вкладке «Режим». Влагосодержание и энтальпию смешиваем при 101,3 кПа. Наружные температуру, влажность и температуру выброса задают в настройках.</p><p><a href="https://handbook.ashrae.org/handbooks/s20/SI/S20_Ch40/S20_ch40_si.aspx" target="_blank" rel="noopener">ASHRAE Handbook, глава Cooling Towers</a></p></section>
+        <section><h3>Где выпадают капли</h3><p>Молекулярный пар перемещается с воздухом. На покрытии могут оказаться капли уноса. Янтарные линии показывают пробы 100, 200, 400 и 600 мкм из центра и с двух краёв выпуска вдоль направления ветра. Для них приняты скорости оседания 0,27, 0,72, 1,62 и 2,47 м/с. Расчёт заканчивается при первой встрече с поверхностью, попадании обратно в выпуск, через 90 секунд или при удалении на 165 м. Кольцо на земле обозначает точку выпадения.</p>
+        <p>Диаметр капель принят постоянным. Испарение капель, фракционный состав после каплеуловителя, плёночная конденсация, температура покрытий и расход осадка требуют отдельных данных. На каждой поверхности близкие попадания объединяются в одно красное пятно. Его контур показывает возможную зону контакта по расчётным пробам. Тёмные следы появляются по мере прихода капель или тумана на поверхность. После смены ветра предыдущий след постепенно бледнеет. Насыщенность рисунка служит для сравнения сценариев. Масса осадка и скорость высыхания требуют данных каплеуловителя и температуры поверхности.</p><p><a href="https://asr.science.energy.gov/meetings/stm/presentations/2013/MC3E-DONG-UND-ASR201303.pdf" target="_blank" rel="noopener">Скорости оседания по измерениям Ганна и Кинзера</a> · <a href="https://handbook.ashrae.org/handbooks/s20/SI/S20_Ch40/S20_ch40_si.aspx" target="_blank" rel="noopener">ASHRAE, капельный унос и конденсационный шлейф</a></p></section>
+        <section><h3>Возврат воздуха у стены</h3><p>Когда выпуск ниже соседней стены, набегающий на стену влажный поток может опуститься до всаса. При противоположном ветре градирня оказывается в зоне обратного течения за зданием. Если тёплый воздух снова попадает в градирню, температура по мокрому термометру на входе растёт и снижается располагаемая холодопроизводительность.</p><p>Красная петля обозначает траекторию возможного возврата. Часть облака проходит по этой же линии, от выброса до всаса. При проверке учитываются зазор, превышение стены над выпуском, направление ветра, скорость струи и ориентация входного окна. Для соседней градирни отдельно проверяется попадание выброса в область её всаса. Долю возвращающегося воздуха можно определить по измерениям или расчёту течения для конкретной площадки.</p><p><a href="https://www.evapco.com/sites/evapco.com/files/2026-01/EQPTLAY25MKTG_WEB.pdf" target="_blank" rel="noopener">EVAPCO, Equipment Layout Manual, рис. 33–36</a> · <a href="https://spxcooling.com/wp-content/uploads/ru_H-004A.pdf" target="_blank" rel="noopener">SPX Cooling, руководство по размещению</a></p></section>
+        <section><h3>Расстояния для проекта</h3><p>В таблице проверки применён СП 18.13330.2019, п. 5.27, табл. 5.1. Измерение ведётся между наружными габаритами в плане. Слой «Размеры, мм» показывает фактические зазоры. Проверяемый минимум по СП и основание указаны в таблице ниже модели. Укажите нормативную категорию, паспортную производительность и номер ряда каждой градирни, назначение дороги, морозостойкость стены и климатическое условие. По умолчанию принята открытая одновентиляторная установка 150 м³/ч. Льготные сокращения при реконструкции и сезонной эксплуатации автоматически не применяются.</p><p>Для незаданных в таблице сочетаний выводится пояснение. Расстояние до ЛЭП здесь измеряется до наружного габарита показанного участка линии. Необходимые охранные зоны, расстояния до проводов и условия водоохранной и жилой территории проверяют по проекту.</p><p><a href="https://www.kontur-extern.ru/info/normativ/document/9/500224-svod-pravil-proizvodstvennye-obekty-planirovochnaya-organizatsiya-zemelnogo-uchastka" target="_blank" rel="noopener">СП 18.13330.2019, таблица 5.1 и примечания</a></p></section>
+        <section><h3>Свободный воздухозабор</h3><p>Центробежная установка забирает воздух через одну грань, осевая модель — через четыре. Перед каждым окном проверяется габарит всей стороны корпуса в диапазоне высот воздухозаборного окна. Если препятствие входит в этот объём, весь требуемый параллелепипед выделяется красной штриховкой. Для одностороннего воздухозабора использованы монтажные ориентиры оборудования сопоставимых размеров. На уровне земли это 2 100 мм до стены и 4 300 мм при расположении входов друг напротив друга. Установка на раме изменяет эти ориентиры. Для показанной четырёхсторонней модели приняты 900 мм до стены и расчётный ориентир 1 800 мм до встречного окна.</p><p>Монтажный ориентир служит отдельной проверкой свободного притока. При подборе оборудования его уточняют по монтажному чертежу изготовителя. При исходных габаритах высоты окон составляют 1 700 и 1 000 мм соответственно. При изменении высоты корпуса окно масштабируется пропорционально. Для изменённых габаритов действуют редактируемые проектные расстояния.</p><p><a href="https://www.evapco.com/sites/evapco.com/files/2026-01/EQPTLAY25MKTG_WEB.pdf" target="_blank" rel="noopener">EVAPCO, таблицы монтажных расстояний и схемы окон</a></p></section>
+        <section><h3>Нагрузка и границы расчёта</h3><p>Тепловая нагрузка воды Q ≈ 1,163 × G × ΔT, кВт. Ориентировочное испарение E ≈ G × ΔT / 700, м³/ч. G задаётся в м³/ч, ΔT в °C. Автоматическая плотность изображения от 30 до 100% привязана к G × ΔT. Ручная настройка видимости сохраняет рассчитанные траектории.</p><p>Модель предназначена для сравнения расстановок. Она не определяет интенсивность обледенения, точную границу тумана или допустимость проекта. Для ответственного решения нужны профиль ветра, влажность, паспортные расходы воздуха и данные о каплеуловителе, а при сложной застройке — проверка производителя или CFD.</p></section>
+      </div>
+    </details>
+    
+    <details class="ct-method"><summary><i data-icon="plan"></i>Что подготовить для проверки площадки<span class="ct-open-mark">+</span></summary><div class="ct-method-body"><section style="grid-column:1/-1"><p>План с размерами и ориентацией по сторонам света, разрез с отметками стен и парапетов, положение воздухозаборов, а также габаритный чертёж градирни. Для оценки влияния ветра пригодится роза ветров за период работы установки.</p>
 <p>На плане отметьте стены, соседние агрегаты и стороны забора воздуха. На разрезе сравните отметки парапета, решёток и выброса. Эти данные понадобятся для проверки рециркуляции и доступа к оборудованию.</p>
 <p><a href="/stati/razmeshchenie-gradiren-na-ploshchadke.html">Посмотреть цветные схемы размещения и разобрать свой вариант</a></p>
 <ul><li><a href="/stati/osnovnye-parametry-gradirni-pasport.html">Габариты, массы и присоединения градирни</a></li><li><a href="/stati/temperatura-mokrogo-termometra.html">Расчётная температура воздуха по мокрому термометру</a></li></ul>
-</div></div></div></main>
+</section></div></details>
+  </div>
+</main>
+
 
 <footer class="site-footer">
   <div class="wrap">
@@ -153,5 +245,7 @@
 </footer>
 
 <script src="/assets/js/main.js?v=20261116-contact-only" defer></script>
+<script defer src="/assets/vendor/three-r128.min.js"></script>
+<script defer src="/assets/js/cooling-tower-layout.js?v=20261130-layout"></script>
 </body>
 </html>
