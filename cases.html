@@ -30,6 +30,7 @@
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
+<link rel="stylesheet" href="/assets/css/section-search.css">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -109,18 +110,29 @@
     <p>Примеры применения пластинчатых теплообменников в холодоснабжении и водооборотных циклах: разделение контуров, охлаждение оборудования и фрикулинг.</p>
   </div>
 </section>
+<div class="wrap section-search-wrap">
+  <div class="section-search" role="search" aria-label="Поиск по кейсам теплообменников" data-section-search hidden>
+    <label for="section-search-input">Поиск по кейсам теплообменников</label>
+    <div class="section-search__controls">
+      <input id="section-search-input" type="search" data-search-input placeholder="Например, градирня или фрикулинг" autocomplete="off">
+      <button type="button" data-search-clear>Сбросить</button>
+    </div>
+    <p class="section-search__status" data-search-status role="status"></p>
+  </div>
+</div>
+
 <section><div class="wrap">
   <p class="lead muted" style="max-width:760px;margin-bottom:28px">Подборка типовых задач и решений с пластинчатыми теплообменниками. По каждому направлению — отдельный материал с параметрами подбора и ответами на частые вопросы.</p>
-  <div class="grid cols-3"><a class="card with-img" href="case-chiller.html">
+  <div class="grid cols-3"><a class="card with-img" data-search-item href="case-chiller.html">
    <div class="card-img"><img src="assets/img/hx-welded.jpg" alt="Теплообменник-разделитель для чиллера"></div>
    <div class="card-body"><h3>Теплообменник-разделитель для чиллера</h3><p>Пластинчатый теплообменник как разделитель контуров чиллера: гидравлическое разделение машинного и потребительского контуров холодоснабжения, гликоль/вода.</p><span class="more">Читать кейс →</span></div>
- </a><a class="card with-img" href="case-drycooler.html">
+ </a><a class="card with-img" data-search-item href="case-drycooler.html">
    <div class="card-img"><img src="assets/img/hx-welded.jpg" alt="Теплообменник и драйкулер (сухой охладитель) для фрикулинга"></div>
    <div class="card-body"><h3>Теплообменник и драйкулер (сухой охладитель) для фрикулинга</h3><p>Схема фрикулинга с драйкулером (сухим охладителем) и пластинчатым теплообменником: свободное охлаждение наружным воздухом и экономия на работе чиллера.</p><span class="more">Читать кейс →</span></div>
- </a><a class="card with-img" href="case-cooling-tower.html">
+ </a><a class="card with-img" data-search-item href="case-cooling-tower.html">
    <div class="card-img"><img src="assets/img/custom-to.jpg" alt="Теплообменник для открытой градирни"></div>
    <div class="card-body"><h3>Теплообменник для открытой градирни</h3><p>Пластинчатый теплообменник с открытой градирней: разделение загрязнённой оборотной воды градирни и чистого контура оборудования, защита от отложений.</p><span class="more">Читать кейс →</span></div>
- </a><a class="card with-img" href="case-closed-tower.html">
+ </a><a class="card with-img" data-search-item href="case-closed-tower.html">
    <div class="card-img"><img src="assets/img/custom-to.jpg" alt="Теплообменник и закрытая градирня"></div>
    <div class="card-body"><h3>Теплообменник и закрытая градирня</h3><p>Применение пластинчатого теплообменника с закрытой (испарительной) градирней: замкнутый чистый контур, защита оборудования и снижение водоподготовки.</p><span class="more">Читать кейс →</span></div>
  </a></div>
@@ -177,6 +189,6 @@
 
 
 <script src="assets/js/main.js?v=20261116-contact-only" defer></script>
+<script src="/assets/js/section-search.js" defer></script>
 </body>
 </html>
-

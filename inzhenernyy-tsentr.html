@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <link rel="stylesheet" href="/assets/css/gradirni-articles.css?v=20261126">
+<link rel="stylesheet" href="/assets/css/section-search.css">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -99,7 +100,54 @@
   </nav>
 </header>
 
-<main id="main"><section class="page-hero eng-hero gridbg sec" aria-labelledby="h1"><div class="wrap"><div class="page-hero__main"><nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">Инженерный центр</span></li></ol></nav><h1 id="h1">Инженерный центр</h1><p class="lead">Проектирование ВОЦ/ХЦ, принципиальные схемы, расчётные инструменты и подготовка технических заданий.</p></div></div></section><div class="eng-content"><div class="wrap"><div class="eng-groups eng-groups--design"><section id="skhemy" class="eng-group"><h2>Принципиальные схемы</h2><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></section>
+<main id="main"><section class="page-hero eng-hero gridbg sec" aria-labelledby="h1"><div class="wrap"><div class="page-hero__main"><nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><span aria-current="page">Инженерный центр</span></li></ol></nav><h1 id="h1">Инженерный центр</h1><p class="lead">Проектирование ВОЦ/ХЦ, принципиальные схемы, расчётные инструменты и подготовка технических заданий.</p></div></div></section>
+<div class="wrap section-search-wrap">
+  <div class="section-search" role="search" aria-label="Поиск по Инженерному центру" data-section-search hidden>
+    <label for="section-search-input">Поиск по Инженерному центру</label>
+    <div class="section-search__controls">
+      <input id="section-search-input" type="search" data-search-input placeholder="Например, напор насоса, градирня или техническое задание" autocomplete="off">
+      <button type="button" data-search-clear>Сбросить</button>
+    </div>
+    <p class="section-search__status" data-search-status role="status"></p>
+  </div>
+</div>
+<div class="wrap section-search-results" data-search-results hidden>
+  <div class="sheet svc-list">
+    <a class="row" data-search-item href="/tipovye-skhemy.html#chillery"><span><span class="row__name">Схемы с чиллером</span> <span class="row__sub">Типовые схемы · буферная ёмкость, насос, потребители</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/tipovye-skhemy.html#gradirni"><span><span class="row__name">Схемы с градирней</span> <span class="row__sub">Типовые схемы · прямой контур, бак, теплообменник</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/tipovye-skhemy.html#drycooler"><span><span class="row__name">Драйкулер с теплообменником</span> <span class="row__sub">Типовые схемы · сухое охлаждение</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/konstruktor-skhem.html"><span><span class="row__name">Конструктор принципиальных схем</span> <span class="row__sub">Принципиальные схемы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html"><span><span class="row__name">Инженерные калькуляторы</span> <span class="row__sub">Расчёты онлайн</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#teplovaya-moshchnost"><span><span class="row__name">Тепловая мощность</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#rashod-teplonositelya"><span><span class="row__name">Расход теплоносителя</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#vremya-nagreva"><span><span class="row__name">Время нагрева или охлаждения</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#smeshenie-vody"><span><span class="row__name">Смешение потоков воды</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#rasshiritelnyy-bak"><span><span class="row__name">Расширительный бак закрытого контура</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#doliv-glikolya"><span><span class="row__name">Сколько гликоля слить и долить</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#mokryy-termometr"><span><span class="row__name">Температура мокрого термометра</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#podpitka-gradirni"><span><span class="row__name">Испарение, продувка и подпитка</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#pereliv-baka-gradirni"><span><span class="row__name">Перелив бака при остановке градирни</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#chiller-i-kondensator"><span><span class="row__name">Чиллер и нагрузка на конденсатор</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#bufer-chillera"><span><span class="row__name">Буферный бак чиллера</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#chasy-frikulinga"><span><span class="row__name">Часы фрикулинга по городу</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#diametr-truby"><span><span class="row__name">Внутренний диаметр трубы</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#skorost-v-trube"><span><span class="row__name">Скорость воды в трубе</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#poteri-davleniya"><span><span class="row__name">Потери давления в трубопроводе</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#napor-i-moshchnost-nasosa"><span><span class="row__name">Напор и мощность насоса</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#kavitatsionnyy-zapas-npsh"><span><span class="row__name">Кавитационный запас насоса (NPSH)</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#izolyatsiya-ot-kondensata"><span><span class="row__name">Изоляция трубы от конденсата</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#toki-elektrodvigatelya"><span><span class="row__name">Токи электродвигателя</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#zatraty-na-resursy"><span><span class="row__name">Затраты на воду и электроэнергию</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#perevod-moshchnosti"><span><span class="row__name">Перевод единиц мощности</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/kalkulyatory.html#okupaemost-gradirni"><span><span class="row__name">Окупаемость перехода с прямотока на градирню</span> <span class="row__sub">Калькуляторы</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/spravochniki.html"><span><span class="row__name">Справочники</span> <span class="row__sub">Расчёты онлайн</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/engineering/design/"><span><span class="row__name">Проектирование ВОЦ/ХЦ</span> <span class="row__sub">Проектирование систем охлаждения</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/engineering/design/cooling-tower-layout.html"><span><span class="row__name">Симулятор размещения градирни</span> <span class="row__sub">Проектирование ВОЦ/ХЦ · площадка, воздухозабор, роза ветров</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/konstruktor-tz.html"><span><span class="row__name">Конструктор технических заданий</span> <span class="row__sub">ТЗ на оборудование и системы охлаждения</span></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="row" data-search-item href="/shablony-dokumentov.html"><span><span class="row__name">Шаблоны документов</span> <span class="row__sub">ТЗ на поставку градирни и чиллера, проектирование ВОЦ и ХС, опросные листы на насосы</span></span><span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</div>
+<div class="eng-content" data-search-default><div class="wrap"><div class="eng-groups eng-groups--design"><section id="skhemy" class="eng-group"><h2>Принципиальные схемы</h2><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></section>
 <section id="raschety" class="eng-group"><h2>Расчёты онлайн</h2><a href="/kalkulyatory.html">Калькуляторы</a><a href="/spravochniki.html">Справочники</a></section><section id="proektirovanie" class="eng-group"><h2>Проектирование</h2><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></section><section class="eng-group"><h2>Конструктор технических заданий</h2><a href="/konstruktor-tz.html">Составить техническое задание</a></section>
 <section class="eng-group"><h2>Шаблоны документов</h2><a href="/shablony-dokumentov.html">Открыть шаблоны</a></section></div></div></div></main>
 
@@ -150,5 +198,6 @@
 </footer>
 
 <script src="/assets/js/main.js?v=20261116-contact-only" defer></script>
+<script src="/assets/js/section-search.js" defer></script>
 </body>
 </html>
