@@ -1,5 +1,5 @@
-import { calculators as thermalCalculators } from './thermal-models.js?v=20261126c';
-import { plantCalculators } from './plant-calculators.js?v=20261126c';
+import { calculators as thermalCalculators } from './thermal-models.js?v=20261130a';
+import { plantCalculators } from './plant-calculators.js?v=20261130a';
 
 const calculators = { ...thermalCalculators, ...plantCalculators };
 
@@ -209,16 +209,23 @@ app.addEventListener('click', event => {
   visit(id, true);
 });
 picker.addEventListener('change', () => visit(picker.value, false));
-app.addEventListener('input', event => {
-  const article = event.target.closest('.tc-tool');
-  if (article && event.target.matches('input, select')) recalculate(article);
-});
-app.addEventListener('change', event => {
-  const article = event.target.closest('.tc-tool');
-  if (article && event.target.matches('input, select')) recalculate(article);
-});
+function handleFieldChange(event) {
+  const field = event.target;
+  const article = field.closest('.tc-tool');
+  if (!article || !field.matches('input, select')) return;
+  const form = field.form;
+  if (field.name === 'basis') form.dataset.manualBasis = 'true';
+  const basis = form.elements.namedItem('basis');
+  if (field.name === 'medium' && basis && !form.dataset.manualBasis) {
+    basis.value = field.selectedOptions[0].dataset.family === 'solid' ? 'mass' : 'volume';
+  }
+  recalculate(article);
+}
+app.addEventListener('input', handleFieldChange);
+app.addEventListener('change', handleFieldChange);
 app.addEventListener('reset', event => {
   const article = event.target.closest('.tc-tool');
+  delete event.target.dataset.manualBasis;
   // The browser restores each input's default value after the reset event has finished.
   if (article) setTimeout(() => recalculate(article), 0);
 });

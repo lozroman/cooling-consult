@@ -191,3 +191,36 @@ export function liquidProperties(values, first, second) {
   if (oil) return { ...petroleumProperties(oil, temperature), temperature };
   return { ...interpolate(therminol66, temperature), temperature };
 }
+
+// Split at table knots. Simpson's rule is exact for each linear or cubic segment used here.
+export function meanHeatCapacity(start, end, capacityAt, knots = []) {
+  if (start === end) return capacityAt(start);
+  const low = Math.min(start, end);
+  const high = Math.max(start, end);
+  let left = low;
+  let cpLeft = capacityAt(low);
+  let heatPerKg = 0;
+  for (const right of [...knots.filter(t => t > low && t < high), high]) {
+    const cpRight = capacityAt(right);
+    const cpMiddle = capacityAt((left + right) / 2);
+    heatPerKg += (right - left) * (cpLeft + 4 * cpMiddle + cpRight) / 6;
+    left = right;
+    cpLeft = cpRight;
+  }
+  return heatPerKg / (high - low);
+}
+
+export function liquidIntervalProperties(values) {
+  const range = liquidProperties(values, 'start', 'end');
+  if (range.error) return range;
+  const { start, end, medium } = values;
+  const at = temperature => liquidProperties({ ...values, temperature }, 'temperature', 'temperature');
+  const initial = at(start);
+  const waterCurve = medium === 'water' || medium === 'distillate' || range.freezing === 0;
+  const table = waterCurve ? water : (medium === 'therminol' ? therminol66 : []);
+  return {
+    density: initial.density,
+    cp: meanHeatCapacity(start, end, t => at(t).cp, table.map(row => row[0])),
+    freezing: range.freezing
+  };
+}

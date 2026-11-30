@@ -1,7 +1,7 @@
-import { liquidProperties } from './thermal-fluids.js?v=20261126b';
+import { liquidProperties } from './thermal-fluids.js?v=20261130a';
+import { heatingMaterialProperties } from './heating-materials.js?v=20261130a';
 
 // SI units inside formulas: kW, kJ, kg, m and s. The inputs use the units printed in each form.
-const waterDensity = 1000;
 const waterHeatCapacity = 4.186;
 const gravity = 9.80665;
 const evaporationHeat = 2450;
@@ -129,14 +129,27 @@ export const calculators = {
     ] };
   },
 
-  'vremya-nagreva'({ volume, start, end, power }) {
-    const energy = volume * waterDensity * waterHeatCapacity * Math.abs(end - start) / 3600;
+  'vremya-nagreva'(values) {
+    const { basis = 'volume', start, end, power } = values;
+    if (basis !== 'mass' && basis !== 'volume') return invalid('basis', 'Выберите массу или объём.');
+    if (!(Number.isFinite(values[basis]) && values[basis] > 0)) return invalid(basis, 'Количество вещества должно быть больше нуля.');
+    if (!(Number.isFinite(power) && power > 0)) return invalid('power', 'Введите полезную тепловую мощность больше нуля.');
+    const material = heatingMaterialProperties(values);
+    if (material.error) return material;
+    const mass = basis === 'mass' ? values.mass : values.volume * material.density;
+    const energy = mass * material.cp * Math.abs(end - start) / 3600;
     const hours = energy / power;
-    return { rows: [
-      metric(end < start ? 'Время охлаждения' : 'Время нагрева', hours, 'ч'),
+    const label = end === start ? 'Время изменения температуры' : (end < start ? 'Время охлаждения' : 'Время нагрева');
+    const rows = [
+      metric(label, hours, 'ч'),
       metric('Время в минутах', hours * 60, 'мин', 1),
-      metric('Количество теплоты', energy, 'кВт·ч', 1)
-    ] };
+      metric('Количество теплоты', energy, 'кВт·ч', 2),
+      metric('Масса вещества', mass, 'кг'),
+      metric('Средняя удельная теплоёмкость', material.cp, 'кДж/(кг·К)', 3)
+    ];
+    if (basis === 'volume') rows.push(metric('Плотность для пересчёта объёма', material.density, 'кг/м³', 1));
+    if (material.freezing !== undefined) rows.push(metric('Начало кристаллизации', material.freezing, '°C', 1));
+    return { rows };
   },
 
   'smeshenie-vody'({ flow1, temp1, flow2, temp2 }) {

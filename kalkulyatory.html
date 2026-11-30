@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261126c">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261126c"></script>
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261130a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -110,7 +110,7 @@
 <details name="tc-group" open><summary>Тепло и вода</summary><ul>
 <li><a href="#teplovaya-moshchnost" aria-current="location">Тепловая мощность</a></li>
 <li><a href="#rashod-teplonositelya">Расход теплоносителя</a></li>
-<li><a href="#vremya-nagreva">Время нагрева или охлаждения бака</a></li>
+<li><a href="#vremya-nagreva">Время нагрева или охлаждения</a></li>
 <li><a href="#smeshenie-vody">Смешение потоков воды</a></li>
 <li><a href="#rasshiritelnyy-bak">Расширительный бак закрытого контура</a></li>
 <li><a href="#doliv-glikolya">Сколько гликоля слить и долить</a></li>
@@ -141,7 +141,7 @@
 </ul></details>
 </nav>
 <div class="tc-picker"><label for="tc-picker">Выберите калькулятор</label><span><select id="tc-picker">
-<optgroup label="Тепло и вода"><option value="teplovaya-moshchnost">Тепловая мощность</option><option value="rashod-teplonositelya">Расход теплоносителя</option><option value="vremya-nagreva">Время нагрева или охлаждения бака</option><option value="smeshenie-vody">Смешение потоков воды</option><option value="rasshiritelnyy-bak">Расширительный бак закрытого контура</option><option value="doliv-glikolya">Сколько гликоля слить и долить</option></optgroup>
+<optgroup label="Тепло и вода"><option value="teplovaya-moshchnost">Тепловая мощность</option><option value="rashod-teplonositelya">Расход теплоносителя</option><option value="vremya-nagreva">Время нагрева или охлаждения</option><option value="smeshenie-vody">Смешение потоков воды</option><option value="rasshiritelnyy-bak">Расширительный бак закрытого контура</option><option value="doliv-glikolya">Сколько гликоля слить и долить</option></optgroup>
 <optgroup label="Градирни"><option value="mokryy-termometr">Температура мокрого термометра</option><option value="podpitka-gradirni">Испарение, продувка и подпитка</option><option value="pereliv-baka-gradirni">Перелив бака при остановке градирни</option></optgroup>
 <optgroup label="Чиллеры и фрикулинг"><option value="chiller-i-kondensator">Чиллер и нагрузка на конденсатор</option><option value="bufer-chillera">Буферный бак чиллера</option><option value="chasy-frikulinga">Часы фрикулинга по городу</option></optgroup>
 <optgroup label="Трубы и насосы"><option value="diametr-truby">Внутренний диаметр трубы</option><option value="skorost-v-trube">Скорость воды в трубе</option><option value="poteri-davleniya">Потери давления в трубопроводе</option><option value="napor-i-moshchnost-nasosa">Напор и мощность насоса</option><option value="kavitatsionnyy-zapas-npsh">Кавитационный запас насоса (NPSH)</option><option value="izolyatsiya-ot-kondensata">Изоляция трубы от конденсата</option></optgroup>
@@ -234,24 +234,53 @@
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#teplovaya-moshchnost">Тепловая мощность</a><a href="#diametr-truby">Внутренний диаметр трубы</a></nav>
 </article>
 <article class="tc-tool" id="vremya-nagreva" aria-labelledby="vremya-nagreva-title">
-<h2 id="vremya-nagreva-title" tabindex="-1">Время нагрева или охлаждения бака</h2>
-<p class="tc-tool-intro">Сколько времени потребуется, чтобы нагреть или охладить известный объём воды.</p>
+<h2 id="vremya-nagreva-title" tabindex="-1">Время нагрева или охлаждения</h2>
+<p class="tc-tool-intro">Сколько времени потребуется, чтобы нагреть или охладить заданную массу или объём вещества при постоянной тепловой мощности.</p>
 <div class="tc-body">
-<form class="tc-form" aria-label="Время нагрева или охлаждения бака" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
+<form class="tc-form" aria-label="Время нагрева или охлаждения" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
+<div class="tc-fields tc-medium-fields">
+<div class="tc-field"><label for="vremya-nagreva-medium">Вещество</label><span class="tc-select-box"><select id="vremya-nagreva-medium" name="medium" required>
+<optgroup label="Вода"><option value="water" data-family="water" selected>Вода</option><option value="distillate" data-family="water">Дистиллированная вода</option></optgroup>
+<optgroup label="Водные растворы гликолей"><option value="eg" data-family="glycol">Этиленгликоль (ЭГ)</option><option value="pg" data-family="glycol">Пропиленгликоль (ПГ)</option></optgroup>
+<optgroup label="Металлы и сплавы"><option value="steel" data-family="solid">Углеродистая сталь</option><option value="stainless304" data-family="solid">Нержавеющая сталь AISI 304</option><option value="castiron" data-family="solid">Серый чугун EN-GJL-250</option><option value="aluminum" data-family="solid">Алюминий</option><option value="copper" data-family="solid">Медь</option><option value="brass" data-family="solid">Латунь CuZn30</option><option value="titanium" data-family="solid">Титан</option></optgroup>
+<optgroup label="Масла"><option value="turbine" data-family="petroleum">Турбинное масло Тп-22С</option><option value="hydraulic" data-family="petroleum">Гидравлическое масло ISO VG 46</option><option value="therminol" data-family="therminol">Термомасло Therminol 66</option></optgroup>
+<optgroup label="Топливо"><option value="gasoline" data-family="petroleum">Бензин</option><option value="diesel" data-family="petroleum">Дизельное топливо</option><option value="kerosene" data-family="petroleum">Керосин</option></optgroup>
+<optgroup label="Другие твёрдые материалы"><option value="concrete" data-family="solid">Сухой тяжёлый бетон</option><option value="glass" data-family="solid">Оконное стекло</option></optgroup>
+<option value="custom" data-family="custom">Своё вещество (по паспорту)</option></select></span></div>
+<div class="tc-field" data-medium-for="glycol" hidden><label for="vremya-nagreva-strength">Массовая доля гликоля</label><span class="tc-select-box"><select id="vremya-nagreva-strength" name="strength" disabled required><option value="0">0 %</option><option value="5">5 %</option><option value="10">10 %</option><option value="15">15 %</option><option value="20">20 %</option><option value="25">25 %</option><option value="30" selected>30 %</option><option value="35">35 %</option><option value="40">40 %</option><option value="45">45 %</option><option value="50">50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="other">Другая концентрация</option></select></span></div>
+<div class="tc-field tc-field--wide" data-medium-for="custom-strength" hidden><label for="vremya-nagreva-concentration">Своя концентрация по массе</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-concentration" name="concentration" value="37,5" autocomplete="off" maxlength="12" data-min="0" data-max="60" aria-describedby="vremya-nagreva-concentration-unit vremya-nagreva-concentration-hint" required disabled><span id="vremya-nagreva-concentration-unit">%</span></span><span class="tc-hint" id="vremya-nagreva-concentration-hint">От 0 до 60 %.</span></div>
+</div>
 <div class="tc-fields">
-<div class="tc-field"><label for="vremya-nagreva-volume">Объём воды</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-volume" name="volume" aria-describedby="vremya-nagreva-volume-unit" required value="10" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-volume-unit">м³</span></span></div>
-<div class="tc-field"><label for="vremya-nagreva-power">Полезная тепловая мощность</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-power" name="power" aria-describedby="vremya-nagreva-power-unit" required value="100" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-power-unit">кВт</span></span></div>
-<div class="tc-field"><label for="vremya-nagreva-start">Начальная температура</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-start" name="start" aria-describedby="vremya-nagreva-start-unit" required value="20" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="vremya-nagreva-start-unit">°C</span></span></div>
-<div class="tc-field"><label for="vremya-nagreva-end">Конечная температура</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-end" name="end" aria-describedby="vremya-nagreva-end-unit" required value="35" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="vremya-nagreva-end-unit">°C</span></span></div>
+<div class="tc-field"><label for="vremya-nagreva-basis">Количество вещества</label><span class="tc-select-box"><select id="vremya-nagreva-basis" name="basis" required><option value="volume" selected>По объёму</option><option value="mass">По массе</option></select></span></div>
+<div class="tc-field" data-show-when="basis=volume"><label for="vremya-nagreva-volume">Объём вещества</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-volume" name="volume" aria-describedby="vremya-nagreva-volume-unit" required value="10" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-volume-unit">м³</span></span></div>
+<div class="tc-field" data-show-when="basis=mass" hidden><label for="vremya-nagreva-mass">Масса вещества</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-mass" name="mass" aria-describedby="vremya-nagreva-mass-unit" required disabled value="100" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-mass-unit">кг</span></span></div>
+<div class="tc-field"><label for="vremya-nagreva-start">Начальная температура</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-start" name="start" aria-describedby="vremya-nagreva-start-unit" required value="20" autocomplete="off" maxlength="32" data-gt="-273.15"><span id="vremya-nagreva-start-unit">°C</span></span></div>
+<div class="tc-field"><label for="vremya-nagreva-end">Конечная температура</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-end" name="end" aria-describedby="vremya-nagreva-end-unit" required value="35" autocomplete="off" maxlength="32" data-gt="-273.15"><span id="vremya-nagreva-end-unit">°C</span></span></div>
+<div class="tc-field" data-show-when="medium=custom" hidden><label for="vremya-nagreva-cp">Средняя удельная теплоёмкость</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-cp" name="cp" aria-describedby="vremya-nagreva-cp-unit" required disabled value="" placeholder="Напр. 1,95" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-cp-unit">кДж/(кг·К)</span></span></div>
+<div class="tc-field" data-show-when="medium=custom;basis=volume" hidden><label for="vremya-nagreva-density">Плотность при измерении объёма</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-density" name="density" aria-describedby="vremya-nagreva-density-unit" required disabled value="" placeholder="Напр. 870" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-density-unit">кг/м³</span></span></div>
+<div class="tc-field tc-field--wide"><label for="vremya-nagreva-power">Полезная тепловая мощность</label><span class="tc-input"><input type="text" inputmode="decimal" id="vremya-nagreva-power" name="power" aria-describedby="vremya-nagreva-power-unit vremya-nagreva-power-hint" required value="100" autocomplete="off" maxlength="32" data-gt="0"><span id="vremya-nagreva-power-unit">кВт</span></span><span class="tc-hint" id="vremya-nagreva-power-hint">Для охлаждения укажите холодопроизводительность.</span></div>
 </div>
 <div class="tc-actions"><button type="submit" class="btn btn--primary">Рассчитать</button><button type="reset" class="tc-reset">Вернуть пример</button></div>
 </fieldset></form>
 <div class="tc-result" role="region" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true" tabindex="-1">
 <h3 class="tc-result-label">Время нагрева</h3><p class="tc-number"><strong>1,74</strong><span class="tc-main-unit">ч</span></p>
-<dl class="tc-metrics"><div><dt>Время в минутах</dt><dd>104,7 мин</dd></div><div><dt>Количество теплоты</dt><dd>174,4 кВт·ч</dd></div></dl></div>
+<dl class="tc-metrics"><div><dt>Время в минутах</dt><dd>104,3 мин</dd></div><div><dt>Количество теплоты</dt><dd>173,9 кВт·ч</dd></div><div><dt>Масса вещества</dt><dd>9 982,07 кг</dd></div><div><dt>Средняя удельная теплоёмкость</dt><dd>4,181 кДж/(кг·К)</dd></div><div><dt>Плотность для пересчёта объёма</dt><dd>998,2 кг/м³</dd></div></dl></div>
 </div>
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
-<p class="tc-expression">E = ρ · V · cₚ · |T₂ − T₁| / 3600     t = E / Q</p><p>V — объём воды в м³, E — запас или отвод теплоты в кВт·ч. Введите постоянную мощность, фактически передаваемую воде. Бак считается перемешанным. Теплообмен с помещением, приток и отбор воды исключены.</p></details>
+<p class="tc-expression">E = m · c̄ · |T₂ − T₁| / 3600 &nbsp; &nbsp; t = E / P</p>
+<p>m — масса в кг, c̄ — средняя удельная теплоёмкость на заданном интервале в кДж/(кг·К), E — количество теплоты в кВт·ч. Время t получается в часах при постоянной полезной мощности P в кВт. Для охлаждения это мощность отвода тепла от вещества.</p>
+<p>При вводе объёма масса равна V · ρ. Для жидкости берётся плотность при начальной температуре, для твёрдого материала — справочная плотность при комнатной температуре. В режиме «По массе» плотность не требуется.</p>
+<p>Расчёт относится к равномерному изменению средней температуры вещества в одной фазе. Плавление, кипение, прогрев стенок и выравнивание температуры по толщине детали требуют отдельного расчёта. Если есть теплопотери, используйте мощность, которая фактически передаётся веществу.</p>
+<p data-medium-for="water">Для воды и дистиллята приняты свойства чистой жидкой воды. Плотность и теплоёмкость определяются по температуре в диапазоне 0–100 °C. <a href="https://iapws.org/technical-guidance/release/LiquidWater">Данные IAPWS</a>.</p>
+<p data-medium-for="glycol" hidden>Концентрация 30 % по массе соответствует 30 кг гликоля и 70 кг воды на 100 кг раствора. Модель охватывает растворы от 0 до 60 % по массе, от температуры начала кристаллизации до 100 °C. <a href="https://coolprop.org/fluid_properties/Incompressibles.html">Свойства растворов по Мелиндеру в CoolProp</a>.</p>
+<p data-medium-for="petroleum" hidden>Для топлива и минеральных масел подставлены типовые свойства жидкой фазы при 0–70 °C. Плотность пересчитывается от опорной температуры, теплоёмкость оценивается по корреляции Краго. Для конкретной партии можно выбрать «Своё вещество (по паспорту)». <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub97.pdf">Корреляция теплоёмкости NBS</a> · <a href="https://docs.veeder.com/gold/download.cfm?doc_id=8497">Температурные поправки Veeder-Root</a>.</p>
+<p data-medium-for="therminol" hidden>Для Therminol 66 свойства жидкой фазы берутся из таблицы изготовителя с интерполяцией по температуре. Диапазон расчёта от −3 до 345 °C. <a href="https://www.therminol.com/sites/therminol/files/documents/TF-8695_Therminol-66_Technical_Bulletin.pdf">Технические данные Eastman</a>.</p>
+<p data-medium-for="solid" hidden>Для алюминия, меди, латуни, титана и нержавеющей стали теплоёмкость интерполируется по температуре. Для сухого бетона и стекла в диапазоне 0–100 °C принята постоянная теплоёмкость при комнатной температуре. <a href="https://elearning.univ-mila.dz/a2025/pluginfile.php/141335/mod_resource/content/1/Appendix%20A%20-%20Thermophysical%20properties%20of%20matters.pdf">Таблицы свойств материалов A.1 и A.3</a>.</p>
+<p data-medium-for="steel" hidden>Для углеродистой стали применяется зависимость EN 1993-1-2 до 600 °C. На участке от 0 до 20 °C принято значение теплоёмкости при 20 °C. <a href="https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/2012_11_WS_fire.pdf">Расчётные свойства стали</a>.</p>
+<p data-medium-for="castiron" hidden>Для серого чугуна EN-GJL-250 линейная оценка теплоёмкости воспроизводит средние значения на интервалах 20–200 и 20–600 °C. <a href="https://www.steel-foundry.com/uploads/DIN-EN-1561-Grey-Cast-Iron.pdf">EN 1561, таблица A.2</a>.</p>
+<p data-medium-for="glass" hidden>Приняты свойства листового натрий-кальций-силикатного стекла. <a href="https://www.pilkington.com/-/media/pilkingtonredesign/downloads/usa/architectural/technical-bulletins/ats-129---properties-of-soda-lime-silica-float-glass.pdf">Технические данные Pilkington</a>.</p>
+<p data-medium-for="custom" hidden>Введите среднюю удельную теплоёмкость для всего интервала по паспорту вещества. При вводе объёма укажите плотность при температуре его измерения.</p>
+</details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#teplovaya-moshchnost">Тепловая мощность</a><a href="#smeshenie-vody">Смешение потоков воды</a></nav>
 </article>
 <article class="tc-tool" id="smeshenie-vody" aria-labelledby="smeshenie-vody-title">
