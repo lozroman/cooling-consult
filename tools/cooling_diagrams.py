@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BLUE, RED, INK, GREY, TEAL = "#244bb8", "#a84c2d", "#172533", "#536675", "#137568"
 PALE, WHITE = "#eaf1fb", "#fff"
 W, L, R = 760, 108, 654
+BUFFER_RISER = 732
+BUFFER_OUTLET_OFFSET = 143
 REV = "20261126p2"
 MONO = "Consolas, 'Liberation Mono', monospace"
 
@@ -361,13 +363,60 @@ def exchanger(s, top):
     return a,a,b,b,top+181
 
 
+def buffer_primary_pump(s, top):
+    """Take suction directly from the tank. The warm riser is downstream of the pump."""
+    y = top + BUFFER_OUTLET_OFFSET
+    suction, discharge_side = "Всасывание Н-1 со стороны ёмкости", "Нагнетание Н-1 к испарителю Ч-1"
+    s.stop(538, y, "Общая отсечка выхода из ёмкости и всасывания Н-1",
+           position=(538, y+23, "middle"))
+
+    def strainer(mark):
+        return (path(f"M572 {y-5} h12 v6 l7 8 -6 5 -10 -12 h-3 Z", INK, 1.6, WHITE)
+                + path(f"M579 {y+3} l6 8 m-5 -2 4 -3", GREY, 1.2)
+                + tag(578, y-12, mark, "middle"))
+    s.part("Ф", "", suction, strainer)
+
+    def pump(mark):
+        return (circle(627, y, 16, WHITE, RED, 2.2)
+                + path(f"M621 {y-9} v18 l17 -9 Z", RED, 1.4, RED)
+                + tag(627, y+27, mark, "middle"))
+    s.part("Н", "Циркуляционный насос чиллера", "Забирает воду из ёмкости и подаёт в испаритель Ч-1", pump)
+
+    for x, place in [(600, suction), (654, discharge_side)]:
+        s.pipe(f"M{x} {y} v-37", GREY, 1.6)
+        s.art.append(joint(x, y, RED))
+        s.part("PI", "", place, lambda mark, x=x:
+               circle(x, y-40, 10) + path(f"M{x-3} {y-36} l6 -8", INK, 1.3)
+               + valve_mark(x, y-18, True) + tag(x, y-55, mark, "middle"))
+
+    def check(mark):
+        return (rect(674, y-8, 16, 16, width=1.5)
+                + path(f"M676 {y+6} l9 -12 m1 0 v12", INK, 1.6)
+                + arrow(697, y, "right", RED) + tag(678, y+24, mark, "middle"))
+    s.part("КО", "", discharge_side, check)
+    s.stop(714, y, discharge_side, position=(715, y+24, "middle"))
+
+    fy = top-30
+    s.pipe(f"M{BUFFER_RISER} {fy} h-24", GREY, 1.6)
+    s.art.append(joint(BUFFER_RISER, fy, RED))
+    s.part("FS", "", "Контроль протока на напорной линии Н-1 перед испарителем Ч-1",
+           lambda mark: rect(BUFFER_RISER-47, fy-11, 24, 22, rx=2, width=1.5)
+           + label(BUFFER_RISER-35, fy+4, "FS", 10, INK, "middle", 650, True)
+           + tag(BUFFER_RISER-54, fy+5, mark, "end"))
+    s.art.extend([arrow(BUFFER_RISER, fy-23, "up", RED), arrow(L, fy, "down", BLUE),
+                  label(L+12, fy+5, "Из чиллера в бак", 14, BLUE),
+                  label(BUFFER_RISER-12, top+12, "Из бака в чиллер", 14, RED, "end")])
+
+
 def buffer(s, top, opened):
     x1,x2=263,488
-    a_l,a_r,b_l,b_r=top+103,top+76,top+143,top+115
-    bottom=top+162
+    a_l,a_r,b_l,b_r=top+208,top+BUFFER_OUTLET_OFFSET,top+245,top+188
+    bottom=top+270
     if opened:
         # All four process ports are submerged. Overflow remains above operating level.
         open_tank(s,top+14,bottom,top+59,"Буферная ёмкость",True)
+        s.art.extend([path(f"M{x1+5} {top+86} H{x2-5}", GREY, 1.1, extra='stroke-dasharray="3 4"'),
+                      label((x1+x2)/2, top+105, "Мин. рабочий уровень", 13, GREY, "middle")])
     else:
         def draw(mark):
             return (rect(x1,top+31,x2-x1,bottom-(top+31),rx=16,width=2)
@@ -377,14 +426,16 @@ def buffer(s, top, opened):
         s.vent(319,top+31,"Верхний патрубок закрытой буферной ёмкости")
         s.relief(409,top+31,"Прямое присоединение к закрытой ёмкости до её отсечной арматуры")
         s.drain(x2-38,bottom,"Нижний патрубок закрытой буферной ёмкости","Дренаж")
-    for x, yy, rail, col, desc, direction in [
-            (x1,a_l,L,BLUE,"Вход от чиллера","right"),(x2,a_r,R,RED,"Выход к чиллеру","right"),
-            (x1,b_l,L,BLUE,"Выход к потребителям","left"),(x2,b_r,R,RED,"Возврат от потребителей","left")]:
+    for x, yy, rail, col, desc, direction, vx, ax in [
+            (x1,a_l,L,BLUE,"Вход охлаждённой воды от Ч-1","right",220,180),
+            (x2,a_r,BUFFER_RISER,RED,"Выход к всасывающему патрубку Н-1","right",None,510),
+            (x1,b_l,L,BLUE,"Выход к потребителям","left",220,180),
+            (x2,b_r,R,RED,"Возврат от потребителей","left",538,584)]:
         s.pipe(f"M{rail} {yy} H{x}",col)
-        vx=220 if x==x1 else 538
-        s.stop(vx,yy,"Буферная ёмкость · "+desc,position=(vx,yy+21,"middle"))
-        s.art.append(arrow(180 if x==x1 else 584,yy,direction,col))
-    return a_l,a_r,b_l,b_r,top+225
+        if vx is not None:  # The outlet to Н-1 shares its shutoff with the pump suction.
+            s.stop(vx,yy,"Буферная ёмкость · "+desc,position=(vx,yy+21,"middle"))
+        s.art.append(arrow(ax,yy,direction,col))
+    return a_l,a_r,b_l,b_r,bottom+62
 
 
 def loads(s, ys, closed):

@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from html import escape
 import re
 
-from cooling_diagrams import (ROOT, BLUE, RED, TEAL, GREY, INK, L, R, W, REV, CATALOG,
-    Sheet, tower, process_source, pump_train, exchanger, buffer, loads, path, arrow, valve_mark)
+from cooling_diagrams import (ROOT, BLUE, RED, TEAL, GREY, INK, L, R, W, REV, CATALOG, BUFFER_RISER,
+    Sheet, tower, process_source, pump_train, buffer_primary_pump, exchanger, buffer, loads, path, arrow, valve_mark)
 
 
 @dataclass(frozen=True)
@@ -17,6 +17,7 @@ class Variant:
     customers: int
     caption: str
     alt: str
+    revision: str = REV
 
 
 VARIANTS = [
@@ -27,11 +28,13 @@ VARIANTS = [
             "Три одинаковые ветви подключены параллельно. На подаче каждой ветви стоит запорный кран, на возврате — балансировочный клапан с функцией отсечения.",
             "Чиллер +7/+12 °C и один насос питают три параллельные ветви. Каждую ветвь можно настроить и отключить."),
     Variant("chiller-buffer-two-loads", "Буферная ёмкость и два потребителя", "Ч", "open-buffer", 2,
-            "Первый насос подаёт воду от чиллера в открытую ёмкость. Второй обслуживает две параллельные ветви. Подпитка срабатывает по уровню. При минимальном уровне воды проверяют подпор у обоих насосов с учётом потерь на всасывании.",
-            "Чиллер +7/+12 °C, два насоса и две ветви. У открытой ёмкости есть поплавковая подпитка, свободный перелив и нижний дренаж."),
+            "Н-1 забирает воду из открытой ёмкости ниже минимального рабочего уровня и подаёт её в испаритель при +12 °C. Из чиллера вода при +7 °C возвращается в бак. Н-2 подаёт охлаждённую воду двум параллельным потребителям.",
+            "Открытая ёмкость с подпиткой, переливом и дренажом. Первичный контур проходит из бака через Н-1 и испаритель обратно в бак. Н-2 обслуживает две параллельные ветви.",
+            revision="20261130"),
     Variant("chiller-buffer-two-loads-closed", "Буферная ёмкость и два потребителя", "Ч", "closed-buffer", 2,
-            "Закрытая четырёхпатрубковая ёмкость связывает насосные контуры общим объёмом воды. Вверху показаны воздухоотводчик и предохранительный клапан, внизу — дренаж. Подпитка работает по давлению.",
-            "Чиллер +7/+12 °C, закрытая буферная ёмкость, два насоса и две ветви. Расширительный бак подключён к общей системе."),
+            "Н-1 забирает воду из закрытой четырёхпатрубковой ёмкости и подаёт её в испаритель при +12 °C. Из чиллера вода при +7 °C возвращается в ёмкость. Н-2 подаёт её двум параллельным потребителям. Оба контура связаны общим объёмом воды.",
+            "Закрытая буферная ёмкость. Первичный контур проходит из бака через Н-1 и испаритель обратно в бак. Н-2 подаёт воду двум потребителям. К системе подключён расширительный бак.",
+            revision="20261130"),
     Variant("chiller-heat-exchanger", "Теплообменник и один потребитель", "Ч", "hx", 1,
             "На стороне чиллера график +7/+12 °C. У потребителя температуры определяют подбором теплообменника. У каждого контура свой насос, расширительный бак и узел подпитки.",
             "Два закрытых контура. На всех четырёх патрубках теплообменника видны отдельная отсечная арматура и сервисные штуцеры."),
@@ -63,14 +66,21 @@ def render_scheme(v):
     s=Sheet(v.slug,title,v.alt)
     cold,warm,top = tower(s,v.mode=="remote") if v.source=="ГР" else process_source(s,v.source,closed)
     s.zone="Насосный узел Н-1"
-    pump_train(s,top,"Контур источника" if divided else "Контур потребителя",
-               closed=closed and not is_buffer,blowdown=v.source=="ГР",flow_switch=v.source=="Ч")
+    if is_buffer:
+        base = top+36
+        buffer_primary_pump(s,base)
+    else:
+        base = top+233
+        pump_train(s,top,"Контур источника" if divided else "Контур потребителя",
+                   closed=closed,blowdown=v.source=="ГР",flow_switch=v.source=="Ч")
     if divided:
         s.zone="Буферная ёмкость" if is_buffer else "Пластинчатый теплообменник ТО-1"
-        base=top+233
         p_c,p_w,s_c,s_w,next_top=buffer(s,base,opened) if is_buffer else exchanger(s,base)
         s.pipe(f"M{L} {cold} V{p_c}",BLUE)
-        s.pipe(f"M{R} {warm} V{p_w}",RED)
+        if is_buffer:
+            s.pipe(f"M{R} {warm} H{BUFFER_RISER} V{p_w}",RED)
+        else:
+            s.pipe(f"M{R} {warm} V{p_w}",RED)
         s.zone="Насосный узел Н-2"
         pump_train(s,next_top,"Контур потребителей",closed=not opened)
         cold,warm,top=s_c,s_w,next_top
@@ -110,7 +120,7 @@ def parts_list(s):
     if s.count["ПЛ"]:
         notes.append("Перелив отводит воду самотёком через свободный выпуск. Дренаж открывают для опорожнения.")
     if s.slug=="chiller-buffer-two-loads":
-        notes.append("Подпор на всасывании обоих насосов проверяют при минимальном рабочем уровне в ёмкости. Для Н-1 в расчёт включают потери в испарителе и в трубопроводе от ёмкости.")
+        notes.append("При минимальном рабочем уровне воды проверяют располагаемый кавитационный запас каждого насоса с учётом потерь на участке от ёмкости до его всасывающего патрубка. Испаритель расположен на напорной стороне Н-1.")
     if s.slug=="chiller-three-loads":
         notes.append("При отключении отдельных ветвей проверяют минимальный расход через испаритель по паспорту чиллера. При необходимости предусматривают регулируемый перепуск.")
     notes.append("Ду, расходы, напоры насосов, объёмы баков и уставки подбирают для объекта. Число воздухоотводчиков и дренажей уточняют по отметкам трубопроводов.")
@@ -121,7 +131,7 @@ def parts_list(s):
 
 
 def plate(v,s):
-    uri=f"/assets/schemes/{s.slug}.svg?v={REV}"
+    uri=f"/assets/schemes/{s.slug}.svg?v={v.revision}"
     zoom='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5.6"/><path d="M12 12l5 5M5 8h6M8 5v6"/></svg>'
     return (f'<a class="scheme-plate" href="{uri}" aria-label="Увеличить чертёж. {escape(s.title)}">'
             f'<span class="plate-view">{zoom} Увеличить</span><img src="{uri}" width="{W}" height="{s.height}" alt="{escape(v.alt)}"></a>')
@@ -137,7 +147,7 @@ def card(v,s,alternate=None,single=False):
         return ('<article class="scheme-card">'+spec_details(v,s,SOURCES[v.source],2 if single else 3)
                 +f'<figure>{plate(v,s)}<figcaption>{escape(v.caption)}</figcaption></figure></article>')
     av,other=alternate
-    return ('<article class="scheme-card scheme-buffer" data-buffer-card><fieldset class="buffer-choice" hidden><legend>Исполнение ёмкости</legend>'
+    return (f'<article id="{v.slug}" class="scheme-card scheme-buffer" data-buffer-card><fieldset class="buffer-choice" hidden><legend>Исполнение ёмкости</legend>'
             '<label><input type="radio" name="buffer-type" value="open" checked>Открытая</label>'
             '<label><input type="radio" name="buffer-type" value="closed">Закрытая</label></fieldset>'
             +''.join(f'<div class="buffer-pane" data-variant="{key}">'+spec_details(ver,sh,"Чиллер · "+variant,3)
