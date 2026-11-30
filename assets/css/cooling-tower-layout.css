@@ -69,3 +69,7 @@
 .ct-scene-foot #scene-alert{position:static;z-index:auto;flex:0 1 auto;max-width:48%;margin:0 5px;padding:4px 7px;font-size:11px;line-height:1.2}
 .ct-scene-foot #scene-alert[hidden]{display:none}
 @media(max-width:600px){.ct-scene-foot:has(#scene-alert:not([hidden])) .ct-orbit-hint{display:none}}
+
+.ct-building-rule{margin:0 0 16px;padding:9px 12px;border-left:3px solid #527b87;background:#eff5f6;color:#354c54;font-size:14px;line-height:1.55}
+.ct-building-rule strong{color:#203b43}
+.ct-building-rule a{color:#265b91;text-decoration:underline;text-underline-offset:2px;white-space:normal}

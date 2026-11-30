@@ -740,20 +740,21 @@ const LayoutModel = (() => {
   function tower(id,type='centrifugal',tx=0,tz=0){
     return {id,type,mount:'ground',frameH:2,roofH:9,hostId:null,tx,tz,towerAngle:180,
       flow:150,delta:8,exit:{axial:9.5,centrifugal:3.5},intensityMode:'auto',manualIntensity:70,
-      rated:150,row:1,category:'single',exhaustT:30,padId:null,
+      rated:150,row:1,construction:'built',category:'single',exhaustT:30,padId:null,
       sizes:{centrifugal:nominal('centrifugal'),axial:nominal('axial')},
       service:{front:2,right:.8,back:.8,left:.8},
       intake:{centrifugal:{mode:'reference',wall:2.1,pair:4.3},axial:{mode:'reference',wall:.9,pair:1.8}}};
   }
   function initial(){
-    const t=tower(1);t.padId=1;
-    return {version:3,towers:[t],activeId:1,nextTowerId:2,pads:[pad(1,0,1.5,9,7.8)],nextPadId:2,
+    return {version:3,towers:[tower(1)],activeId:1,nextTowerId:2,pads:[],nextPadId:1,
       mistStyle:'visual',wind:4,bearing:180,windMode:'manual',rose:[10,7,8,9,12,18,22,10,4],airT:5,rh:80,cold:false,
-      objects:[object(1,'building',-2,-7.6,0,{l:16,w:10,h:12}),
-        object(2,'road',13,0,90),object(3,'pond',-20,14,0)],nextId:4};
+      objects:[object(1,'building',-2,-7.6,0,{l:16,w:10,h:12})],nextId:2};
   }
   function fittingSite(){
-    const site=initial();site.objects=[];site.nextId=1;site.pads=[pad(1,0,0,12,8)];site.towers[0].towerAngle=0;
+    const site=initial(),t=site.towers[0],platform=pad(1);
+    site.objects=[];site.nextId=1;
+    site.pads=[platform];site.nextPadId=2;
+    t.padId=platform.id;t.towerAngle=0;
     return site;
   }
   const active=s=>s.towers.find(t=>t.id===s.activeId)||s.towers[0];
@@ -1045,6 +1046,7 @@ const LayoutRules=(()=>{
     const single=t.category==='single',roof=t.mount==='roof',small=t.rated<=100;
     if(roof&&o.id===t.hostId)return [null,single?'Собственная кровля. Положение и воздухоснабжение проверяют по проекту.':'Собственная наружная стена, прим. 11. Повышенную часть здания моделируют отдельно.'];
     if(o.kind==='building'){
+      if(t.construction==='modular')return [null,'Для модульной градирни расстояние уточняют по проекту и документации изготовителя. Применимость СП проверяют по типу и характеристикам установки.'];
       if(o.wallGrade!=='F25')return [null,'Морозостойкость ниже F25 или не подтверждена. Проверить защиту стен от увлажнения и обледенения, прим. 7.'];
       if(small)return [15,'Стена F25 и выше, паспортная производительность до 100 м³/ч, прим. 12.'];
       return [single||!roof?21:9,'До стены F25 и выше, строка 5'+(single?', прим. 2.':'.')];
@@ -1236,67 +1238,6 @@ const LayoutPlacement=(()=>{
     t.tx=priorX;t.tz=priorZ;return false;
   }
   return {serviceRects,guideZones,margin,boundsFor,inspect,inletObstacles,inletLimits,referenceSize,distanceInFront,prism,padPlacement,sideText};
-})();
-
-const LayoutState=(()=>{
-  const M=LayoutModel,G=SiteGeometry;
-  function decode(x){
-    if(!x||![1,2,3].includes(x.version))return M.initial();
-    const site=M.initial(),v1=x.version===1;
-    const num=(v,a,b,fallback)=>typeof v==='number'&&Number.isFinite(v)?M.clamp(v,a,b):fallback;
-    const pick=(v,allowed,fallback)=>allowed.includes(v)?v:fallback;
-    for(const [k,a,b] of [['bearing',0,359],['wind',0,25],['airT',-30,45],['rh',5,100]])site[k]=num(x[k],a,b,site[k]);
-    site.mistStyle=pick(x.mistStyle,['visual','saturation'],'visual');
-    site.windMode=pick(x.windMode,['manual','rose'],'manual');site.cold=x.cold===true;
-    if(Array.isArray(x.rose)&&x.rose.length===9)site.rose=x.rose.map(v=>num(v,0,100,0));
-    const ids=new Set();site.objects=[];site.towers=[];site.pads=[];
-    const padIds=new Set();
-    if(x.version===3&&Array.isArray(x.pads))for(const a of x.pads){
-      if(!a||!Number.isSafeInteger(a.id)||a.id<1||padIds.has(a.id))continue;
-      padIds.add(a.id);site.pads.push(M.pad(a.id,num(a.x,-120,120,0),num(a.z,-120,120,0),num(a.l,.1,200,12),num(a.w,.1,200,8),num(a.angle,0,360,0)));
-    }
-    site.nextPadId=Math.max(0,...padIds)+1;
-
-    for(const o of Array.isArray(x.objects)?x.objects:[]){
-      if(!o||!Object.hasOwn(M.kinds,o.kind)||!Number.isSafeInteger(o.id)||o.id<=0||ids.has(o.id))continue;
-      ids.add(o.id);const q=M.object(o.id,o.kind,num(o.x,-300,300,0),num(o.z,-300,300,0),num(o.angle,0,360,0));
-      if(o.kind==='building'){q.l=num(o.l,3,80,q.l);q.w=num(o.w,3,45,q.w);q.h=num(o.h,1,50,q.h);}
-      q.roadUse=pick(o.roadUse,['plant','public','service'],'plant');q.wallGrade=pick(o.wallGrade,['F25','other'],'F25');site.objects.push(q);
-    }
-    site.nextId=Math.max(0,...ids)+1;const tids=new Set();
-    for(const a of (v1?[x]:(Array.isArray(x.towers)?x.towers:[])).slice(0,10)){
-      if(!a)continue;const id=v1?1:a.id;if(!Number.isSafeInteger(id)||id<1||tids.has(id))continue;
-      tids.add(id);const t=M.tower(id,pick(a.type,Object.keys(M.types),'centrifugal'));
-      for(const [k,lo,hi] of [['tx',-120,120],['tz',-120,120],['towerAngle',0,359.99],['frameH',.5,15],['roofH',1,50],['flow',0,1000],['delta',0,25],['manualIntensity',30,100],['rated',1,3000],['row',1,10],['exhaustT',0,55]])t[k]=num(a[k],lo,hi,t[k]);
-      for(const type of Object.keys(M.types)){
-        const sz=a.sizes?.[type],inlet=a.intake?.[type],q=t.sizes[type];
-        for(const k of ['w','d','h'])q[k]=num(sz?.[k],.5,40,q[k]);
-        t.intake[type].mode=pick(inlet?.mode,['reference','project'],'reference');
-        for(const k of ['wall','pair'])t.intake[type][k]=num(inlet?.[k],.1,40,t.intake[type][k]);
-      }
-      for(const k of Object.keys(t.service))t.service[k]=num(a.service?.[k],.001,30,t.service[k]);
-      t.padId=padIds.has(a.padId)?a.padId:null;
-      for(const k of Object.keys(M.types))t.exit[k]=num(a.exit?.[k],0,25,t.exit[k]);
-      t.intensityMode=pick(a.intensityMode,['auto','manual'],'auto');t.mount=pick(a.mount,['roof','frame','ground'],'ground');t.category=pick(a.category,['single','section'],'single');
-      t.hostId=Number.isInteger(a.hostId)?a.hostId:null;
-      if(v1&&t.mount==='roof'){
-        const host=M.object(site.nextId++,'building',t.tx,t.tz,t.towerAngle,{l:15,w:12,h:t.roofH});site.objects.unshift(host);t.hostId=host.id;
-      }
-      if(t.mount==='roof'){t.padId=null;const host=site.objects.find(o=>o.id===t.hostId&&o.kind==='building');if(host)t.roofH=host.h;else t.mount='ground';}
-      site.towers.push(t);
-    }
-    if(!site.towers.length)return M.initial();
-    site.nextTowerId=Math.max(0,...tids)+1;
-    site.activeId=tids.has(x.activeId)?x.activeId:site.towers[0].id;
-    site.nextId=Math.max(site.nextId,num(x.nextId,1,1e6,1));site.nextTowerId=Math.max(site.nextTowerId,num(x.nextTowerId,1,1e6,1));
-    site.nextPadId=Math.max(site.nextPadId,num(x.nextPadId,1,1e6,1));
-    if(!G.validate(site))return site;
-    if(v1){const objects=site.objects;site.objects=objects.filter(o=>site.towers.some(t=>t.hostId===o.id));for(const o of objects){
-      if(site.objects.some(q=>q.id===o.id))continue;site.objects.push(o);if(!G.findSpot(site,o,o.x,o.z))site.objects.pop();
-    }if(!G.validate(site))return site;}
-    return M.initial();
-  }
-  return {decode};
 })();
 
 const LayoutReceptors=(()=>{
@@ -4010,14 +3951,13 @@ const LayoutView = (() => {
     return '<svg class="ct-machine" viewBox="0 0 50 46" aria-hidden="true">'+
       (axial?'<path d="m6 17 19-8 19 6-19 9z" fill="#c5d9d4"/><path d="M10 16V9l14-4 12 4v7l-12 4z" fill="#648d83"/><ellipse cx="23" cy="9" rx="12" ry="4.5" fill="#dce8df" stroke="#608478"/><ellipse cx="23" cy="9" rx="9" ry="3" fill="#3e655e"/><path d="m15 9 8-1 5-1m-5 1 3 4" fill="none" stroke="#aac5b8"/><path d="M6 17l19 7v18L6 35z" fill="#91a6aa"/><path d="m25 24 19-9v20l-19 7z" fill="#647d84"/><path d="m8 29 15 6m-15-3 15 5m5-3 13-6" fill="none" stroke="#b8d9c9" stroke-width="1.3"/>':'<path d="m5 15 22-9 18 6-22 10z" fill="#647982"/><path d="M5 15l18 7v19L5 34z" fill="#b0c0c4"/><path d="m23 22 22-10v20l-22 9z" fill="#81969c"/><path d="m10 15 16-6 12 4-15 6z" fill="#516068"/><path d="m9 24 10 4m-10-1 10 4m-10-1 10 4" stroke="#52696e" fill="none"/>')+'</svg>';
   }
-  const key='cooling-consult.layout.v3',G=SiteGeometry,clone=o=>JSON.parse(JSON.stringify(o));
+  const G=SiteGeometry,clone=o=>JSON.parse(JSON.stringify(o));
   let site=M.initial();
-  try{site=LayoutState.decode(JSON.parse(localStorage.getItem(key)||localStorage.getItem('cooling-consult.layout.v2')||localStorage.getItem('cooling-consult.layout.v1')));}catch(_){}
   let s=M.active(site),report=null,undoSite=null,flashTimer;
   const layers={traces:true,plume:true,intake:true,drift:true,risks:true,gaps:true,mist:true,field:true,service:true,pad:true};
   let tab='tower',selected=site.objects[0]?.id??null,addKind='building',rosePhase=0,slot=-1;
   let paused=false,plan=false,labels=true,grid=true,moving=null,view=null,dirtyFlow=true,dirtyScene=true,queued=false;
-  let selectedPad=site.pads[0]?.id??null,nudgeStep=500,axisSpan=30000,saveTimer;
+  let selectedPad=site.pads[0]?.id??null,nudgeStep=500,axisSpan=30000;
   let axisGesture=null,axisTimer=0,axisFrame=0,axisNeedsFlow=false;
   const axisSpans=[15000,30000,60000,120000,300000];
   const axisBound=target=>target==='o'?300000:120000;
@@ -4097,7 +4037,6 @@ const LayoutView = (() => {
       telemetry(guides.access);
     });
     clearTimeout(axisTimer);axisTimer=setTimeout(()=>finishAxis(false),220);
-    preserve();
   }
   function fitInfo(t,access=report?.access){
     const v=access?.fits.find(f=>f.t===t.id);if(!v)return '';
@@ -4109,7 +4048,6 @@ const LayoutView = (() => {
   }
   const marginText=m=>m==null?'—':m<-.0005?'за краем на '+M.mm(-m)+' мм':'внутри, запас '+M.mm(Math.max(0,m))+' мм';
 
-  function preserve(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(key,JSON.stringify(site));}catch(_){}},220);}
   function chooseRoseStart(){
     const sum=site.rose.reduce((a,b)=>a+b,0);if(!sum){slot=8;rosePhase=0;return;}
     const k=site.rose.indexOf(Math.max(...site.rose));
@@ -4157,7 +4095,7 @@ const LayoutView = (() => {
     if(dirtyFlow||dirtyScene){const wi=M.wind(site,slot);report=LayoutAnalysis.estimate(site,wi);view.setFlow(report);renderReport();}
     dirtyScene=dirtyFlow=false;telemetry();syncFields();
   }
-  function invalidate(geometry=false,flow=true){dirtyScene=dirtyScene||geometry;dirtyFlow=dirtyFlow||flow;if(!queued){queued=true;requestAnimationFrame(flush);}preserve();}
+  function invalidate(geometry=false,flow=true){dirtyScene=dirtyScene||geometry;dirtyFlow=dirtyFlow||flow;if(!queued){queued=true;requestAnimationFrame(flush);}}
   function choose(id,title,items,current){
     return '<label class="ct-select-label" for="'+id+'">'+title+'</label><select class="ct-select-input" id="'+id+'">'+items.map(([k,v])=>'<option value="'+k+'"'+(String(current)===String(k)?' selected':'')+'>'+v+'</option>').join('')+'</select>';
   }
@@ -4169,6 +4107,7 @@ const LayoutView = (() => {
     const mount='<div class="ct-choice-list">'+options.map(([k,ic,text])=>'<button type="button" class="ct-choice" data-action="mount" data-value="'+k+'" aria-pressed="'+(s.mount===k)+'">'+I(ic)+'<strong>'+text+'</strong><b class="ct-radio"></b></button>').join('')+'</div>'+
       (s.mount==='roof'?choose('roof-host','Здание под градирней',site.objects.filter(o=>o.kind==='building').map(o=>[o.id,G.label(site,o.id)]),s.hostId):choose('tower-pad','Граница площадки',[[0,'Без заданной границы'],...site.pads.map(p=>[p.id,G.label(site,'p'+p.id)])],s.padId||0))+
       (s.mount!=='ground'?lineInputs(dimension('frameMm','Высота рамы',500,15000),...(s.mount==='roof'?[dimension('roofMm','Высота здания',1000,50000)]:[])):'')+'<div class="ct-readout" id="mount-stat"></div>';
+    const construction=choose('tower-construction','Исполнение градирни',[['built','Строительная'],['modular','Модульная']],s.construction);
     const category=choose('tower-category','Категория по СП',[['single','Одновентиляторная'],['section','Вентиляторная секционная']],s.category);
     const lim=P.inletLimits(s),isRef=P.referenceSize(s);
     const own=choose('inlet-mode','Расстояния для всаса',isRef?[['reference','По компоновочному аналогу'],['project','Задать по паспорту']]:[['project','Проектные значения']],lim.reference?'reference':'project');
@@ -4181,7 +4120,7 @@ const LayoutView = (() => {
       '<details class="ct-subdetails" data-keep="inlet"><summary>Свободный объём перед всасом</summary>'+own+lineInputs(dimension('req-wall','До препятствия',100,40000,'мм',lim.reference),dimension('req-pair','Встречный всас',100,40000,'мм',lim.reference))+
       note(isRef?'Ориентиры аналога можно заменить паспортными значениями.':'Габариты изменены. Проверьте заданные расстояния по паспорту своей градирни.')+
       note('Размер окна по высоте '+M.mm(M.inletHeight(s))+' мм. Проверяется вся сторона корпуса.')+'</details>'+
-      '<details class="ct-subdetails" data-keep="tower-rules"><summary>Исходные данные для СП</summary>'+category+field('rated','Паспортная производительность','м³/ч',1,3000,1)+field('row','Номер ряда градирен','',1,10)+note('Одинаковый номер означает один компоновочный ряд.')+'</details>';
+      '<details class="ct-subdetails" data-keep="tower-rules"><summary>Исходные данные для СП</summary>'+construction+category+field('rated','Паспортная производительность','м³/ч',1,3000,1)+field('row','Номер ряда градирен','',1,10)+note('Одинаковый номер означает один компоновочный ряд.')+'</details>';
   }
   function objectsPanel(){
     const o=obj(),options=Object.entries(M.kinds).map(([k,v])=>'<option value="'+k+'"'+(k===addKind?' selected':'')+'>'+v.name+'</option>').join('');
@@ -4368,7 +4307,7 @@ const LayoutView = (() => {
       changeField(k,pos);return;
     }
     if(a==='demo'||a==='demo-pad'){
-      if(!changeSite(()=>{site=a==='demo'?M.initial():M.fittingSite();s=M.active(site);selected=site.objects[0]?.id??null;selectedPad=site.pads[0]?.id??null;},{rebuild:true,text:'Пример открыт. К предыдущей расстановке можно вернуться кнопкой «Отменить изменение».'}))return;
+      if(!changeSite(()=>{site=a==='demo'?M.initial():M.fittingSite();s=M.active(site);selected=site.objects[0]?.id??null;selectedPad=site.pads[0]?.id??null;},{rebuild:true,text:a==='demo'?'Исходная сцена восстановлена.':'Открыта свободная площадка.'}))return;
       chooseRoseStart();stopMoving();setTab(a==='demo'?'tower':'pads');flush();mode(a==='demo-pad');view.reset();return;
     }
     if(a==='add-pad'){
@@ -4451,16 +4390,17 @@ const LayoutView = (() => {
     const el=e.target;
     if(el.type==='range'&&el.dataset.axisOwner){if(el.valueAsNumber!==value(el.dataset.key))slideAxis(el);finishAxis();return;}
     if(el.hasAttribute('data-axis-span')){axisSpan=Number(el.value);syncFields();return;}
-    if(el.id==='mist-style'){site.mistStyle=el.value==='saturation'?'saturation':'visual';view.setMistStyle(site.mistStyle);preserve();return;}
+    if(el.id==='mist-style'){site.mistStyle=el.value==='saturation'?'saturation':'visual';view.setMistStyle(site.mistStyle);return;}
     if(el.hasAttribute('data-nudge-step')){nudgeStep=Number(el.value);for(const sel of app.querySelectorAll('[data-nudge-step]'))sel.value=el.value;return;}
     if(el.id==='selected-pad'){selectedPad=Number(el.value)||null;stopMoving();panels();view.select(selectedPad==null?null:'p'+selectedPad);return;}
     if(el.id==='tower-pad'){changeSite(()=>{s.padId=Number(el.value)||null;},{rebuild:true,text:'Граница для проверки выбрана. Положение градирни сохранено.'});return;}
     if(el.id==='inlet-mode'){const mode=el.value;changeSite(()=>{const old=P.inletLimits(s),input=s.intake[s.type];if(mode==='project'&&old.reference){input.wall=old.wall;input.pair=old.pair;}input.mode=mode;},{rebuild:true});return;}
     if(el.id==='current-tower'){setActive(+el.value);return;}
-    const extra=['roof-host','tower-category','cold-region','wall-grade','road-use'];
+    const extra=['roof-host','tower-construction','tower-category','cold-region','wall-grade','road-use'];
     if(extra.includes(el.id)){
       const id=el.id,v=el.value;changeSite(()=>{
         if(id==='roof-host')return G.mount(site,s,'roof',+v);
+        if(id==='tower-construction')s.construction=v;
         if(id==='tower-category')s.category=v;
         if(id==='cold-region')site.cold=v==='yes';
         if(id==='wall-grade'&&obj())obj().wallGrade=v;
@@ -4506,5 +4446,4 @@ const LayoutView = (() => {
   });
   flush();mode(false);view.reset();app.dataset.renderer=view.backend;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('pause').click();
-  window.addEventListener('pagehide',()=>{try{localStorage.setItem(key,JSON.stringify(site));}catch(_){}});
 })();
