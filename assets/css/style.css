@@ -470,7 +470,7 @@ a.case:hover{transform:translateY(-6px);color:var(--ink)}
 .prose ul{list-style:square}
 .prose ol{list-style:decimal}
 .prose li+li{margin-top:6px}
-.prose a{color:var(--blueprint);text-decoration:underline}
+.prose a:where(:not(.btn)){color:var(--blueprint);text-decoration:underline}
 .prose table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface)}
 .prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .prose th{font-size:13px;font-weight:600;color:var(--muted);background:var(--paper)}
