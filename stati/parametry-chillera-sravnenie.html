@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основные параметры чиллера и сравнение расчётных листов | Cooling Consult</title>
+<meta name="description" content="Как сравнить чиллеры по холодопроизводительности, EER, IPLV, расходу, потерям давления и минимальной нагрузке. Пример двух расчётных листов.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html">
+<meta property="og:title" content="Основные параметры чиллера и сравнение расчётных листов | Cooling Consult">
+<meta property="og:description" content="Как сравнить чиллеры по холодопроизводительности, EER, IPLV, расходу, потерям давления и минимальной нагрузке. Пример двух расчётных листов.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html">
+<meta property="og:image" content="https://www.cooling-consalt.ru/assets/img/equipment/chiller.webp">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Cooling Consult">
+<meta property="article:published_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/inter.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261130-prose-buttons">
+<script src="/assets/js/page-init.js?v=20261116-security"></script>
+<link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
+<script defer src="/assets/js/engineering.js?v=20261126"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html#article","url":"https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html"},"inLanguage":"ru-RU","headline":"Основные параметры чиллера и как сравнить варианты","description":"Как сравнить чиллеры по холодопроизводительности, EER, IPLV, расходу, потерям давления и минимальной нагрузке. Пример двух расчётных листов.","articleSection":"Чиллеры","datePublished":"2026-11-30","dateModified":"2026-11-30","image":["https://www.cooling-consalt.ru/assets/img/equipment/chiller.webp"],"author":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"},"publisher":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"},"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://www.cooling-consalt.ru/novosti.html#chillery","name":"Как выбрать чиллер?","url":"https://www.cooling-consalt.ru/novosti.html#chillery"},"citation":["https://www.ahrinet.org/certification/ahri-certification-programs/air-cooled-water-chilling-packages-using-vapor-compression-cycle-accl","https://www.ahrinet.org/certification/ahri-certification-programs/water-cooled-water-chilling-and-heat-pump-water-heating-packages-using-vapor-compression-cycle-wccl","https://www.eurovent-certification.com/en/cms/news/eurovent-association-publishes-process-chiller-recommendation"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Новости","item":"https://www.cooling-consalt.ru/novosti.html"},{"@type":"ListItem","position":3,"name":"Как выбрать чиллер?","item":"https://www.cooling-consalt.ru/novosti.html#chillery"},{"@type":"ListItem","position":4,"name":"Основные параметры чиллера и как сравнить варианты","item":"https://www.cooling-consalt.ru/stati/parametry-chillera-sravnenie.html"}]}]}</script>
+<link rel="stylesheet" href="/assets/css/gradirni-articles.css?v=20261126">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Cooling Consult — на главную">
+      <img src="/assets/img/mark.svg" width="36" height="36" alt="">
+      <span class="brand__text"><span class="brand__name"><b>Cooling</b> Consult</span><span class="brand__sub">Инженерный консалтинг</span></span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="/uslugi.html">Услуги</a>
+      <a href="/proekty.html">Кейсы</a>
+      <a class="is-active" href="/novosti.html">Новости</a>
+      <a href="/#kak-rabotaem">Как работаем</a>
+      <div class="nav__dd">
+        <a href="/equipment.html">Оборудование</a>
+        <div class="nav__sub">
+          <a href="/equipment-teploobmenniki.html">Теплообменники</a>
+          <a href="/equipment-nasosy.html">Насосное оборудование</a>
+          <a href="/equipment-zip.html">ЗИП</a>
+          <a href="/equipment-gradirni.html">Градирни</a>
+          <a href="/equipment-chillery.html">Чиллеры</a>
+          <a href="/equipment-emkosti.html">Емкости</a>
+        </div>
+      </div>
+<details class="eng-menu eng-menu--desk"><summary>Инженерный центр</summary>
+<div class="eng-menu__panel">
+<details name="eng-group-desk"><summary>Принципиальные схемы</summary><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></details>
+<details name="eng-group-desk"><summary>Расчёты онлайн</summary><a href="/kalkulyatory.html">Калькуляторы</a><a href="/spravochniki.html">Справочники</a></details>
+<details name="eng-group-desk"><summary>Проектирование</summary><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></details>
+<a href="/konstruktor-tz.html">Конструктор технических заданий</a>
+</div></details>
+      <a href="/contacts.html">Контакты</a>
+    </nav>
+    <div class="hdr-actions">
+
+      <a class="btn btn--primary btn--sm" href="/contacts.html">Контакты <span class="arr" aria-hidden="true">→</span></a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Мобильное меню">
+    <a class="mnav__link" href="/uslugi.html">Услуги <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/proekty.html">Кейсы <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/novosti.html">Новости <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/#kak-rabotaem">Как работаем <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/equipment.html">Оборудование <span aria-hidden="true">→</span></a>
+    <div class="mnav__sub">
+      <a class="mnav__sublink" href="/equipment-teploobmenniki.html">Теплообменники</a>
+      <a class="mnav__sublink" href="/equipment-nasosy.html">Насосное оборудование</a>
+      <a class="mnav__sublink" href="/equipment-zip.html">ЗИП</a>
+      <a class="mnav__sublink" href="/equipment-gradirni.html">Градирни</a>
+      <a class="mnav__sublink" href="/equipment-chillery.html">Чиллеры</a>
+      <a class="mnav__sublink" href="/equipment-emkosti.html">Емкости</a>
+    </div>
+<details class="eng-menu eng-menu--mobile"><summary>Инженерный центр</summary>
+<div class="eng-menu__panel">
+<details name="eng-group-mobile"><summary>Принципиальные схемы</summary><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></details>
+<details name="eng-group-mobile"><summary>Расчёты онлайн</summary><a href="/kalkulyatory.html">Калькуляторы</a><a href="/spravochniki.html">Справочники</a></details>
+<details name="eng-group-mobile"><summary>Проектирование</summary><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></details>
+<a href="/konstruktor-tz.html">Конструктор технических заданий</a>
+</div></details>
+    <a class="mnav__link" href="/contacts.html">Контакты <span aria-hidden="true">→</span></a>
+    <div class="mnav__foot">
+      <a class="btn btn--primary btn--block" href="/contacts.html">Контакты <span class="arr" aria-hidden="true">→</span></a>
+
+
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<article aria-labelledby="h1" class="tower-article">
+  <header class="page-hero gridbg sec tower-hero">
+    <div class="wrap">
+      <div class="page-hero__main">
+        <nav class="crumbs" aria-label="Хлебные крошки">
+          <ol>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/novosti.html">Новости</a></li>
+            <li><a href="/novosti.html#chillery">Как выбрать чиллер?</a></li>
+            <li><span aria-current="page">Основные параметры чиллера и как сравнить варианты</span></li>
+          </ol>
+        </nav>
+        <h1 id="h1" class="h1--long">Основные параметры чиллера и как сравнить варианты</h1>
+        <p class="lead">Сравнивайте чиллеры по расчётным листам для одной точки. У обоих вариантов должны совпадать состав и температуры хладоносителя, требуемая нагрузка и условия отвода тепла. После этого сравните электрическую мощность, потери давления, регулирование и комплектацию.</p>
+        <p class="tower-byline">Cooling Consult <span aria-hidden="true">·</span> <time datetime="2026-11-30">30 ноября 2026</time></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="sec tower-reading">
+    <div class="wrap tower-grid">
+      <nav class="tower-toc" aria-label="Содержание статьи">
+        <p>В статье</p>
+        <ul>
+          <li><a href="#list-podbora">Что искать в расчётном листе чиллера</a></li>
+          <li><a href="#effektivnost">Что означают EER, IPLV, SEER и SEPR</a></li>
+          <li><a href="#primer">Пример сравнения двух воздушных чиллеров</a></li>
+          <li><a href="#voprosy">Частые вопросы о характеристиках</a></li>
+        </ul>
+      </nav>
+      <div class="prose tower-copy">
+        <section aria-labelledby="list-podbora">
+          <h2 id="list-podbora">Что искать в расчётном листе чиллера</h2>
+          <div class="tower-table"><table>
+            <caption>Параметры для сравнения коммерческих предложений</caption>
+            <thead><tr><th scope="col">Параметр</th><th scope="col">Что зафиксировать</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Холодопроизводительность, кВт</th><td>Полезная мощность на испарителе при требуемой температуре подачи и условиях отвода тепла. Запросите отдельно максимальную доступную мощность в этих условиях.</td></tr>
+              <tr><th scope="row">Хладоноситель</th><td>Вода или тип и концентрация гликоля, температура на входе и выходе, расход в м³/ч, потеря давления в кПа.</td></tr>
+              <tr><th scope="row">Условия на конденсаторе</th><td>Воздух по сухому термометру для воздушной модели. Для водяной — температура на входе, расчётный расход и допустимая потеря давления.</td></tr>
+              <tr><th scope="row">Электрическая мощность, кВт</th><td>Потребление в расчётной точке, состав учтённых нагрузок, максимальный ток и данные для проверки электроснабжения.</td></tr>
+              <tr><th scope="row">Работа на частичной нагрузке</th><td>Минимальная устойчивая мощность, число ступеней, диапазон регулирования и кВт потребления на характерных режимах.</td></tr>
+              <tr><th scope="row">Размещение и шум</th><td>Габариты, эксплуатационная масса, сервисные проходы. Для шума — звуковая мощность или звуковое давление с расстоянием и условиями измерения.</td></tr>
+            </tbody>
+          </table></div>
+          <p>Если в КП указан номинал «350 кВт» при +32 °C, а ваш расчётный режим +35 °C, запросите расчёт при +35 °C. Для разных схем отвода тепла задайте один климат площадки и одну задачу потребителя. Температуру воды на конденсаторе водяного чиллера подтвердите расчётом градирни или другого охладителя.</p>
+        </section>
+
+        <section aria-labelledby="effektivnost">
+          <h2 id="effektivnost">Что означают EER, IPLV, SEER и SEPR</h2>
+          <p><strong>EER</strong> в кВт/кВт — отношение холодопроизводительности к электрической мощности в заданной точке. Уточните единицы и границу расчёта. Например, показатель с учётом вентиляторов чиллера сравнивают с рассчитанным по тому же составу оборудования.</p>
+          <p><strong>IPLV</strong> характеризует эффективность при частичной нагрузке по стандартной методике AHRI. <strong>SEER</strong> характеризует сезонную эффективность охлаждения для комфорта, а <strong>SEPR</strong> используют для оценки сезонной эффективности ряда технологических чиллеров. Методики, условия и единицы этих показателей различаются.</p>
+          <p>Для бюджета предприятия запросите потребление на характерных точках объекта. Умножьте мощность всей системы на часы каждого режима, включая работу насосов и оборудования отвода тепла, и сложите значения. Для тарифа с платой за мощность проверьте также пиковую электрическую нагрузку.</p>
+        </section>
+
+        <section aria-labelledby="primer">
+          <h2 id="primer">Пример сравнения двух воздушных чиллеров</h2>
+          <p>Условные модели рассчитаны на общий режим. Вода на входе и выходе +12/+7 °C, расход около 60 м³/ч, температура воздуха +35 °C. Оба чиллера покрывают нагрузку 350 кВт при расчётных условиях.</p>
+          <div class="tower-table"><table>
+            <caption>Два расчётных листа при нагрузке 350 кВт</caption>
+            <thead><tr><th scope="col">Характеристика</th><th scope="col">Вариант А</th><th scope="col">Вариант Б</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Мощность чиллера с вентиляторами</th><td>118 кВт</td><td>106 кВт</td></tr>
+              <tr><th scope="row">EER в расчётной точке</th><td>2,97 кВт/кВт</td><td>3,30 кВт/кВт</td></tr>
+              <tr><th scope="row">Потеря давления в испарителе</th><td>56 кПа</td><td>70 кПа</td></tr>
+              <tr><th scope="row">Минимальная устойчивая холодопроизводительность при заданной температуре воды на выходе и расчётной температуре воздуха</th><td>82 кВт</td><td>105 кВт</td></tr>
+            </tbody>
+          </table></div>
+          <p>В расчётной точке вариант Б потребляет на 12 кВт меньше, при этом у испарителя выше сопротивление. Сверьте рабочую точку насоса. При ночной нагрузке 90 кВт и тех же температурах подачи и воздуха вариант А покрывает её непрерывно, а для Б нужно оценить цикличность работы. Если ночью воздух холоднее, запросите расчёт минимальной мощности при фактических условиях.</p>
+        </section>
+
+        <section aria-labelledby="voprosy">
+          <h2 id="voprosy">Частые вопросы о характеристиках</h2>
+          <h3>Где посмотреть полную потребляемую мощность системы?</h3>
+          <p>В расчёте хладоцентра. Возьмите данные чиллера и добавьте внешние насосы, вентиляторы и другое оборудование, которое включается в выбранном режиме. В коммерческом предложении проверьте, что уже входит в заявленную мощность.</p>
+          <h3>Можно ли сравнить цену за киловатт холода?</h3>
+          <p>Да, после подтверждения полезной мощности в одной точке и приведения поставок к одинаковым границам. Отдельно сопоставьте затраты на монтаж, электричество и обслуживание. Список документов и условий доступен в статье <a href="/stati/gde-kupit-chiller.html">о выборе поставщика чиллера</a>.</p>
+        </section>
+
+        <section aria-labelledby="istochniki">
+          <h2 id="istochniki">Источники</h2>
+          <ul>
+            <li><a href="https://www.ahrinet.org/certification/ahri-certification-programs/air-cooled-water-chilling-packages-using-vapor-compression-cycle-accl">AHRI. Подтверждаемые характеристики воздушных чиллеров и методики испытаний</a></li>
+            <li><a href="https://www.ahrinet.org/certification/ahri-certification-programs/water-cooled-water-chilling-and-heat-pump-water-heating-packages-using-vapor-compression-cycle-wccl">AHRI. Подтверждаемые характеристики водоохлаждаемых чиллеров</a></li>
+            <li><a href="https://www.eurovent-certification.com/en/cms/news/eurovent-association-publishes-process-chiller-recommendation">Eurovent. Сезонная эффективность технологических чиллеров и показатель SEPR</a></li>
+          </ul>
+        </section>
+
+        <nav class="tower-series" aria-labelledby="h-chiller-series">
+          <h2 id="h-chiller-series">Ещё о выборе чиллера</h2>
+          <ul>
+            <li><a href="/stati/chto-takoe-chiller.html">Что такое чиллер и как он работает</a></li>
+            <li><a href="/stati/kak-vybrat-chiller.html">Как подобрать чиллер под задачу</a></li>
+            <li><a href="/stati/gde-kupit-chiller.html">Где купить чиллер и как проверить поставщика</a></li>
+            <li><a href="/stati/vintovoy-ili-spiralnyy-chiller.html">Винтовой и спиральный компрессоры</a></li>
+            <li><a href="/stati/monoblochnyy-chiller-ili-vynosnoy-kondensator.html">Моноблок и выносной конденсатор</a></li>
+            <li><a href="/stati/chiller-s-vodyanym-ohlazhdeniem-kondensatora.html">Водяное охлаждение конденсатора и окупаемость</a></li>
+          </ul>
+          <p><a href="/equipment-chillery.html">Промышленные чиллеры и данные для подбора</a></p>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="foot-brand" href="/"><img src="/assets/img/mark.svg" width="32" height="32" alt=""><span><b>Cooling</b> Consult</span></a>
+        <p>Инженерный консалтинг: холодоснабжение и водооборотные циклы. Санкт-Петербург, работаем по всей России.</p>
+      </div>
+      <nav class="foot-col" aria-label="Услуги">
+        <h2>Услуги</h2>
+        <a href="/uslugi-teo.html">ТЭО</a>
+        <a href="/uslugi-obsledovanie.html">Обследование систем</a>
+        <a href="/uslugi-ekspertiza-tkp.html">Анализ предложений</a>
+        <a href="/uslugi-proverka-rd.html">Проверка документации</a>
+        <a href="/uslugi-tendery-otbor.html">Тендеры и квалификация</a>
+        <a href="/uslugi.html">Все услуги</a>
+      <a href="/inzhenernyy-tsentr.html">Инженерный центр</a>
+      </nav>
+      <nav class="foot-col" aria-label="Оборудование">
+        <h2>Оборудование</h2>
+        <a href="/equipment-teploobmenniki.html">Теплообменники</a>
+        <a href="/equipment-nasosy.html">Насосное оборудование</a>
+        <a href="/equipment-zip.html">ЗИП</a>
+        <a href="/equipment-gradirni.html">Градирни</a>
+        <a href="/equipment-chillery.html">Чиллеры</a>
+        <a href="/equipment-emkosti.html">Емкости</a>
+      </nav>
+      <div class="foot-col foot-col--mono">
+        <h2>Контакты</h2>
+        <a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a>
+        <a href="tel:+78126407947">8 812 640 79 47</a>
+        <a href="https://t.me/Cooling_C" target="_blank" rel="noopener">Telegram @Cooling_C</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cooling Consult · ИП Лозинский Р. М.</span>
+      <nav class="foot-legal" aria-label="Документы">
+        <a href="/privacy.html">О данных на сайте</a>
+
+        <a href="/terms.html">Пользовательское соглашение</a>
+
+
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=20261116-contact-only" defer></script>
+</body>
+</html>
