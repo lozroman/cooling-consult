@@ -25,8 +25,8 @@
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
-<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261126c">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261130a"></script>
+<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201">
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261201"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -393,15 +393,98 @@
 </article>
 <article class="tc-tool" id="poteri-davleniya" aria-labelledby="poteri-davleniya-title">
 <h2 id="poteri-davleniya-title" tabindex="-1">Потери давления в трубопроводе</h2>
-<p class="tc-tool-intro">Рассчитайте сопротивление прямой трубы и местные потери на арматуре и поворотах.</p>
+<p class="tc-tool-intro">Рассчитайте потери давления в трубе, отводах, арматуре и подключённом оборудовании.</p>
 <div class="tc-body">
 <form class="tc-form" aria-label="Потери давления в трубопроводе" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
 <div class="tc-fields">
 <div class="tc-field"><label for="poteri-davleniya-flow">Объёмный расход</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-flow" name="flow" aria-describedby="poteri-davleniya-flow-unit" required value="100" autocomplete="off" maxlength="32" data-min="0"><span id="poteri-davleniya-flow-unit">м³/ч</span></span></div>
 <div class="tc-field"><label for="poteri-davleniya-diameter">Внутренний диаметр</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-diameter" name="diameter" aria-describedby="poteri-davleniya-diameter-unit" required value="150" autocomplete="off" maxlength="32" data-gt="0"><span id="poteri-davleniya-diameter-unit">мм</span></span></div>
 <div class="tc-field"><label for="poteri-davleniya-length">Длина участка</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-length" name="length" aria-describedby="poteri-davleniya-length-unit" required value="100" autocomplete="off" maxlength="32" data-min="0"><span id="poteri-davleniya-length-unit">м</span></span></div>
-<div class="tc-field"><label for="poteri-davleniya-zeta">Сумма местных сопротивлений Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" required value="5" autocomplete="off" maxlength="32" data-min="0"></span></div>
 </div>
+<section class="tc-loss-group" data-loss-group="fittings" aria-labelledby="pipe-fittings-title">
+  <h3 class="tc-form-section" id="pipe-fittings-title">Местные сопротивления Σζ</h3>
+  <p class="tc-help">Выберите тип и количество. Табличный ζ на один элемент можно заменить своим.</p>
+  <div data-loss-items></div>
+  <button type="button" class="btn btn--outline tc-loss-add" data-add-loss>Добавить отвод или арматуру</button>
+  <template>
+    <div class="tc-loss-row" data-loss-row>
+      <div class="tc-fields">
+        <div class="tc-field tc-field--wide">
+          <label>Отвод или арматура</label>
+          <span class="tc-select-box"><select data-loss-field="type">
+            <optgroup label="Отводы">
+              <option data-zeta="0,90">Отвод 90° с коротким радиусом</option>
+              <option data-zeta="0,75">Отвод 90° со средним радиусом</option>
+              <option data-zeta="0,60">Отвод 90° с длинным радиусом</option>
+              <option data-zeta="0,42">Отвод 45°</option>
+            </optgroup>
+            <optgroup label="Тройники">
+              <option data-zeta="0,60">Тройник, проход прямо</option>
+              <option data-zeta="1,80">Тройник, через ответвление</option>
+            </optgroup>
+            <optgroup label="Арматура при полном открытии">
+              <option data-zeta="0,06">Шаровой кран</option>
+              <option data-zeta="0,19">Задвижка</option>
+              <option data-zeta="0,60">Дисковый поворотный затвор</option>
+              <option data-zeta="2,50">Обратный клапан поворотный</option>
+              <option data-zeta="10">Запорный клапан (вентиль)</option>
+            </optgroup>
+            <optgroup label="Прочие сопротивления">
+              <option data-zeta="0,50">Вход в трубу с острой кромкой</option>
+              <option data-zeta="1,00">Выход из трубы в ёмкость</option>
+              <option>Свой коэффициент ζ</option>
+            </optgroup>
+          </select></span>
+        </div>
+        <div class="tc-field"><label>Количество</label><span class="tc-input"><input type="text" inputmode="numeric" data-loss-field="quantity" data-integer data-min="1" value="1" required autocomplete="off" maxlength="10"><span>шт.</span></span></div>
+        <div class="tc-field"><label>ζ на один элемент</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" required autocomplete="off" maxlength="32"></span></div>
+      </div>
+      <button type="button" class="tc-reset tc-loss-remove" data-remove-loss>Удалить позицию</button>
+    </div>
+  </template>
+  <details class="tc-disclosure tc-loss-manual">
+    <summary>Добавить готовую сумму Σζ</summary>
+    <div class="tc-field"><label for="poteri-davleniya-zeta">Дополнительная сумма Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" aria-describedby="pipe-zeta-hint" required value="0" autocomplete="off" maxlength="32" data-min="0"></span></div>
+    <p class="tc-hint" id="pipe-zeta-hint">Это значение прибавится к коэффициентам из списка.</p>
+  </details>
+</section>
+<section class="tc-loss-group" data-loss-group="equipment" aria-labelledby="pipe-equipment-title">
+  <h3 class="tc-form-section" id="pipe-equipment-title">Оборудование с паспортным перепадом</h3>
+  <p class="tc-help" id="pipe-equipment-hint">Введите перепад на одну единицу при заданном расходе. Для ПТО берите значение по стороне расчётного контура. Количество относится к последовательно установленным приборам.</p>
+  <div data-loss-items></div>
+  <button type="button" class="btn btn--outline tc-loss-add" data-add-loss>Добавить оборудование</button>
+  <template>
+    <div class="tc-loss-row" data-loss-row>
+      <div class="tc-fields tc-loss-equipment-fields">
+        <div class="tc-field tc-field--wide">
+          <label>Тип оборудования</label>
+          <span class="tc-select-box"><select data-loss-field="type">
+            <option>ПТО (пластинчатый теплообменник)</option>
+            <option>Кожухотрубный теплообменник</option>
+            <option>Сетчатый фильтр</option>
+            <option>Дисковый фильтр</option>
+            <option>Регулирующий клапан</option>
+            <option>Расходомер</option>
+            <option>Испаритель чиллера</option>
+            <option>Другое оборудование</option>
+          </select></span>
+        </div>
+        <div class="tc-field"><label>Количество</label><span class="tc-input"><input type="text" inputmode="numeric" data-loss-field="quantity" data-integer data-min="1" value="1" required autocomplete="off" maxlength="10"><span>шт.</span></span></div>
+        <div class="tc-field"><label>Δp на единицу</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" aria-describedby="pipe-equipment-hint" required autocomplete="off" maxlength="32"></span></div>
+        <div class="tc-field">
+          <label>Единица Δp</label>
+          <span class="tc-select-box tc-loss-units"><select data-loss-field="unit">
+            <option value="kpa">кПа</option>
+            <option value="bar">бар</option>
+            <option value="mpa">МПа</option>
+            <option value="mwc">м вод. ст.</option>
+          </select></span>
+        </div>
+      </div>
+      <button type="button" class="tc-reset tc-loss-remove" data-remove-loss>Удалить позицию</button>
+    </div>
+  </template>
+</section>
 <details class="tc-disclosure"><summary>Труба и свойства жидкости</summary><p class="tc-help">Шероховатость относится к внутренней поверхности трубы. В примере свойства воды взяты при 20 °C.</p><div class="tc-fields">
 <div class="tc-field"><label for="poteri-davleniya-roughness">Абсолютная шероховатость</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-roughness" name="roughness" aria-describedby="poteri-davleniya-roughness-unit" required value="0,10" autocomplete="off" maxlength="32" data-min="0"><span id="poteri-davleniya-roughness-unit">мм</span></span></div>
 <div class="tc-field"><label for="poteri-davleniya-viscosity">Кинематическая вязкость</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-viscosity" name="viscosity" aria-describedby="poteri-davleniya-viscosity-unit" required value="1,004" autocomplete="off" maxlength="32" data-gt="0"><span id="poteri-davleniya-viscosity-unit">мм²/с</span></span></div>
@@ -410,11 +493,15 @@
 <div class="tc-actions"><button type="submit" class="btn btn--primary">Рассчитать</button><button type="reset" class="tc-reset">Вернуть пример</button></div>
 </fieldset></form>
 <div class="tc-result" role="region" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true" tabindex="-1">
-<h3 class="tc-result-label">Потери давления</h3><p class="tc-number"><strong>22,11</strong><span class="tc-main-unit">кПа</span></p>
-<dl class="tc-metrics"><div><dt>По длине трубы</dt><dd>15,94 кПа</dd></div><div><dt>В местных сопротивлениях</dt><dd>6,16 кПа</dd></div><div><dt>Потеря напора</dt><dd>2,26 м</dd></div><div><dt>Число Рейнольдса</dt><dd>234 846</dd></div></dl></div>
+<h3 class="tc-result-label">Потери давления</h3><p class="tc-number"><strong>15,94</strong><span class="tc-main-unit">кПа</span></p>
+<dl class="tc-metrics"><div><dt>По длине трубы</dt><dd>15,94 кПа</dd></div><div><dt>Местные потери</dt><dd>0 кПа</dd></div><div><dt>На оборудовании</dt><dd>0 кПа</dd></div><div><dt>Сумма местных сопротивлений Σζ</dt><dd>0</dd></div><div><dt>Потеря напора</dt><dd>1,63 м</dd></div><div><dt>Число Рейнольдса</dt><dd>234 846</dd></div></dl></div>
 </div>
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
-<p class="tc-expression">Δp = (λ · L / D + Σζ) · ρ · v² / 2</p><p>В системе СИ формула даёт Па, результат переведён в кПа. λ — коэффициент Дарси. При Re ≤ 2300 используется 64/Re, при Re ≥ 4000 решается уравнение Кольбрука. Между границами применяется линейная интерполяция. Расчёт относится к одному полностью заполненному участку постоянного диаметра.</p></details>
+<p class="tc-expression">Δp = (λ · L / D + Σζ) · ρ · v² / 2 + Σ(n · Δp₁)</p>
+<p>Σζ складывается из коэффициентов элементов, умноженных на их количество, и дополнительной суммы. Δp₁ — паспортный перепад на одной единице оборудования. При изменении расхода обновите Δp₁ по данным производителя. Для фильтра учитывайте его расчётное состояние.</p>
+<p>Расчёт относится к одному полностью заполненному участку постоянного диаметра. В системе СИ формула даёт Па, результат показан в кПа. Для ввода перепада 1 м вод. ст. принят равным примерно 9,807 кПа.</p>
+<p>λ — коэффициент Дарси. При Re ≤ 2300 используется 64/Re, при Re ≥ 4000 решается уравнение Кольбрука. Между границами применяется линейная интерполяция. Табличные ζ ориентировочные, для арматуры приведены значения при полном открытии.</p>
+<p>Таблицы коэффициентов ζ — <a href="https://directives.nrcs.usda.gov/sites/default/files2/1720463089/Chapter%204%20-%20Pipe%20Flow.pdf#page=22">NRCS, рис. 4–14</a> и <a href="https://www.publications.usace.army.mil/portals/76/publications/engineermanuals/em_1110-1-4008.pdf#page=41">USACE, табл. 3–3</a>.</p></details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#napor-i-moshchnost-nasosa">Напор и мощность насоса</a><a href="#skorost-v-trube">Скорость воды в трубе</a></nav>
 </article>
 <article class="tc-tool" id="napor-i-moshchnost-nasosa" aria-labelledby="napor-i-moshchnost-nasosa-title">

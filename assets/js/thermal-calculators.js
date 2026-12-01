@@ -1,5 +1,5 @@
-import { calculators as thermalCalculators } from './thermal-models.js?v=20261130a';
-import { plantCalculators } from './plant-calculators.js?v=20261130a';
+import { calculators as thermalCalculators } from './thermal-models.js?v=20261201';
+import { plantCalculators } from './plant-calculators.js?v=20261201';
 
 const calculators = { ...thermalCalculators, ...plantCalculators };
 
@@ -135,6 +135,52 @@ function updateMediumFields(article, form) {
   }
 }
 
+function setupLossRows(article) {
+  const form = article.querySelector('form');
+  let nextRow = 0;
+
+  form.addEventListener('click', event => {
+    const add = event.target.closest('[data-add-loss]');
+    if (add) {
+      const group = add.closest('[data-loss-group]');
+      const row = group.querySelector('template').content.firstElementChild.cloneNode(true);
+      const prefix = 'pipe-loss-' + ++nextRow + '-';
+      for (const field of row.querySelectorAll('[data-loss-field]')) {
+        field.name = field.id = prefix + field.dataset.lossField;
+        field.closest('.tc-field').querySelector('label').htmlFor = field.id;
+      }
+      const type = row.querySelector('[data-loss-field="type"]');
+      if (group.dataset.lossGroup === 'fittings') {
+        const coefficient = row.querySelector('[data-loss-field="value"]');
+        const updateCoefficient = () => {
+          coefficient.value = type.selectedOptions[0].dataset.zeta ?? '';
+        };
+        updateCoefficient();
+        type.addEventListener('input', updateCoefficient);
+        type.addEventListener('change', updateCoefficient);
+      }
+      group.querySelector('[data-loss-items]').append(row);
+      recalculate(article);
+      type.focus();
+      return;
+    }
+
+    const remove = event.target.closest('[data-remove-loss]');
+    if (!remove) return;
+    const row = remove.closest('[data-loss-row]');
+    const neighbour = row.nextElementSibling ?? row.previousElementSibling;
+    const focusTarget = neighbour?.querySelector('select')
+      ?? row.closest('[data-loss-group]').querySelector('[data-add-loss]');
+    row.remove();
+    recalculate(article);
+    focusTarget.focus();
+  });
+
+  form.addEventListener('reset', () => {
+    for (const list of form.querySelectorAll('[data-loss-items]')) list.replaceChildren();
+  });
+}
+
 function recalculate(article) {
   const form = article.querySelector('form');
   const area = article.querySelector('.tc-result');
@@ -158,6 +204,15 @@ function recalculate(article) {
       issue ??= { field: field.name, message: parsed.error };
     } else {
       values[field.name] = parsed.value;
+    }
+  }
+  if (!issue) {
+    for (const group of form.querySelectorAll('[data-loss-group]')) {
+      values[group.dataset.lossGroup] = [...group.querySelectorAll('[data-loss-row]')].map(row =>
+        Object.fromEntries([...row.querySelectorAll('[data-loss-field]')].map(field =>
+          [field.dataset.lossField, values[field.name]]
+        ))
+      );
     }
   }
   let result = issue ? { error: issue } : calculators[article.id](values);
@@ -242,6 +297,7 @@ app.addEventListener('submit', event => {
   } else article.querySelector('.tc-result').focus();
 });
 
+setupLossRows(articles.get('poteri-davleniya'));
 for (const article of articles.values()) article.querySelector('fieldset').disabled = false;
 app.classList.add('tc-ready');
 const entry = location.hash.slice(1);

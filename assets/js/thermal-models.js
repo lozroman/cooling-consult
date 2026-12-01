@@ -4,6 +4,7 @@ import { heatingMaterialProperties } from './heating-materials.js?v=20261130a';
 // SI units inside formulas: kW, kJ, kg, m and s. The inputs use the units printed in each form.
 const waterHeatCapacity = 4.186;
 const gravity = 9.80665;
+const pressureToKpa = { kpa: 1, bar: 100, mpa: 1000, mwc: gravity };
 const evaporationHeat = 2450;
 const kWPerGcalHour = 1163;
 const kWPerRefrigerationTon = 3.516852842;
@@ -209,7 +210,7 @@ export const calculators = {
     ] };
   },
 
-  'poteri-davleniya'({ flow, diameter, length, roughness, zeta, viscosity, density }) {
+  'poteri-davleniya'({ flow, diameter, length, roughness, zeta, viscosity, density, fittings = [], equipment = [] }) {
     if (roughness / diameter > 0.05) return invalid('roughness', 'Шероховатость должна составлять не более 5 % внутреннего диаметра для выбранной модели.');
     const speed = velocity(flow, diameter);
     const diameterM = diameter / 1000;
@@ -217,14 +218,20 @@ export const calculators = {
     const factor = reynolds > 0 ? frictionFactor(reynolds, roughness / diameter) : 0;
     const dynamicKpa = density * speed ** 2 / 2000;
     const straight = factor * length / diameterM * dynamicKpa;
-    const local = zeta * dynamicKpa;
+    const totalZeta = fittings.reduce((sum, item) => sum + item.quantity * item.value, zeta);
+    const local = totalZeta * dynamicKpa;
+    const equipmentLoss = flow === 0 ? 0 : equipment.reduce((sum, item) =>
+      sum + item.quantity * item.value * pressureToKpa[item.unit], 0);
+    const total = straight + local + equipmentLoss;
     return { rows: [
-      metric('Потери давления', straight + local, 'кПа'),
+      metric('Потери давления', total, 'кПа'),
       metric('По длине трубы', straight, 'кПа'),
-      metric('В местных сопротивлениях', local, 'кПа'),
-      metric('Потеря напора', (straight + local) * 1000 / (density * gravity), 'м'),
+      metric('Местные потери', local, 'кПа'),
+      metric('На оборудовании', equipmentLoss, 'кПа'),
+      metric('Сумма местных сопротивлений Σζ', totalZeta, '', 3),
+      metric('Потеря напора', total * 1000 / (density * gravity), 'м'),
       metric('Число Рейнольдса', reynolds, '', 0)
-    ], notice: reynolds > 2300 && reynolds < 4000 ? 'Переходный режим. Коэффициент трения оценён интерполяцией между ламинарным и турбулентным режимами.' : '' };
+    ], shares: [straight, local, equipmentLoss], notice: reynolds > 2300 && reynolds < 4000 ? 'Переходный режим. Коэффициент трения оценён интерполяцией между ламинарным и турбулентным режимами.' : '' };
   },
 
   'napor-i-moshchnost-nasosa'({ flow, loss, elevation, vesselPressure, efficiency, density }) {

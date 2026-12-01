@@ -244,6 +244,43 @@
 }
 .tc-disclosure > summary:hover { text-decoration: underline; }
 .tc-disclosure[open] { padding-bottom: 1rem; }
+.tc-loss-group {
+  border-top: 1px solid var(--line);
+  margin-top: 1.1rem;
+  padding-top: .9rem;
+}
+.tc-loss-group .tc-form-section { margin: 0 0 .45rem; }
+.tc-loss-row {
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: .8rem;
+  margin-bottom: .65rem;
+}
+.tc-loss-row .tc-fields { gap: .65rem; }
+.tc-loss-row .tc-loss-equipment-fields {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.15fr);
+}
+@container (max-width: 17.5rem) {
+  .tc-loss-row .tc-loss-equipment-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-loss-equipment-fields .tc-field:has([data-loss-field="quantity"]) { grid-column: 1 / -1; }
+}
+.tc-loss-units select {
+  font-size: .9rem;
+  padding-inline: .5rem 1.55rem;
+}
+.tc-loss-units::after { right: .6rem; }
+.tc-loss-add {
+  min-height: 2.7rem;
+  padding: .5rem .85rem;
+  font-size: .9rem;
+}
+.tc-loss-remove {
+  display: block;
+  min-height: 2.3rem;
+  margin: .25rem 0 -.3rem auto;
+}
+.tc-loss-manual { margin-top: .65rem; }
 .tc-actions { display: none; }
 .tc-ready .tc-actions {
   display: flex;
