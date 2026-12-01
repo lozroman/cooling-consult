@@ -25,9 +25,9 @@
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
-<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201-water-balance">
 <link rel="stylesheet" href="/assets/css/wet-bulb.css?v=20261201">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261201-wet-bulb"></script>
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261201-water-balance"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -452,10 +452,11 @@
 <h2 id="podpitka-gradirni-title" tabindex="-1">Испарение, продувка и подпитка</h2>
 <p class="tc-tool-intro">Сколько свежей воды потребляет открытая испарительная градирня в заданном режиме.</p>
 <div class="tc-body">
+<div class="tc-water-calculation">
 <form class="tc-form" aria-label="Испарение, продувка и подпитка" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
 <div class="tc-fields">
 <div class="tc-field"><label for="podpitka-gradirni-flow">Объёмный расход</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-flow" name="flow" aria-describedby="podpitka-gradirni-flow-unit" required value="100" autocomplete="off" maxlength="32" data-min="0"><span id="podpitka-gradirni-flow-unit">м³/ч</span></span></div>
-<div class="tc-field"><label for="podpitka-gradirni-cycles">Коэффициент упаривания</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-cycles" name="cycles" required value="3" autocomplete="off" maxlength="32" data-gt="1"></span></div>
+<div class="tc-field"><label for="podpitka-gradirni-cycles">Коэффициент упаривания</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-cycles" name="cycles" aria-describedby="tc-water-cycles-definition" required value="3" autocomplete="off" maxlength="32" data-gt="1"></span></div>
 <div class="tc-field"><label for="podpitka-gradirni-hot">Вода на входе</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-hot" name="hot" aria-describedby="podpitka-gradirni-hot-unit" required value="32" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-hot-unit">°C</span></span></div>
 <div class="tc-field"><label for="podpitka-gradirni-cold">Вода на выходе</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-cold" name="cold" aria-describedby="podpitka-gradirni-cold-unit" required value="28" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-cold-unit">°C</span></span></div>
 </div>
@@ -469,9 +470,109 @@
 <h3 class="tc-result-label">Расход подпиточной воды</h3><p class="tc-number"><strong>0,871</strong><span class="tc-main-unit">м³/ч</span></p><div class="tc-bar" aria-hidden="true"><span class="tc-share-0" style="width:66.6666667%"></span><span class="tc-share-1" style="width:32.7595252%"></span><span class="tc-share-2" style="width:0.5738081%"></span></div>
 <dl class="tc-metrics"><div><dt><span class="tc-key tc-share-0"></span>Испарение</dt><dd>0,581 м³/ч</dd></div><div><dt><span class="tc-key tc-share-1"></span>Продувка</dt><dd>0,285 м³/ч</dd></div><div><dt><span class="tc-key tc-share-2"></span>Капельный унос</dt><dd>0,005 м³/ч</dd></div><div><dt>Подпитка за 24 часа</dt><dd>20,91 м³</dd></div></dl></div>
 </div>
+<figure class="tc-water-balance">
+<figcaption>Баланс воды градирни</figcaption>
+<div class="tc-water-streams">
+  <div class="tc-water-flow tc-water-evaporation"><span>Испарение</span><strong data-water-flow="evaporation">0,581 м³/ч</strong></div>
+  <div class="tc-water-flow tc-water-drift"><span>Капельный унос</span><strong data-water-flow="drift">0,005 м³/ч</strong></div>
+</div>
+<svg class="tc-water-diagram" viewBox="0 0 480 254" role="img" aria-labelledby="tc-water-diagram-title" aria-describedby="tc-water-diagram-desc">
+  <title id="tc-water-diagram-title">Градирня с осевым вентилятором в разрезе</title>
+  <desc id="tc-water-diagram-desc">Пар и капли выходят вверх через вентилятор. Свежая вода поступает в поддон слева, продувка отводится справа.</desc>
+  <defs>
+    <linearGradient id="tc-tower-side" x2="1" y2="0.8">
+      <stop stop-color="#7892a7"/><stop offset="1" stop-color="#4f677e"/>
+    </linearGradient>
+    <linearGradient id="tc-tower-water" x2="0" y2="1">
+      <stop stop-color="#9fdcec"/><stop offset="1" stop-color="#64a7c7"/>
+    </linearGradient>
+    <pattern id="tc-tower-fill" width="12" height="9" patternUnits="userSpaceOnUse">
+      <rect width="12" height="9" fill="#b5c9d6"/>
+      <path d="M-3 9 3 2h3l6 7m-3 0 6-7" fill="none" stroke="#69869d" stroke-width="1.15"/>
+    </pattern>
+    <pattern id="tc-tower-louvers" width="9" height="5" patternUnits="userSpaceOnUse">
+      <rect width="9" height="5" fill="#3c5267"/>
+      <path d="M0 1h9" stroke="#7d94a8" stroke-width="1.2"/>
+    </pattern>
+    <path id="tc-tower-blade" d="M3-3C13-13 30-22 35-17c5 7-7 17-28 22Z"/>
+  </defs>
+
+  <ellipse cx="244" cy="237" rx="125" ry="7" fill="#e1e8f0"/>
+  <path d="M135 91 161 72h184l-26 19Z" fill="#ccd9e3" stroke="#61798c" stroke-width="1.6"/>
+  <path d="M319 91 345 72v141l-26 19Z" fill="url(#tc-tower-side)" stroke="#4f677e" stroke-width="1.6"/>
+  <path d="M325 188 339 178v24l-14 10Z" fill="#3c5267"/>
+  <path d="m326 191 12-9m-12 14 12-9m-12 14 12-9m-12 14 12-9" fill="none" stroke="#9eb1bf" stroke-width="1.2"/>
+  <rect x="135" y="91" width="184" height="141" fill="#afc2d1" stroke="#526d83" stroke-width="1.6"/>
+  <path d="M145 99h164v108H145Z" fill="#e5edf3" stroke="#698397" stroke-width="1.2"/>
+
+  <path d="M191 62v17c0 7 22 13 49 13s49-6 49-13V62Z" fill="#7b95aa" stroke="#526d83" stroke-width="1.6"/>
+  <ellipse cx="240" cy="62" rx="49" ry="13" fill="#c6d5e0" stroke="#526d83" stroke-width="1.6"/>
+  <ellipse cx="240" cy="62" rx="42" ry="9.5" fill="#324a61"/>
+  <g transform="translate(240 62) scale(1 .235)" fill="#b4c5d3">
+    <use href="#tc-tower-blade"/><use href="#tc-tower-blade" transform="rotate(72)"/>
+    <use href="#tc-tower-blade" transform="rotate(144)"/><use href="#tc-tower-blade" transform="rotate(216)"/>
+    <use href="#tc-tower-blade" transform="rotate(288)"/>
+    <circle r="8" fill="#edf3f7"/>
+  </g>
+
+  <rect x="149" y="109" width="156" height="11" fill="#839bac"/>
+  <path d="m153 116 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4" fill="none" stroke="#dbe7ef" stroke-width="1.6"/>
+  <path d="M156 131h142m-123 0v5m34-5v5m36-5v5m34-5v5" fill="none" stroke="#526d83" stroke-width="3" stroke-linecap="round"/>
+  <path d="m175 137-5 9m5-9 5 9m29-9-5 9m5-9 5 9m31-9-5 9m5-9 5 9m29-9-5 9m5-9 5 9" fill="none" stroke="#559ebf" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <rect x="149" y="149" width="156" height="31" fill="url(#tc-tower-fill)" stroke="#698397" stroke-width="1.2"/>
+  <path d="M188 149v31m39-31v31m39-31v31" stroke="#698397" stroke-width="1.2"/>
+  <path d="M150 185h154v20H150Z" fill="url(#tc-tower-louvers)"/>
+  <path d="M201 185v20m52-20v20" stroke="#afc2d1" stroke-width="3"/>
+  <path d="M145 209h164v16H145Z" fill="url(#tc-tower-water)" stroke="#547b94" stroke-width="1.2"/>
+  <path d="M148 213q10-2.5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 18 0" fill="none" stroke="#e6f7fb" stroke-width="1.35"/>
+  <path d="M135 233v4h28v-4m128 0v4h28v-4" fill="#526d83" stroke="#526d83" stroke-width="1.5"/>
+
+  <g class="tc-water-arrow tc-water-evaporation" data-water-arrow="evaporation" stroke-width="6.1">
+    <path class="tc-water-line" d="M214 54C195 35 127 39 120 12"/>
+    <path class="tc-water-arrowhead" d="M120 2l-7 13h14Z"/>
+  </g>
+  <g class="tc-water-arrow tc-water-drift" data-water-arrow="drift" stroke-width="2.4">
+    <path class="tc-water-line" d="M266 54c19-19 87-15 94-42"/>
+    <path class="tc-water-arrowhead" d="m360 2-7 13h14Z"/>
+  </g>
+  <g class="tc-water-arrow tc-water-makeup" data-water-arrow="makeup" stroke-width="7">
+    <path class="tc-water-line" d="M120 249v-24a8 8 0 0 1 8-8h24"/>
+    <path class="tc-water-arrowhead" d="m161 217-12-7v14Z"/>
+  </g>
+  <g class="tc-water-arrow tc-water-blowdown" data-water-arrow="blowdown" stroke-width="4.9">
+    <path class="tc-water-line" d="M319 221h33a8 8 0 0 1 8 8v14"/>
+    <path class="tc-water-arrowhead" d="m360 252-7-12h14Z"/>
+  </g>
+</svg>
+<div class="tc-water-streams">
+  <div class="tc-water-flow tc-water-makeup"><span>Подпитка</span><strong data-water-flow="makeup">0,871 м³/ч</strong></div>
+  <div class="tc-water-flow tc-water-blowdown"><span>Продувка</span><strong data-water-flow="blowdown">0,285 м³/ч</strong></div>
+</div>
+<p class="tc-water-equation">Подпитка = испарение + продувка + капельный унос</p>
+</figure>
+</div>
+<section class="tc-water-cycles" aria-labelledby="tc-water-cycles-title">
+<div>
+<h3 id="tc-water-cycles-title">Коэффициент упаривания</h3>
+<p id="tc-water-cycles-definition">Показывает, во сколько раз концентрация растворённых солей в оборотной воде выше, чем в подпиточной.</p>
+<p>Например, при 50 мг/л хлоридов в подпитке и 150 мг/л в оборотной воде коэффициент равен 3. Чем выше коэффициент при том же испарении, тем меньше воды требуется сбрасывать с продувкой.</p>
+</div>
+<div>
+<table class="tc-result-table tc-water-cycles-table">
+<caption>Ориентиры для предварительного расчёта</caption>
+<thead><tr><th scope="col">Подпиточная вода</th><th scope="col">Коэффициент</th></tr></thead>
+<tbody>
+<tr><th scope="row">Жёсткая вода без умягчения и реагентов</th><td>2–3</td></tr>
+<tr><th scope="row">Водопроводная вода с ингибиторами отложений</th><td>3–5</td></tr>
+<tr><th scope="row">Умягчённая или маломинерализованная вода</th><td>6–8</td></tr>
+</tbody>
+</table>
+<p class="tc-water-cycles-note">Рабочее значение выбирают по анализу воды с учётом температуры, материалов контура и применяемой водоподготовки.</p>
+</div>
+</section>
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
 <p class="tc-expression">E = Q · 3600 · f / (ρ · r)     B = max(0, E / (K − 1) − D)     M = E + B + D</p><p>E — испарение, B — продувка, D — капельный унос, M — подпитка в м³/ч. Q — отводимое тепло в кВт, f — доля тепла на испарение, r ≈ 2450 кДж/кг, ρ ≈ 1000 кг/м³. K — отношение концентрации солей в оборотной воде к концентрации в подпитке. Баланс рассчитан для установившегося режима без утечек и переливов.</p>
-<p><a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100TFYV.TXT">Баланс воды градирни по руководству EPA</a></p></details>
+<p><a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100TFYV.TXT">Баланс воды градирни по руководству EPA</a>. <a href="https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management">Рекомендации DOE по упариванию</a>. <a href="https://www-pub.iaea.org/MTCD/publications/PDF/P1569_web.pdf#page=75">Влияние водоподготовки по данным МАГАТЭ</a>.</p></details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#zatraty-na-resursy">Затраты на воду и электроэнергию</a><a href="#okupaemost-gradirni">Окупаемость перехода с прямотока на градирню</a></nav>
 </article>
 <article class="tc-tool" id="diametr-truby" aria-labelledby="diametr-truby-title">
