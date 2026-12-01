@@ -47,8 +47,26 @@ export function saturationPressure(temperature) {
   return Math.exp(logPa) / 1000;
 }
 
-function humidityRatio(vapourPressure, airPressure) {
+export function humidityRatio(vapourPressure, airPressure) {
   return 0.621945 * vapourPressure / (airPressure - vapourPressure);
+}
+
+export const towerApproach = 3;
+
+export function airEnthalpy(temperature, humidity) {
+  return 1.006 * temperature + (2501 + 1.86 * temperature) * humidity / 1000;
+}
+
+function dewPointTemperature(vapour, dry) {
+  let lower = -100;
+  let upper = dry;
+  if (vapour < saturationPressure(lower)) return null;
+  for (let iteration = 0; iteration < 26; iteration++) {
+    const point = (lower + upper) / 2;
+    if (saturationPressure(point) > vapour) upper = point;
+    else lower = point;
+  }
+  return (lower + upper) / 2;
 }
 
 function wetBulbTemperature(dry, pressure, targetHumidity) {
@@ -165,13 +183,21 @@ export const calculators = {
 
   'mokryy-termometr'({ dry, rh, pressure }) {
     const vapour = saturationPressure(dry) * rh / 100;
-    const humidity = humidityRatio(vapour, pressure);
-    const wet = rh === 100 ? dry : wetBulbTemperature(dry, pressure, humidity);
-    return { rows: [
-      metric('Температура мокрого термометра', wet, '°C', 1),
+    const humidity = humidityRatio(vapour, pressure) * 1000;
+    const wet = rh === 100 ? dry : wetBulbTemperature(dry, pressure, humidity / 1000);
+    const water = wet + towerApproach;
+    const rows = [metric('Температура мокрого термометра', wet, '°C', 1)];
+    if (water > 0) rows.push(metric('Вода из градирни при подходе 3 °C', water, '°C', 1));
+    rows.push(
       metric('Разность сухого и мокрого термометров', dry - wet, '°C', 1),
-      metric('Влагосодержание воздуха', humidity * 1000, 'г/кг сух. воздуха', 1)
-    ] };
+      metric('Влагосодержание воздуха', humidity, 'г/кг сух. воздуха', 1)
+    );
+    return {
+      rows,
+      notice: wet < 0 ? 'При отрицательной Тмт проверьте зимний режим и защиту градирни от обмерзания.' : undefined,
+      air: { dry, rh, pressure, wet, humidity,
+        dew: dewPointTemperature(vapour, dry), enthalpy: airEnthalpy(dry, humidity) }
+    };
   },
 
   'podpitka-gradirni'({ flow, hot, cold, cycles, driftPercent, latentPercent }) {

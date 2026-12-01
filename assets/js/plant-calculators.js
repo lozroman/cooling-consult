@@ -1,4 +1,4 @@
-import { invalid, metric, saturationPressure, towerWaterBalance } from './thermal-models.js?v=20261201';
+import { invalid, metric, saturationPressure, towerWaterBalance } from './thermal-models.js?v=20261201-wet-bulb';
 import { liquidProperties } from './thermal-fluids.js?v=20261130a';
 import { climateCities } from './freecooling-climate.js?v=20261126c';
 
