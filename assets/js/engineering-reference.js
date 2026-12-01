@@ -104,5 +104,5 @@ function setupClimate() {
   load();
 }
 
-setupPipeSearch();
-setupClimate();
+if (document.getElementById('ref-pipe-search')) setupPipeSearch();
+if (document.getElementById('ref-climate-controls')) setupClimate();
