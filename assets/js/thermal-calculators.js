@@ -96,6 +96,19 @@ function displayTable(holder, data) {
   holder.replaceChildren(table);
 }
 
+function displayWaterBalance(figure, result) {
+  const [makeup, evaporation, blowdown, drift] = result.rows ?? [];
+  const flows = { evaporation, drift, makeup, blowdown };
+  for (const [name, flow] of Object.entries(flows)) {
+    const value = figure.querySelector('[data-water-flow="' + name + '"]');
+    const arrow = figure.querySelector('[data-water-arrow="' + name + '"]');
+    const share = makeup?.value > 0 ? flow.value / makeup.value : 0;
+    value.textContent = flow ? formatNumber(flow.value, flow.digits) + ' ' + flow.unit : '—';
+    arrow.setAttribute('stroke-width', 2 + 5 * Math.sqrt(share));
+    arrow.classList.toggle('tc-water-arrow--inactive', share === 0);
+  }
+}
+
 function parseEntry(field) {
   if (field.tagName === 'SELECT') return { value: field.value };
   const raw = field.value.trim().replace(/[\u2212]/g, '-');
@@ -225,6 +238,7 @@ function recalculate(article) {
   displayResult(area, result);
   displayTable(article.querySelector('.tc-breakdown'), result.table);
   if (article === wetBulbArticle) updateWetBulb(result.air);
+  if (article.id === 'podpitka-gradirni') displayWaterBalance(article.querySelector('.tc-water-balance'), result);
   return result;
 }
 
