@@ -22,6 +22,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install icechunk xarray zarr pcodec
       - run: python scripts/build-wet-bulb-climate.py
+      - name: Record compressed public reference for verification
+        run: gzip -cn assets/data/wet-bulb-climate.json | base64 -w 120 | sed 's/^/ERA5_REF /'
       - uses: actions/upload-artifact@v4
         with:
           name: wet-bulb-climatology-era5
