@@ -1,5 +1,7 @@
-import { calculators as thermalCalculators } from './thermal-models.js?v=20261201';
-import { plantCalculators } from './plant-calculators.js?v=20261201';
+import { calculators as thermalCalculators } from './thermal-models.js?v=20261201-wet-bulb';
+import { plantCalculators } from './plant-calculators.js?v=20261201-wet-bulb';
+
+import { setupWetBulb } from './wet-bulb.js?v=20261201';
 
 const calculators = { ...thermalCalculators, ...plantCalculators };
 
@@ -222,6 +224,7 @@ function recalculate(article) {
   if (result.error?.field) form.elements.namedItem(result.error.field)?.setAttribute('aria-invalid', 'true');
   displayResult(area, result);
   displayTable(article.querySelector('.tc-breakdown'), result.table);
+  if (article === wetBulbArticle) updateWetBulb(result.air);
   return result;
 }
 
@@ -267,8 +270,8 @@ picker.addEventListener('change', () => visit(picker.value, false));
 function handleFieldChange(event) {
   const field = event.target;
   const article = field.closest('.tc-tool');
-  if (!article || !field.matches('input, select')) return;
-  const form = field.form;
+  const form = field.closest('.tc-form');
+  if (!article || !form || !field.matches('input, select')) return;
   if (field.name === 'basis') form.dataset.manualBasis = 'true';
   const basis = form.elements.namedItem('basis');
   if (field.name === 'medium' && basis && !form.dataset.manualBasis) {
@@ -297,6 +300,8 @@ app.addEventListener('submit', event => {
   } else article.querySelector('.tc-result').focus();
 });
 
+const wetBulbArticle = articles.get('mokryy-termometr');
+const updateWetBulb = setupWetBulb(wetBulbArticle, () => recalculate(wetBulbArticle));
 setupLossRows(articles.get('poteri-davleniya'));
 for (const article of articles.values()) article.querySelector('fieldset').disabled = false;
 app.classList.add('tc-ready');

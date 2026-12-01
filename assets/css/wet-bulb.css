@@ -1,0 +1,168 @@
+/* Wet-bulb calculator, Mollier chart and regional climatology. */
+#mokryy-termometr {
+  --wb-dry: #51667a;
+  --wb-rh: #107463;
+  --wb-wet: #1857aa;
+  --wb-h: #82628e;
+  --wb-d: #8497a9;
+}
+#mokryy-termometr [hidden] { display: none; }
+.wb-calculation { min-width: 0; }
+.wb-calculation .tc-result { margin-top: 1.25rem; }
+.wb-psychrometer {
+  margin: 0;
+  padding: clamp(.85rem, 2cqi, 1.3rem);
+  border: 1px solid #d5e0ea;
+  background: #f7fafc;
+}
+.wb-thermometer-titles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  text-align: center;
+  gap: .55rem;
+}
+.wb-thermometer-titles div { display: grid; align-content: start; gap: .2rem; }
+.wb-thermometer-titles span { color: var(--ink-2); font-size: .88rem; font-weight: 580; }
+.wb-thermometer-titles strong { font-size: clamp(1.15rem, 2.6cqi, 1.52rem); color: #a24527; }
+.wb-thermometer-titles div + div strong { color: #096c80; }
+.wb-thermometers { display: block; width: 100%; margin-top: .55rem; }
+.wb-thermometers text { font-size: 11px; }
+.wb-psychrometer figcaption {
+  margin-top: .6rem;
+  padding-top: .75rem;
+  border-top: 1px solid #d5e0ea;
+  color: var(--ink-2);
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.wb-section {
+  min-width: 0;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 6rem;
+}
+.wb-section h3 { margin: 0 0 .45rem; color: var(--ink); font-size: clamp(1.2rem, 2.65cqi, 1.55rem); }
+.wb-section > p, .wb-coverage-info > p, .wb-monthly > p {
+  margin: .45rem 0;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.wb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  margin: 1rem 0 .75rem;
+  color: var(--ink-2);
+}
+.wb-legend label { display: inline-flex; align-items: center; gap: .42rem; font-size: .875rem; cursor: pointer; }
+.wb-legend input { margin: 0; accent-color: var(--wb-wet); }
+.wb-swatch { display: inline-block; width: 1rem; border-top: 2px solid currentColor; }
+.wb-swatch--dry { color: var(--wb-dry); }
+.wb-swatch--rh { color: var(--wb-rh); }
+.wb-swatch--wet { color: var(--wb-wet); border-top-style: dashed; }
+.wb-swatch--enthalpy { color: var(--wb-h); border-top-style: dotted; }
+.wb-swatch--humidity { color: var(--wb-d); }
+.wb-chart {
+  min-width: 0;
+  border: 1px solid #d5e0ea;
+  background: #fff;
+  overflow: hidden;
+}
+.wb-chart svg { display: block; width: 100%; cursor: crosshair; touch-action: pan-y; user-select: none; }
+.wb-chart svg:focus-visible { outline: 2px solid var(--wb-wet); outline-offset: -3px; }
+.wb-chart text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.wb-axis { stroke: #92a4b7; stroke-width: 1; }
+.wb-tick { fill: #4a6074; font-size: 11.5px; }
+.wb-axis-title { fill: #283e56; font-size: 12px; font-weight: 620; }
+.wb-grid-line, .wb-chart-line { fill: none; stroke: currentColor; stroke-width: 1; }
+.wb-grid-line { opacity: .46; }
+.wb-line--humidity { color: var(--wb-d); }
+.wb-line--dry { color: var(--wb-dry); }
+.wb-line--rh, .wb-line--saturation { color: var(--wb-rh); }
+.wb-line--wet { color: var(--wb-wet); stroke-dasharray: 6 4; }
+.wb-line--enthalpy { color: var(--wb-h); stroke-dasharray: 2 4; }
+.wb-line--saturation { stroke-width: 2.1; }
+.wb-line-label {
+  fill: currentColor;
+  font-size: 11px;
+  font-weight: 580;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.wb-state-line { opacity: .9; stroke-width: 1.9; }
+.wb-state-line.wb-line--wet { stroke-width: 2.65; opacity: 1; }
+.wb-point { fill: var(--wb-wet); stroke: #fff; stroke-width: 2; }
+.wb-contact-point { fill: #fff; stroke: var(--wb-wet); stroke-width: 2.4; }
+.wb-wet-label { fill: var(--wb-wet); font-size: 12px; font-weight: 720; }
+.wb-diagram-guide { font-size: .91rem; }
+.wb-readings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: .9rem 0 0;
+  border: 1px solid #d5e0ea;
+  background: #f7fafc;
+}
+.wb-readings > div { min-width: 0; padding: .65rem .75rem; }
+.wb-readings > div + div { border-left: 1px solid #d5e0ea; }
+.wb-readings dt { font-size: .82rem; color: var(--ink-2); }
+.wb-readings dd { margin: .25rem 0 0; color: var(--ink); font-size: .96rem; font-weight: 650; }
+.wb-climate-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .9fr);
+  gap: .7rem;
+  margin-top: .95rem;
+}
+.wb-climate-controls select { text-overflow: ellipsis; }
+.wb-point-meta { font-size: .86rem; color: var(--ink-2); margin: .65rem 0; }
+.wb-climate-summary { background: #f1f5fb; border-top: 2px solid var(--blueprint); padding: .9rem 1rem; }
+.wb-climate-summary dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: .6rem 1.05rem;
+}
+.wb-climate-summary dt { color: var(--ink-2); font-size: .87rem; line-height: 1.35; }
+.wb-climate-summary dd {
+  margin: .28rem 0 0;
+  color: var(--blueprint);
+  font-size: clamp(1rem, 2.7cqi, 1.4rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.wb-climate-summary p { margin: .75rem 0 0; color: var(--ink-2); font-size: .9rem; }
+.wb-load-condition { margin-top: .9rem; text-align: left; }
+.wb-monthly { margin-top: 1.25rem; }
+.wb-monthly p { font-size: .91rem; }
+.wb-table-scroll { overflow-x: auto; margin: .55rem 0; }
+.wb-table { min-width: 31rem; }
+.wb-table th, .wb-table td { text-align: center; }
+.wb-table td strong { color: var(--ink); font-weight: 630; }
+.wb-table td small { display: block; color: var(--ink-2); font-size: .82rem; }
+.wb-table tr.wb-month-selected { background: #f4f8fc; }
+.wb-table td.wb-coverage-selected { background: #e5eefb; box-shadow: inset 0 -2px var(--wb-wet); }
+.wb-note { font-size: .86rem; }
+.wb-coverage-info { margin-top: .85rem; }
+.wb-coverage-info > p { font-size: .94rem; }
+@container (max-width: 40rem) {
+  .wb-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb-readings > div:nth-child(odd) { border-left: 0; }
+  .wb-readings > div:nth-child(n + 3) { border-top: 1px solid #d5e0ea; }
+  .wb-climate-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb-climate-controls > div:first-child { grid-column: 1 / -1; }
+}
+@container (max-width: 26rem) {
+  .wb-legend { gap: .48rem .7rem; }
+  .wb-climate-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wb-climate-summary dl > div:last-child { grid-column: 1 / -1; }
+}
+@media print {
+  .wb-climate-controls, .wb-legend, .wb-load-condition { display: none; }
+  .wb-table { min-width: 0; }
+}
+.wb-curve-guide { margin: .55rem 0 0; color: var(--ink-2); font-size: .93rem; }
+.wb-curve-guide > div { padding: .5rem 0; border-top: 1px solid var(--line); }
+.wb-curve-guide dt { font-weight: 650; color: var(--ink); }
+.wb-curve-guide dd { margin: .15rem 0 0; }

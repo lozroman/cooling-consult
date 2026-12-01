@@ -26,7 +26,8 @@
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261201"></script>
+<link rel="stylesheet" href="/assets/css/wet-bulb.css?v=20261201">
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261201-wet-bulb"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -306,25 +307,145 @@
 </article>
 <article class="tc-tool" id="mokryy-termometr" aria-labelledby="mokryy-termometr-title">
 <h2 id="mokryy-termometr-title" tabindex="-1">Температура мокрого термометра</h2>
-<p class="tc-tool-intro">Определите температуру мокрого термометра по температуре и относительной влажности воздуха на входе в градирню.</p>
-<div class="tc-body">
+<p class="tc-tool-intro">Рассчитайте Тмт воздуха на входе в градирню и оцените, до какой температуры она может охладить воду.</p>
+<div class="tc-body wb-top">
+<div class="wb-calculation">
 <form class="tc-form" aria-label="Температура мокрого термометра" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
 <div class="tc-fields">
-<div class="tc-field"><label for="mokryy-termometr-dry">Температура воздуха</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-dry" name="dry" aria-describedby="mokryy-termometr-dry-unit" required value="30" autocomplete="off" maxlength="32" data-min="-20" data-max="50"><span id="mokryy-termometr-dry-unit">°C</span></span></div>
+<div class="tc-field"><label for="mokryy-termometr-dry">Сухой термометр</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-dry" name="dry" aria-describedby="mokryy-termometr-dry-unit" required value="30" autocomplete="off" maxlength="32" data-min="-65" data-max="60"><span id="mokryy-termometr-dry-unit">°C</span></span></div>
 <div class="tc-field"><label for="mokryy-termometr-rh">Относительная влажность</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-rh" name="rh" aria-describedby="mokryy-termometr-rh-unit" required value="60" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="mokryy-termometr-rh-unit">%</span></span></div>
 </div>
-<details class="tc-disclosure"><summary>Атмосферное давление</summary><p class="tc-help">Введите давление воздуха на площадке. Стандартное давление на уровне моря составляет 101,325 кПа.</p><div class="tc-fields">
-<div class="tc-field"><label for="mokryy-termometr-pressure">Давление на площадке</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-pressure" name="pressure" aria-describedby="mokryy-termometr-pressure-unit" required value="101,325" autocomplete="off" maxlength="32" data-min="60" data-max="110"><span id="mokryy-termometr-pressure-unit">кПа</span></span></div>
+<details class="tc-disclosure"><summary>Атмосферное давление</summary><p class="tc-help">Введите давление на площадке. На уровне моря стандартное значение составляет 101,325 кПа.</p><div class="tc-fields">
+<div class="tc-field tc-field--wide"><label for="mokryy-termometr-pressure">Давление на площадке</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-pressure" name="pressure" aria-describedby="mokryy-termometr-pressure-unit" required value="101,325" autocomplete="off" maxlength="32" data-min="60" data-max="110"><span id="mokryy-termometr-pressure-unit">кПа</span></span></div>
 </div></details>
 <div class="tc-actions"><button type="submit" class="btn btn--primary">Рассчитать</button><button type="reset" class="tc-reset">Вернуть пример</button></div>
 </fieldset></form>
 <div class="tc-result" role="region" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true" tabindex="-1">
 <h3 class="tc-result-label">Температура мокрого термометра</h3><p class="tc-number"><strong>23,8</strong><span class="tc-main-unit">°C</span></p>
-<dl class="tc-metrics"><div><dt>Разность сухого и мокрого термометров</dt><dd>6,2 °C</dd></div><div><dt>Влагосодержание воздуха</dt><dd>16 г/кг сух. воздуха</dd></div></dl></div>
+<dl class="tc-metrics"><div><dt>Вода из градирни при подходе 3 °C</dt><dd>26,8 °C</dd></div><div><dt>Разность сухого и мокрого термометров</dt><dd>6,2 °C</dd></div><div><dt>Влагосодержание воздуха</dt><dd>16 г/кг сух. воздуха</dd></div></dl>
 </div>
+</div>
+<figure class="wb-psychrometer">
+<div class="wb-thermometer-titles">
+<div><span>Сухой термометр</span><strong data-wb-reading="dry">30,0 °C</strong></div>
+<div><span>Мокрый термометр</span><strong data-wb-reading="wet">23,8 °C</strong></div>
+</div>
+<svg class="wb-thermometers" viewBox="0 0 344 182" role="img" aria-labelledby="wb-thermometers-title wb-thermometers-desc">
+<title id="wb-thermometers-title">Сухой и мокрый термометры в одном потоке воздуха</title>
+<desc id="wb-thermometers-desc">Резервуар мокрого термометра покрывает влажный фитиль. Конец фитиля опущен в ёмкость с водой. При испарении температура мокрого термометра снижается.</desc>
+<defs><pattern id="wb-wick-pattern" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0M-2 2 2-2M2 6 6 2" stroke="#1b7a89" stroke-width="1"/></pattern></defs>
+<path d="M172 8v154" stroke="#d7e1eb" stroke-dasharray="3 5"/>
+<g fill="none" stroke="#748ba0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 120h33m-6-4 6 4-6 4M195 120h31m-6-4 6 4-6 4"/></g>
+<text x="24" y="106" fill="#435b71">Воздух</text><text x="192" y="106" fill="#435b71">Воздух</text>
+<g fill="#fff" stroke="#748ba0" stroke-width="1.8">
+<path d="M80 111V23a9 9 0 0 1 18 0v88a16 16 0 1 1-18 0Z"/>
+<path d="M248 111V23a9 9 0 0 1 18 0v88a16 16 0 1 1-18 0Z"/>
+</g>
+<g stroke="#a3b6c8" stroke-linecap="round"><path d="M106 36h9m-9 13h5m-5 13h9m-9 13h5m-5 13h9m-9 13h5M274 36h9m-9 13h5m-5 13h9m-9 13h5m-5 13h9m-9 13h5"/></g>
+<g fill="#a24527"><rect x="86" y="49" width="6" height="75" rx="3" data-wb-column="dry"/><circle cx="89" cy="124" r="10"/></g>
+<path d="M231 145h72l-4 26h-64Z" fill="#e0f0f7"/>
+<path d="M229 142l5 31h65l6-31m-74 8h72" fill="none" stroke="#7894a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#096c80"><rect x="254" y="70" width="6" height="54" rx="3" data-wb-column="wet"/><circle cx="257" cy="124" r="10"/></g>
+<path d="M270 114a16 16 0 1 0-22 23q7 4 7 12v13h9v-13q0-9 4-13a16 16 0 0 0 2-22Z" fill="url(#wb-wick-pattern)" stroke="#1b7a89" stroke-width="1.5"/>
+<path d="M281 122q12-6 11-17m-4 4 4-4 4 4m-7 19q12-4 15-12" fill="none" stroke="#1b7a89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M227 161l-13 9h-22" fill="none" stroke="#7894a8" stroke-width="1.2"/>
+<text x="190" y="174" text-anchor="end" fill="#435b71">Вода</text>
+<text x="304" y="101" text-anchor="middle" fill="#096c80">Пар</text>
+<text x="289" y="139" fill="#096c80">Фитиль</text>
+</svg>
+<figcaption>Сухой термометр показывает температуру воздуха. С мокрого фитиля испаряется вода и охлаждает резервуар. Чем суше воздух, тем сильнее охлаждение. При влажности 100% оба термометра показывают одинаковую температуру.</figcaption>
+</figure>
+</div>
+
+<section class="wb-section" aria-labelledby="wb-diagram-title" data-wb-diagram hidden>
+<h3 id="wb-diagram-title">Интерактивная i–d диаграмма влажного воздуха</h3>
+<p>Выберите точку на диаграмме или перетащите её. Температура воздуха и влажность в калькуляторе обновятся. Давление площадки меняется в исходных данных.</p>
+<div class="wb-legend" role="group" aria-label="Линии диаграммы">
+<label><input type="checkbox" data-wb-family="dry" checked><span class="wb-swatch wb-swatch--dry"></span>Сухой термометр</label>
+<label><input type="checkbox" data-wb-family="rh" checked><span class="wb-swatch wb-swatch--rh"></span>Влажность</label>
+<label><input type="checkbox" data-wb-family="wet" checked><span class="wb-swatch wb-swatch--wet"></span>Мокрый термометр</label>
+<label><input type="checkbox" data-wb-family="enthalpy" checked><span class="wb-swatch wb-swatch--enthalpy"></span>Энтальпия</label>
+<label><input type="checkbox" data-wb-family="humidity" checked><span class="wb-swatch wb-swatch--humidity"></span>Влагосодержание</label>
+</div>
+<div class="wb-chart">
+<svg data-wb-plot role="img" tabindex="0" aria-label="Диаграмма Рамзина" aria-describedby="wb-diagram-guide wb-diagram-keyboard">
+<defs data-wb-defs></defs><g data-wb-grid></g><g data-wb-point></g>
+</svg>
+</div>
+<p class="sr-only" id="wb-diagram-keyboard">Стрелки вверх и вниз меняют температуру, влево и вправо — влажность.</p>
+<p class="wb-diagram-guide" id="wb-diagram-guide">Точка воздуха лежит на пересечении линий сухого термометра и относительной влажности. От точки двигайтесь по синей линии Тмт до границы 100% влажности. Температура на границе и есть Тмт.</p>
+<dl class="wb-readings">
+<div><dt>Точка росы или инея</dt><dd data-wb-reading="dew">—</dd></div>
+<div><dt>Влагосодержание d</dt><dd data-wb-reading="humidity">—</dd></div>
+<div><dt>Энтальпия i</dt><dd data-wb-reading="enthalpy">—</dd></div>
+<div><dt>Давление воздуха</dt><dd data-wb-reading="pressure">—</dd></div>
+</dl>
+<details class="tc-disclosure wb-coverage-info">
+<summary>Как читать линии диаграммы</summary>
+<dl class="wb-curve-guide">
+<div><dt>Сухой термометр</dt><dd>Почти горизонтальные линии показывают температуру воздуха.</dd></div>
+<div><dt>Относительная влажность φ</dt><dd>Зелёные кривые показывают, насколько воздух близок к насыщению. При той же температуре рост влажности повышает Тмт.</dd></div>
+<div><dt>Мокрый термометр</dt><dd>Синие пунктирные линии объединяют состояния с одной Тмт. На границе насыщения Тмт совпадает с температурой воздуха.</dd></div>
+<div><dt>Влагосодержание d</dt><dd>Вертикали показывают массу водяного пара на килограмм сухого воздуха. При охлаждении вдоль такой линии роса или иней появляются на границе насыщения.</dd></div>
+<div><dt>Энтальпия i</dt><dd>Фиолетовые наклонные линии показывают, сколько тепловой энергии приходится на килограмм сухого воздуха вместе с содержащимся в нём паром.</dd></div>
+</dl>
+</details>
+</section>
+
+<section class="wb-section" aria-labelledby="wb-climate-title" data-wb-climate hidden>
+<h3 id="wb-climate-title">Температура воды после градирни по регионам</h3>
+<p>Для предварительной оценки прибавляем к Тмт воздуха 3 °C. Этот перепад между выходной водой и Тмт называют подходом. Фактический подход зависит от градирни, расхода воды и тепловой нагрузки.</p>
+<p data-wb-climate-status role="status">Загружаем климатические данные…</p>
+<button type="button" class="tc-reset" data-wb-retry hidden>Повторить загрузку</button>
+<div data-wb-climate-content hidden>
+<div class="wb-climate-controls">
+<div class="tc-field"><label for="wb-region">Регион</label><span class="tc-select-box"><select id="wb-region" data-wb-region></select></span></div>
+<div class="tc-field"><label for="wb-month">Месяц</label><span class="tc-select-box"><select id="wb-month" data-wb-month>
+<option value="0">Январь</option><option value="1">Февраль</option><option value="2">Март</option><option value="3">Апрель</option><option value="4">Май</option><option value="5">Июнь</option><option value="6" selected>Июль</option><option value="7">Август</option><option value="8">Сентябрь</option><option value="9">Октябрь</option><option value="10">Ноябрь</option><option value="11">Декабрь</option>
+</select></span></div>
+<div class="tc-field"><label for="wb-coverage">Обеспеченность</label><span class="tc-select-box"><select id="wb-coverage" data-wb-coverage>
+<option value="0" selected>99,6%</option><option value="1">98%</option><option value="2">95%</option><option value="3">90%</option>
+</select></span></div>
+</div>
+<p class="wb-point-meta" data-wb-place></p>
+<div class="wb-climate-summary" aria-live="polite" aria-atomic="true">
+<dl>
+<div><dt>Расчётная Тмт</dt><dd data-wb-climate-wet></dd></div>
+<div><dt>Вода на выходе при подходе 3 °C</dt><dd data-wb-climate-water></dd></div>
+<div><dt>Часов превышения в среднем за месяц</dt><dd data-wb-climate-hours></dd></div>
+</dl>
+<p data-wb-climate-peak></p>
+</div>
+<button type="button" class="btn btn--ghost wb-load-condition" data-wb-show-condition>Показать этот режим на диаграмме</button>
+<div class="wb-monthly">
+<p id="wb-monthly-guide">В каждой ячейке сверху — температура воды, снизу — Тмт воздуха.</p>
+<div class="wb-table-scroll" tabindex="0" role="region" aria-label="Месячная таблица температур" aria-describedby="wb-monthly-guide">
+<table class="tc-result-table wb-table">
+<caption class="sr-only">Температура воды из градирни и Тмт по месяцам</caption>
+<thead><tr><th scope="col">Месяц</th><th scope="col">99,6%</th><th scope="col">98%</th><th scope="col">95%</th><th scope="col">90%</th></tr></thead>
+<tbody data-wb-monthly-table></tbody>
+</table>
+</div>
+<p class="wb-note">В ячейках «Зимний режим» сумма Тмт и 3 °C не выше нуля. При минусовой Тмт режим работы определяют по минимальной допустимой температуре воды и защите от обмерзания.</p>
+</div>
+</div>
+<details class="tc-disclosure wb-coverage-info">
+<summary>Что такое обеспеченность</summary>
+<p>Это доля часов выбранного месяца, когда за годы архива Тмт была не выше расчётной. При обеспеченности 99,6% из 720 часов 30-дневного месяца превышение занимает в среднем около 3 часов. При 98% это около 14 часов, при 95% — 36 часов, при 90% — 72 часа.</p>
+<p>Чем выше обеспеченность, тем выше расчётная Тмт и тем выше температура воды при том же подходе. Чтобы удерживать прежнюю температуру воды при более высокой Тмт, от градирни потребуется меньший подход.</p>
+</details>
+<details class="tc-disclosure wb-coverage-info">
+<summary>Источник климатических данных</summary>
+<p>Для каждого региона выбрана одна точка возле указанного города. По почасовому реанализу ERA5 за 1991–2020 годы рассчитана Тмт из температуры, точки росы и приземного давления. Ближайший узел сетки имеет шаг 0,25°. Для каждого календарного месяца по UTC из всех 30 лет берётся значение, не превышенное в заданной доле часов. Кнопка «Показать этот режим на диаграмме» подставляет температуру, влажность и давление того часа, который соответствует порогу. Условия на конкретной площадке зависят от высоты, рельефа и водоёмов.</p>
+<p>Использованы модифицированные данные Copernicus Climate Change Service 2026 года. <a href="https://doi.org/10.24381/cds.adbb2d47">ERA5</a> · <a href="https://registry.opendata.aws/earthmover-era5/">Архив Earthmover</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</details>
+</section>
+
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
-<p class="tc-expression">pᵥ = φ · pнас(T)     W = 0,621945 · pᵥ / (p − pᵥ)</p><p>Относительная влажность φ берётся в долях единицы. По давлению пара и влагосодержанию W решается тепловой баланс адиабатического насыщения. Давление насыщения учитывает фазу воды. Расчёт для температуры воздуха от −20 до +50 °C и давления от 60 до 110 кПа.</p>
-<p><a href="https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx">Психрометрические зависимости ASHRAE</a></p></details>
+<p class="tc-expression">pᵥ = φ · pнас(T) &nbsp;&nbsp; d = 1000 · 0,621945 · pᵥ / (p − pᵥ)</p>
+<p>Относительная влажность φ берётся в долях единицы. Тмт решается по тепловому балансу адиабатического насыщения при заданном давлении. Для отрицательной Тмт используется баланс с насыщением над льдом. Диапазон температуры воздуха от −65 до +60 °C, давления от 60 до 110 кПа.</p>
+<p><a href="https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx">Психрометрические зависимости ASHRAE</a></p>
+</details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a></nav>
 </article>
 <article class="tc-tool" id="podpitka-gradirni" aria-labelledby="podpitka-gradirni-title">
@@ -403,7 +524,7 @@
 </div>
 <section class="tc-loss-group" data-loss-group="fittings" aria-labelledby="pipe-fittings-title">
   <h3 class="tc-form-section" id="pipe-fittings-title">Местные сопротивления Σζ</h3>
-  <p class="tc-help" id="pipe-fitting-zeta-hint">Коэффициент ζ безразмерный. Табличное значение можно заменить своим.</p>
+  <p class="tc-help">Выберите тип и количество. Табличный ζ на один элемент можно заменить своим.</p>
   <div data-loss-items></div>
   <button type="button" class="btn btn--outline tc-loss-add" data-add-loss>Добавить отвод или арматуру</button>
   <template>
@@ -437,15 +558,15 @@
           </select></span>
         </div>
         <div class="tc-field"><label>Количество</label><span class="tc-input"><input type="text" inputmode="numeric" data-loss-field="quantity" data-integer data-min="1" value="1" required autocomplete="off" maxlength="10"><span>шт.</span></span></div>
-        <div class="tc-field"><label>ζ на один элемент</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" aria-describedby="pipe-fitting-zeta-hint" required autocomplete="off" maxlength="32"><span aria-hidden="true">безразм.</span></span></div>
+        <div class="tc-field"><label>ζ на один элемент</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" required autocomplete="off" maxlength="32"></span></div>
       </div>
       <button type="button" class="tc-reset tc-loss-remove" data-remove-loss>Удалить позицию</button>
     </div>
   </template>
   <details class="tc-disclosure tc-loss-manual">
     <summary>Добавить готовую сумму Σζ</summary>
-    <div class="tc-field"><label for="poteri-davleniya-zeta">Дополнительная сумма Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" aria-describedby="pipe-zeta-hint" required value="0" autocomplete="off" maxlength="32" data-min="0"><span aria-hidden="true">безразм.</span></span></div>
-    <p class="tc-hint" id="pipe-zeta-hint">Σζ — безразмерная сумма коэффициентов. Это значение прибавится к коэффициентам из списка.</p>
+    <div class="tc-field"><label for="poteri-davleniya-zeta">Дополнительная сумма Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" aria-describedby="pipe-zeta-hint" required value="0" autocomplete="off" maxlength="32" data-min="0"></span></div>
+    <p class="tc-hint" id="pipe-zeta-hint">Это значение прибавится к коэффициентам из списка.</p>
   </details>
 </section>
 <section class="tc-loss-group" data-loss-group="equipment" aria-labelledby="pipe-equipment-title">
