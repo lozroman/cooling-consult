@@ -410,3 +410,95 @@
   .tc-layout { display: block; }
   .tc-result { break-inside: avoid; }
 }
+
+/* Water balance diagram and concentration guidance. */
+.tc-water-calculation { min-width: 0; }
+.tc-water-calculation .tc-result { margin-top: 1.25rem; }
+.tc-water-balance {
+  margin: 0;
+  padding: clamp(.85rem, 2cqi, 1.25rem);
+  border: 1px solid #d5e0ea;
+  background: #f7fafc;
+  text-align: center;
+}
+.tc-water-balance figcaption {
+  margin-bottom: .85rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.tc-water-streams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.tc-water-flow {
+  display: grid;
+  gap: .16rem;
+  padding-inline: .2rem;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+.tc-water-flow span { font-weight: 600; }
+.tc-water-flow strong {
+  font-size: clamp(.96rem, 2.5cqi, 1.18rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.tc-water-evaporation { color: var(--blueprint); }
+.tc-water-drift { color: #53647b; }
+.tc-water-makeup { color: #096b95; }
+.tc-water-blowdown { color: #246d64; }
+.tc-water-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: .4rem;
+}
+.tc-water-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.tc-water-drift .tc-water-line,
+.tc-water-arrow--inactive .tc-water-line { stroke-dasharray: 4 5; }
+.tc-water-arrowhead { fill: currentColor; }
+.tc-water-arrow--inactive { opacity: .35; }
+.tc-water-equation {
+  margin-top: .9rem;
+  padding-top: .7rem;
+  border-top: 1px solid #d5e0ea;
+  color: var(--ink-2);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.tc-water-cycles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .9rem clamp(1.1rem, 3cqi, 2.5rem);
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.tc-water-cycles h3 {
+  margin-bottom: .5rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+.tc-water-cycles p {
+  color: var(--ink-2);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.tc-water-cycles p + p { margin-top: .5rem; }
+.tc-water-cycles-table th:last-child,
+.tc-water-cycles-table td { white-space: nowrap; }
+.tc-water-cycles-table td { font-weight: 650; }
+.tc-water-cycles p.tc-water-cycles-note {
+  margin-top: .65rem;
+  font-size: .875rem;
+}
+@container (max-width: 43rem) {
+  .tc-water-cycles { grid-template-columns: minmax(0, 1fr); }
+}
