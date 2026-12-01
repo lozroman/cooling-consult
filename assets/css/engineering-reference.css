@@ -1,37 +1,66 @@
-.ref-index {
-  margin-bottom: clamp(2rem, 5vw, 4rem);
+.ref-directory {
+  max-width: 53rem;
 }
-.ref-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
+.ref-directory-search {
+  margin: 0;
+}
+.ref-directory-search > div {
+  width: min(100%, 34rem);
+}
+.ref-directory-status:not(:empty) {
+  margin-top: .65rem;
+}
+.ref-directory-group {
+  margin-top: 2rem;
+}
+.ref-directory-group + .ref-directory-group {
+  margin-top: 2.25rem;
+}
+.ref-directory-group h2 {
+  margin: 0 0 .45rem;
+}
+.ref-directory-list {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--line);
 }
-.ref-index a {
-  display: block;
-  padding: .53rem .8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: .2rem;
+.ref-directory-list li {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 6rem;
+}
+.ref-directory-list a {
+  display: grid;
+  gap: .15rem;
+  padding: .8rem .35rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ref-directory-list a:hover,
+.ref-directory-list a:focus-visible {
+  background: var(--paper);
+}
+.ref-directory-list a:focus-visible {
+  outline: 2px solid var(--blueprint);
+  outline-offset: -2px;
+}
+.ref-directory-list strong {
   color: var(--blueprint);
-  font-size: .9375rem;
   font-weight: 650;
 }
-.ref-index a:hover,
-.ref-index a:focus-visible {
-  border-color: var(--blueprint);
-  background: var(--paper);
+.ref-directory-list a:hover strong,
+.ref-directory-list a:focus-visible strong {
   text-decoration: underline;
+}
+.ref-directory-list span {
+  color: var(--ink-2);
+}
+.ref-back {
+  margin-top: 1.65rem;
 }
 .ref-section {
   max-width: 70rem;
-  padding-block: 1.65rem 2.75rem;
-  border-top: 2px solid var(--ink);
   scroll-margin-top: 6rem;
-}
-.ref-section h2 {
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
 }
 .ref-section h3 {
   margin: 1.6rem 0 .6rem;
