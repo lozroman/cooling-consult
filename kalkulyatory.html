@@ -403,7 +403,7 @@
 </div>
 <section class="tc-loss-group" data-loss-group="fittings" aria-labelledby="pipe-fittings-title">
   <h3 class="tc-form-section" id="pipe-fittings-title">Местные сопротивления Σζ</h3>
-  <p class="tc-help">Выберите тип и количество. Табличный ζ на один элемент можно заменить своим.</p>
+  <p class="tc-help" id="pipe-fitting-zeta-hint">Коэффициент ζ безразмерный. Табличное значение можно заменить своим.</p>
   <div data-loss-items></div>
   <button type="button" class="btn btn--outline tc-loss-add" data-add-loss>Добавить отвод или арматуру</button>
   <template>
@@ -437,15 +437,15 @@
           </select></span>
         </div>
         <div class="tc-field"><label>Количество</label><span class="tc-input"><input type="text" inputmode="numeric" data-loss-field="quantity" data-integer data-min="1" value="1" required autocomplete="off" maxlength="10"><span>шт.</span></span></div>
-        <div class="tc-field"><label>ζ на один элемент</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" required autocomplete="off" maxlength="32"></span></div>
+        <div class="tc-field"><label>ζ на один элемент</label><span class="tc-input"><input type="text" inputmode="decimal" data-loss-field="value" data-min="0" aria-describedby="pipe-fitting-zeta-hint" required autocomplete="off" maxlength="32"><span aria-hidden="true">безразм.</span></span></div>
       </div>
       <button type="button" class="tc-reset tc-loss-remove" data-remove-loss>Удалить позицию</button>
     </div>
   </template>
   <details class="tc-disclosure tc-loss-manual">
     <summary>Добавить готовую сумму Σζ</summary>
-    <div class="tc-field"><label for="poteri-davleniya-zeta">Дополнительная сумма Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" aria-describedby="pipe-zeta-hint" required value="0" autocomplete="off" maxlength="32" data-min="0"></span></div>
-    <p class="tc-hint" id="pipe-zeta-hint">Это значение прибавится к коэффициентам из списка.</p>
+    <div class="tc-field"><label for="poteri-davleniya-zeta">Дополнительная сумма Σζ</label><span class="tc-input"><input type="text" inputmode="decimal" id="poteri-davleniya-zeta" name="zeta" aria-describedby="pipe-zeta-hint" required value="0" autocomplete="off" maxlength="32" data-min="0"><span aria-hidden="true">безразм.</span></span></div>
+    <p class="tc-hint" id="pipe-zeta-hint">Σζ — безразмерная сумма коэффициентов. Это значение прибавится к коэффициентам из списка.</p>
   </details>
 </section>
 <section class="tc-loss-group" data-loss-group="equipment" aria-labelledby="pipe-equipment-title">
