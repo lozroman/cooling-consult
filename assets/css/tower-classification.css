@@ -183,10 +183,11 @@
 .tower-catalog .art[data-img="avo"] { --asset: url("/assets/img/tower-catalog/avo.webp"); }
 .tower-catalog .art[data-img="concrete"] { --asset: url("/assets/img/tower-catalog/concrete.webp"); }
 .tower-catalog .art[data-img="concrete-cut"] { --asset: url("/assets/img/tower-catalog/concrete-cut.webp"); }
-.tower-catalog .art[data-img="cross"] { --asset: url("/assets/img/tower-catalog/cross.webp"); }
-.tower-catalog .art[data-img="cross-cut"] { --asset: url("/assets/img/tower-catalog/cross-cut.webp"); }
+.tower-catalog .art[data-img="cross"] { --asset: url("/assets/img/tower-catalog/cross.webp?v=20261206-equipment-v2"); }
+.tower-catalog .art[data-img="cross-cut"] { --asset: url("/assets/img/tower-catalog/cross-cut.webp?v=20261206-equipment-v2"); }
 .tower-catalog .art[data-img="closed"] { --asset: url("/assets/img/tower-catalog/closed.webp"); }
-.tower-catalog .art[data-img="closed-cut"] { --asset: url("/assets/img/tower-catalog/closed-cut.webp"); }
+.tower-catalog .art[data-img="closed-cut"] { --asset: url("/assets/img/tower-catalog/closed-cut.webp?v=20261206-equipment-v2"); }
+.tower-catalog .art[data-img="ejector"] { --asset: url("/assets/img/tower-catalog/ejector.webp"); }
 .tower-catalog .art[data-img="dry"] { --asset: url("/assets/img/tower-catalog/dry.webp"); }
 .tower-catalog .art[data-img="dry-cut"] { --asset: url("/assets/img/tower-catalog/dry-cut.webp"); }
 .tower-catalog .art[data-img="field"] { --asset: url("/assets/img/tower-catalog/field.webp"); }
@@ -202,16 +203,16 @@
 .tower-catalog .page:has(:target) { display: block; }
 .tower-catalog .page:target ~ .overview,
 .tower-catalog .page:has(:target) ~ .overview { display: none; }
+.tower-catalog .spot-art[data-img="closed-cut"] { inset: 5px 3% 7%; }
+.tower-catalog #zakrytaya .detail-art { height: clamp(16rem, 28vw, 26rem); margin: .65rem 1rem; }
 .tower-catalog .intro-links { justify-self: end; max-width: 29rem; }
 .tower-catalog .catalog-nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .7rem; }
 .tower-catalog .catalog-nav a, .tower-catalog .back { font-size: .89rem; color: var(--blue); text-decoration: underline; text-decoration-color: #a4b9cb; text-underline-offset: 3px; }
 .tower-catalog .track-groups, .tower-catalog .rail { grid-template-columns: repeat(4,minmax(0,1fr)) minmax(9.85rem,1.35fr) repeat(5,minmax(0,1fr)); }
 .tower-catalog .gallery-inner { min-width: calc(10 * var(--card-min) + 3.5rem); }
 .tower-catalog .rail-link[href="#poperechnotochnaya"] .model-label { font-size: .86rem; }
-.tower-catalog .stage--empty::before { display: none; }
 .tower-catalog .spotlight:has(.spot-figure[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .tower-catalog .spotlight:has(.spot-figure[hidden]) .spot-copy { padding-right: 1.5rem; }
-.tower-catalog .text-detail { display: block; max-width: 52rem; }
 .tower-catalog .model-tools { padding: .75rem 1rem; border-top: 1px solid var(--line); background: white; }
 .tower-catalog .model-launch, .tower-catalog .matrix-open {
   display: inline-flex; justify-content: center; align-items: center; gap: .5rem;
@@ -305,6 +306,9 @@ html:has(.catalog-model[open]) { overflow: hidden; }
   .tower-catalog .matrix-branch:last-child::before { inset: 0 auto 50% 0; }
   .tower-catalog .matrix-branch::after { top: 50%; left: 0; width: .65rem; height: 0; border: 0; border-top: 1px solid var(--wire); }
   .tower-catalog .matrix-type { display: block; align-content: center; min-height: 2.45rem; }
+}
+@media(max-width: 520px) {
+  .tower-catalog .spot-figure:has(.spot-art[data-img="closed-cut"]) { height: clamp(12.6rem, 65vw, 18rem); }
 }
 @media(max-width: 540px) {
   .tower-catalog .matrix-chart { padding: .65rem .5rem; }
