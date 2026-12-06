@@ -49,3 +49,9 @@
 .tower-copy .layout-clearances th, .tower-copy .layout-clearances td { text-align: left; vertical-align: top; white-space: normal; }
 .tower-copy .layout-clearances td { font-variant-numeric: tabular-nums; }
 .tower-copy h3[id] { scroll-margin-top: 6rem; }
+.tower-article#podbor { scroll-margin-top: var(--hdr-h); }
+.tower-article#podbor .tower-copy p { margin: 0 0 1rem; }
+.tower-article#podbor .tower-copy h2 { margin: 1.5em 0 .5em; }
+.tower-article#podbor .tower-copy h2:first-child { margin-top: 0; }
+.tower-hero .tower-guide-link { margin: .75rem 0 0; }
+.tower-hero .tower-guide-link a { color: var(--blueprint); text-decoration: underline; text-underline-offset: .15em; }
