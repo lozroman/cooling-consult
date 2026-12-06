@@ -28,15 +28,7 @@
   document.querySelectorAll('.eng-menu').forEach(menu => {
     const panel = menu.querySelector('.eng-menu__panel');
     const designLink = panel?.querySelector('a[href="/engineering/design/"]');
-    if (designLink) {
-      designLink.textContent = 'Проектирование блоков оборотного водоснабжения';
-      if (!panel.querySelector('a[href="/tipy-gradiren.html"]')) {
-        const catalogLink = document.createElement('a');
-        catalogLink.href = '/tipy-gradiren.html';
-        catalogLink.textContent = 'Типы градирен и 3D-модели';
-        designLink.after(catalogLink);
-      }
-    }
+    if (designLink) designLink.textContent = 'Проектирование блоков оборотного водоснабжения';
 
     const templatesHref = '/shablony-dokumentov.html';
     if (panel && !panel.querySelector(`a[href="${templatesHref}"]`)) {
