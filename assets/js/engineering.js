@@ -38,6 +38,14 @@
       panel.append(templatesLink);
     }
 
+    const trainingHref = '/engineering/training/';
+    if (panel && !panel.querySelector(`a[href="${trainingHref}"]`)) {
+      const link = document.createElement('a');
+      link.href = trainingHref;
+      link.textContent = 'Разборные модели для обучения';
+      panel.insertBefore(link, panel.querySelector('a[href="/konstruktor-tz.html"]'));
+    }
+
     menu.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !menu.open) return;
       event.stopPropagation();
