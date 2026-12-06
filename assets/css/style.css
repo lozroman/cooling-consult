@@ -155,7 +155,7 @@ button{cursor:pointer}
 .hero__tag{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink-2);position:relative}
 .hero__tag .sq{width:10px;height:10px;background:var(--blueprint);flex-shrink:0}
 .hero__main{display:flex;justify-content:space-between;align-items:center;gap:40px;position:relative}
-.hero h1{white-space:nowrap;flex-shrink:0}
+.hero h1{min-width:0;max-width:12em;overflow-wrap:anywhere}
 .hero__scheme{width:440px;flex-shrink:1;min-width:0}
 .hero__scheme svg{width:100%;height:auto}
 .hero__foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-strong);margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);background:rgba(245,246,247,.85);position:relative}

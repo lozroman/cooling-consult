@@ -25,10 +25,9 @@
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
-<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201-water-balance">
-<link rel="stylesheet" href="/assets/css/wet-bulb.css?v=20261201">
+<link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261206-standalone">
 <link rel="stylesheet" href="/assets/css/chiller-calculators.css?v=20261206-chillery">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261206-chillery"></script>
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261206-standalone"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -118,8 +117,8 @@
 <li><a href="#doliv-glikolya">Сколько гликоля слить и долить</a></li>
 </ul></details>
 <details name="tc-group"><summary>Градирни</summary><ul>
-<li><a href="#mokryy-termometr">Температура мокрого термометра</a></li>
-<li><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a></li>
+<li><a href="/kalkulyatory/mokryy-termometr.html" id="mokryy-termometr" data-tc-page>Температура мокрого термометра</a></li>
+<li><a href="/kalkulyatory/podpitka-gradirni.html" id="podpitka-gradirni" data-tc-page>Испарение, продувка и подпитка</a></li>
 <li><a href="#pereliv-baka-gradirni">Перелив бака при остановке градирни</a></li>
 </ul></details>
 <details name="tc-group"><summary>Чиллеры и фрикулинг</summary><ul>
@@ -312,276 +311,6 @@
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
 <p class="tc-expression">Tсм = (G₁ · T₁ + G₂ · T₂) / (G₁ + G₂)</p><p>Расчёт по балансу теплоты при полном смешении без теплопотерь. Для обоих потоков воды приняты одинаковые плотность и удельная теплоёмкость.</p></details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#teplovaya-moshchnost">Тепловая мощность</a></nav>
-</article>
-<article class="tc-tool" id="mokryy-termometr" aria-labelledby="mokryy-termometr-title">
-<h2 id="mokryy-termometr-title" tabindex="-1">Температура мокрого термометра</h2>
-<p class="tc-tool-intro">Рассчитайте Тмт воздуха на входе в градирню и оцените, до какой температуры она может охладить воду.</p>
-<div class="tc-body wb-top">
-<div class="wb-calculation">
-<form class="tc-form" aria-label="Температура мокрого термометра" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
-<div class="tc-fields">
-<div class="tc-field"><label for="mokryy-termometr-dry">Сухой термометр</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-dry" name="dry" aria-describedby="mokryy-termometr-dry-unit" required value="30" autocomplete="off" maxlength="32" data-min="-65" data-max="60"><span id="mokryy-termometr-dry-unit">°C</span></span></div>
-<div class="tc-field"><label for="mokryy-termometr-rh">Относительная влажность</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-rh" name="rh" aria-describedby="mokryy-termometr-rh-unit" required value="60" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="mokryy-termometr-rh-unit">%</span></span></div>
-</div>
-<details class="tc-disclosure"><summary>Атмосферное давление</summary><p class="tc-help">Введите давление на площадке. На уровне моря стандартное значение составляет 101,325 кПа.</p><div class="tc-fields">
-<div class="tc-field tc-field--wide"><label for="mokryy-termometr-pressure">Давление на площадке</label><span class="tc-input"><input type="text" inputmode="decimal" id="mokryy-termometr-pressure" name="pressure" aria-describedby="mokryy-termometr-pressure-unit" required value="101,325" autocomplete="off" maxlength="32" data-min="60" data-max="110"><span id="mokryy-termometr-pressure-unit">кПа</span></span></div>
-</div></details>
-<div class="tc-actions"><button type="submit" class="btn btn--primary">Рассчитать</button><button type="reset" class="tc-reset">Вернуть пример</button></div>
-</fieldset></form>
-<div class="tc-result" role="region" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true" tabindex="-1">
-<h3 class="tc-result-label">Температура мокрого термометра</h3><p class="tc-number"><strong>23,8</strong><span class="tc-main-unit">°C</span></p>
-<dl class="tc-metrics"><div><dt>Вода из градирни при подходе 3 °C</dt><dd>26,8 °C</dd></div><div><dt>Разность сухого и мокрого термометров</dt><dd>6,2 °C</dd></div><div><dt>Влагосодержание воздуха</dt><dd>16 г/кг сух. воздуха</dd></div></dl>
-</div>
-</div>
-<figure class="wb-psychrometer">
-<div class="wb-thermometer-titles">
-<div><span>Сухой термометр</span><strong data-wb-reading="dry">30,0 °C</strong></div>
-<div><span>Мокрый термометр</span><strong data-wb-reading="wet">23,8 °C</strong></div>
-</div>
-<svg class="wb-thermometers" viewBox="0 0 344 182" role="img" aria-labelledby="wb-thermometers-title wb-thermometers-desc">
-<title id="wb-thermometers-title">Сухой и мокрый термометры в одном потоке воздуха</title>
-<desc id="wb-thermometers-desc">Резервуар мокрого термометра покрывает влажный фитиль. Конец фитиля опущен в ёмкость с водой. При испарении температура мокрого термометра снижается.</desc>
-<defs><pattern id="wb-wick-pattern" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0M-2 2 2-2M2 6 6 2" stroke="#1b7a89" stroke-width="1"/></pattern></defs>
-<path d="M172 8v154" stroke="#d7e1eb" stroke-dasharray="3 5"/>
-<g fill="none" stroke="#748ba0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 120h33m-6-4 6 4-6 4M195 120h31m-6-4 6 4-6 4"/></g>
-<text x="24" y="106" fill="#435b71">Воздух</text><text x="192" y="106" fill="#435b71">Воздух</text>
-<g fill="#fff" stroke="#748ba0" stroke-width="1.8">
-<path d="M80 111V23a9 9 0 0 1 18 0v88a16 16 0 1 1-18 0Z"/>
-<path d="M248 111V23a9 9 0 0 1 18 0v88a16 16 0 1 1-18 0Z"/>
-</g>
-<g stroke="#a3b6c8" stroke-linecap="round"><path d="M106 36h9m-9 13h5m-5 13h9m-9 13h5m-5 13h9m-9 13h5M274 36h9m-9 13h5m-5 13h9m-9 13h5m-5 13h9m-9 13h5"/></g>
-<g fill="#a24527"><rect x="86" y="49" width="6" height="75" rx="3" data-wb-column="dry"/><circle cx="89" cy="124" r="10"/></g>
-<path d="M231 145h72l-4 26h-64Z" fill="#e0f0f7"/>
-<path d="M229 142l5 31h65l6-31m-74 8h72" fill="none" stroke="#7894a8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#096c80"><rect x="254" y="70" width="6" height="54" rx="3" data-wb-column="wet"/><circle cx="257" cy="124" r="10"/></g>
-<path d="M270 114a16 16 0 1 0-22 23q7 4 7 12v13h9v-13q0-9 4-13a16 16 0 0 0 2-22Z" fill="url(#wb-wick-pattern)" stroke="#1b7a89" stroke-width="1.5"/>
-<path d="M281 122q12-6 11-17m-4 4 4-4 4 4m-7 19q12-4 15-12" fill="none" stroke="#1b7a89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M227 161l-13 9h-22" fill="none" stroke="#7894a8" stroke-width="1.2"/>
-<text x="190" y="174" text-anchor="end" fill="#435b71">Вода</text>
-<text x="304" y="101" text-anchor="middle" fill="#096c80">Пар</text>
-<text x="289" y="139" fill="#096c80">Фитиль</text>
-</svg>
-<figcaption>Сухой термометр показывает температуру воздуха. С мокрого фитиля испаряется вода и охлаждает резервуар. Чем суше воздух, тем сильнее охлаждение. При влажности 100% оба термометра показывают одинаковую температуру.</figcaption>
-</figure>
-</div>
-
-<section class="wb-section" aria-labelledby="wb-diagram-title" data-wb-diagram hidden>
-<h3 id="wb-diagram-title">Интерактивная i–d диаграмма влажного воздуха</h3>
-<p>Выберите точку на диаграмме или перетащите её. Температура воздуха и влажность в калькуляторе обновятся. Давление площадки меняется в исходных данных.</p>
-<div class="wb-legend" role="group" aria-label="Линии диаграммы">
-<label><input type="checkbox" data-wb-family="dry" checked><span class="wb-swatch wb-swatch--dry"></span>Сухой термометр</label>
-<label><input type="checkbox" data-wb-family="rh" checked><span class="wb-swatch wb-swatch--rh"></span>Влажность</label>
-<label><input type="checkbox" data-wb-family="wet" checked><span class="wb-swatch wb-swatch--wet"></span>Мокрый термометр</label>
-<label><input type="checkbox" data-wb-family="enthalpy" checked><span class="wb-swatch wb-swatch--enthalpy"></span>Энтальпия</label>
-<label><input type="checkbox" data-wb-family="humidity" checked><span class="wb-swatch wb-swatch--humidity"></span>Влагосодержание</label>
-</div>
-<div class="wb-chart">
-<svg data-wb-plot role="img" tabindex="0" aria-label="Диаграмма Рамзина" aria-describedby="wb-diagram-guide wb-diagram-keyboard">
-<defs data-wb-defs></defs><g data-wb-grid></g><g data-wb-point></g>
-</svg>
-</div>
-<p class="sr-only" id="wb-diagram-keyboard">Стрелки вверх и вниз меняют температуру, влево и вправо — влажность.</p>
-<p class="wb-diagram-guide" id="wb-diagram-guide">Точка воздуха лежит на пересечении линий сухого термометра и относительной влажности. От точки двигайтесь по синей линии Тмт до границы 100% влажности. Температура на границе и есть Тмт.</p>
-<dl class="wb-readings">
-<div><dt>Точка росы или инея</dt><dd data-wb-reading="dew">—</dd></div>
-<div><dt>Влагосодержание d</dt><dd data-wb-reading="humidity">—</dd></div>
-<div><dt>Энтальпия i</dt><dd data-wb-reading="enthalpy">—</dd></div>
-<div><dt>Давление воздуха</dt><dd data-wb-reading="pressure">—</dd></div>
-</dl>
-<details class="tc-disclosure wb-coverage-info">
-<summary>Как читать линии диаграммы</summary>
-<dl class="wb-curve-guide">
-<div><dt>Сухой термометр</dt><dd>Почти горизонтальные линии показывают температуру воздуха.</dd></div>
-<div><dt>Относительная влажность φ</dt><dd>Зелёные кривые показывают, насколько воздух близок к насыщению. При той же температуре рост влажности повышает Тмт.</dd></div>
-<div><dt>Мокрый термометр</dt><dd>Синие пунктирные линии объединяют состояния с одной Тмт. На границе насыщения Тмт совпадает с температурой воздуха.</dd></div>
-<div><dt>Влагосодержание d</dt><dd>Вертикали показывают массу водяного пара на килограмм сухого воздуха. При охлаждении вдоль такой линии роса или иней появляются на границе насыщения.</dd></div>
-<div><dt>Энтальпия i</dt><dd>Фиолетовые наклонные линии показывают, сколько тепловой энергии приходится на килограмм сухого воздуха вместе с содержащимся в нём паром.</dd></div>
-</dl>
-</details>
-</section>
-
-<section class="wb-section" aria-labelledby="wb-climate-title" data-wb-climate hidden>
-<h3 id="wb-climate-title">Температура воды после градирни по регионам</h3>
-<p>Для предварительной оценки прибавляем к Тмт воздуха 3 °C. Этот перепад между выходной водой и Тмт называют подходом. Фактический подход зависит от градирни, расхода воды и тепловой нагрузки.</p>
-<p data-wb-climate-status role="status">Загружаем климатические данные…</p>
-<button type="button" class="tc-reset" data-wb-retry hidden>Повторить загрузку</button>
-<div data-wb-climate-content hidden>
-<div class="wb-climate-controls">
-<div class="tc-field"><label for="wb-region">Регион</label><span class="tc-select-box"><select id="wb-region" data-wb-region></select></span></div>
-<div class="tc-field"><label for="wb-month">Месяц</label><span class="tc-select-box"><select id="wb-month" data-wb-month>
-<option value="0">Январь</option><option value="1">Февраль</option><option value="2">Март</option><option value="3">Апрель</option><option value="4">Май</option><option value="5">Июнь</option><option value="6" selected>Июль</option><option value="7">Август</option><option value="8">Сентябрь</option><option value="9">Октябрь</option><option value="10">Ноябрь</option><option value="11">Декабрь</option>
-</select></span></div>
-<div class="tc-field"><label for="wb-coverage">Обеспеченность</label><span class="tc-select-box"><select id="wb-coverage" data-wb-coverage>
-<option value="0" selected>99,6%</option><option value="1">98%</option><option value="2">95%</option><option value="3">90%</option>
-</select></span></div>
-</div>
-<p class="wb-point-meta" data-wb-place></p>
-<div class="wb-climate-summary" aria-live="polite" aria-atomic="true">
-<dl>
-<div><dt>Расчётная Тмт</dt><dd data-wb-climate-wet></dd></div>
-<div><dt>Вода на выходе с градирни</dt><dd data-wb-climate-water></dd></div>
-<div><dt>Часов с Тмт выше расчётной (в среднем за месяц)</dt><dd data-wb-climate-hours></dd></div>
-</dl>
-<p data-wb-climate-peak></p>
-</div>
-<button type="button" class="btn btn--ghost wb-load-condition" data-wb-show-condition>Показать этот режим на диаграмме</button>
-<div class="wb-monthly">
-<p id="wb-monthly-guide">В каждой ячейке сверху — температура воды, снизу — Тмт воздуха.</p>
-<div class="wb-table-scroll" tabindex="0" role="region" aria-label="Месячная таблица температур" aria-describedby="wb-monthly-guide">
-<table class="tc-result-table wb-table">
-<caption class="sr-only">Температура воды из градирни и Тмт по месяцам</caption>
-<thead><tr><th scope="col">Месяц</th><th scope="col">99,6%</th><th scope="col">98%</th><th scope="col">95%</th><th scope="col">90%</th></tr></thead>
-<tbody data-wb-monthly-table></tbody>
-</table>
-</div>
-<p class="wb-note">В ячейках «Зимний режим» сумма Тмт и 3 °C не выше нуля. При минусовой Тмт режим работы определяют по минимальной допустимой температуре воды и защите от обмерзания.</p>
-</div>
-</div>
-<details class="tc-disclosure wb-coverage-info">
-<summary>Что такое обеспеченность</summary>
-<p>Это доля часов выбранного месяца, когда за годы архива Тмт была не выше расчётной. При обеспеченности 99,6% Тмт воздуха была выше расчётной в среднем около 3 часов за 30-дневный месяц. При 98% это около 14 часов, при 95% — 36 часов, при 90% — 72 часа.</p>
-<p>Чем выше обеспеченность, тем выше расчётная Тмт и тем выше температура воды при том же подходе. Чтобы удерживать прежнюю температуру воды при более высокой Тмт, от градирни потребуется меньший подход.</p>
-</details>
-<details class="tc-disclosure wb-coverage-info">
-<summary>Источник климатических данных</summary>
-<p>Для каждого региона выбрана одна точка возле указанного города. По почасовому реанализу ERA5 за 1991–2020 годы рассчитана Тмт из температуры, точки росы и приземного давления. Ближайший узел сетки имеет шаг 0,25°. Для каждого календарного месяца по UTC из всех 30 лет берётся значение, не превышенное в заданной доле часов. Кнопка «Показать этот режим на диаграмме» подставляет температуру, влажность и давление того часа, который соответствует порогу. Условия на конкретной площадке зависят от высоты, рельефа и водоёмов.</p>
-<p>Использованы модифицированные данные Copernicus Climate Change Service 2026 года. <a href="https://doi.org/10.24381/cds.adbb2d47">ERA5</a> · <a href="https://registry.opendata.aws/earthmover-era5/">Архив Earthmover</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-</details>
-</section>
-
-<details class="tc-disclosure tc-method"><summary>Как считается</summary>
-<p class="tc-expression">pᵥ = φ · pнас(T) &nbsp;&nbsp; d = 1000 · 0,621945 · pᵥ / (p − pᵥ)</p>
-<p>Относительная влажность φ берётся в долях единицы. Тмт решается по тепловому балансу адиабатического насыщения при заданном давлении. Для отрицательной Тмт используется баланс с насыщением над льдом. Диапазон температуры воздуха от −65 до +60 °C, давления от 60 до 110 кПа.</p>
-<p><a href="https://handbook.ashrae.org/Handbooks/F25/SI/F25_Ch01/F25_Ch01_si.aspx">Психрометрические зависимости ASHRAE</a></p>
-</details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a></nav>
-</article>
-<article class="tc-tool" id="podpitka-gradirni" aria-labelledby="podpitka-gradirni-title">
-<h2 id="podpitka-gradirni-title" tabindex="-1">Испарение, продувка и подпитка</h2>
-<p class="tc-tool-intro">Сколько свежей воды потребляет открытая испарительная градирня в заданном режиме.</p>
-<div class="tc-body">
-<div class="tc-water-calculation">
-<form class="tc-form" aria-label="Испарение, продувка и подпитка" novalidate><fieldset disabled><legend class="sr-only">Исходные данные</legend>
-<div class="tc-fields">
-<div class="tc-field"><label for="podpitka-gradirni-flow">Объёмный расход</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-flow" name="flow" aria-describedby="podpitka-gradirni-flow-unit" required value="100" autocomplete="off" maxlength="32" data-min="0"><span id="podpitka-gradirni-flow-unit">м³/ч</span></span></div>
-<div class="tc-field"><label for="podpitka-gradirni-cycles">Коэффициент упаривания</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-cycles" name="cycles" aria-describedby="tc-water-cycles-definition" required value="3" autocomplete="off" maxlength="32" data-gt="1"></span></div>
-<div class="tc-field"><label for="podpitka-gradirni-hot">Вода на входе</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-hot" name="hot" aria-describedby="podpitka-gradirni-hot-unit" required value="32" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-hot-unit">°C</span></span></div>
-<div class="tc-field"><label for="podpitka-gradirni-cold">Вода на выходе</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-cold" name="cold" aria-describedby="podpitka-gradirni-cold-unit" required value="28" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-cold-unit">°C</span></span></div>
-</div>
-<details class="tc-disclosure"><summary>Испарение и капельный унос</summary><p class="tc-help">Доля тепла на испарение зависит от погоды и режима. Унос уточните по паспорту каплеуловителя. В примере приняты 85 % и 0,005 % соответственно.</p><div class="tc-fields">
-<div class="tc-field"><label for="podpitka-gradirni-latentPercent">Доля тепла на испарение</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-latentPercent" name="latentPercent" aria-describedby="podpitka-gradirni-latentPercent-unit" required value="85" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-latentPercent-unit">%</span></span></div>
-<div class="tc-field"><label for="podpitka-gradirni-driftPercent">Унос от оборотного расхода</label><span class="tc-input"><input type="text" inputmode="decimal" id="podpitka-gradirni-driftPercent" name="driftPercent" aria-describedby="podpitka-gradirni-driftPercent-unit" required value="0,005" autocomplete="off" maxlength="32" data-min="0" data-max="100"><span id="podpitka-gradirni-driftPercent-unit">%</span></span></div>
-</div></details>
-<div class="tc-actions"><button type="submit" class="btn btn--primary">Рассчитать</button><button type="reset" class="tc-reset">Вернуть пример</button></div>
-</fieldset></form>
-<div class="tc-result" role="region" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true" tabindex="-1">
-<h3 class="tc-result-label">Расход подпиточной воды</h3><p class="tc-number"><strong>0,871</strong><span class="tc-main-unit">м³/ч</span></p><div class="tc-bar" aria-hidden="true"><span class="tc-share-0" style="width:66.6666667%"></span><span class="tc-share-1" style="width:32.7595252%"></span><span class="tc-share-2" style="width:0.5738081%"></span></div>
-<dl class="tc-metrics"><div><dt><span class="tc-key tc-share-0"></span>Испарение</dt><dd>0,581 м³/ч</dd></div><div><dt><span class="tc-key tc-share-1"></span>Продувка</dt><dd>0,285 м³/ч</dd></div><div><dt><span class="tc-key tc-share-2"></span>Капельный унос</dt><dd>0,005 м³/ч</dd></div><div><dt>Подпитка за 24 часа</dt><dd>20,91 м³</dd></div></dl></div>
-</div>
-<figure class="tc-water-balance">
-<figcaption>Баланс воды градирни</figcaption>
-<div class="tc-water-streams">
-  <div class="tc-water-flow tc-water-evaporation"><span>Испарение</span><strong data-water-flow="evaporation">0,581 м³/ч</strong></div>
-  <div class="tc-water-flow tc-water-drift"><span>Капельный унос</span><strong data-water-flow="drift">0,005 м³/ч</strong></div>
-</div>
-<svg class="tc-water-diagram" viewBox="0 0 480 254" role="img" aria-labelledby="tc-water-diagram-title" aria-describedby="tc-water-diagram-desc">
-  <title id="tc-water-diagram-title">Градирня с осевым вентилятором в разрезе</title>
-  <desc id="tc-water-diagram-desc">Пар и капли выходят вверх через вентилятор. Свежая вода поступает в поддон слева, продувка отводится справа.</desc>
-  <defs>
-    <linearGradient id="tc-tower-side" x2="1" y2="0.8">
-      <stop stop-color="#7892a7"/><stop offset="1" stop-color="#4f677e"/>
-    </linearGradient>
-    <linearGradient id="tc-tower-water" x2="0" y2="1">
-      <stop stop-color="#9fdcec"/><stop offset="1" stop-color="#64a7c7"/>
-    </linearGradient>
-    <pattern id="tc-tower-fill" width="12" height="9" patternUnits="userSpaceOnUse">
-      <rect width="12" height="9" fill="#b5c9d6"/>
-      <path d="M-3 9 3 2h3l6 7m-3 0 6-7" fill="none" stroke="#69869d" stroke-width="1.15"/>
-    </pattern>
-    <pattern id="tc-tower-louvers" width="9" height="5" patternUnits="userSpaceOnUse">
-      <rect width="9" height="5" fill="#3c5267"/>
-      <path d="M0 1h9" stroke="#7d94a8" stroke-width="1.2"/>
-    </pattern>
-    <path id="tc-tower-blade" d="M3-3C13-13 30-22 35-17c5 7-7 17-28 22Z"/>
-  </defs>
-
-  <ellipse cx="244" cy="237" rx="125" ry="7" fill="#e1e8f0"/>
-  <path d="M135 91 161 72h184l-26 19Z" fill="#ccd9e3" stroke="#61798c" stroke-width="1.6"/>
-  <path d="M319 91 345 72v141l-26 19Z" fill="url(#tc-tower-side)" stroke="#4f677e" stroke-width="1.6"/>
-  <path d="M325 188 339 178v24l-14 10Z" fill="#3c5267"/>
-  <path d="m326 191 12-9m-12 14 12-9m-12 14 12-9m-12 14 12-9" fill="none" stroke="#9eb1bf" stroke-width="1.2"/>
-  <rect x="135" y="91" width="184" height="141" fill="#afc2d1" stroke="#526d83" stroke-width="1.6"/>
-  <path d="M145 99h164v108H145Z" fill="#e5edf3" stroke="#698397" stroke-width="1.2"/>
-
-  <path d="M191 62v17c0 7 22 13 49 13s49-6 49-13V62Z" fill="#7b95aa" stroke="#526d83" stroke-width="1.6"/>
-  <ellipse cx="240" cy="62" rx="49" ry="13" fill="#c6d5e0" stroke="#526d83" stroke-width="1.6"/>
-  <ellipse cx="240" cy="62" rx="42" ry="9.5" fill="#324a61"/>
-  <g transform="translate(240 62) scale(1 .235)" fill="#b4c5d3">
-    <use href="#tc-tower-blade"/><use href="#tc-tower-blade" transform="rotate(72)"/>
-    <use href="#tc-tower-blade" transform="rotate(144)"/><use href="#tc-tower-blade" transform="rotate(216)"/>
-    <use href="#tc-tower-blade" transform="rotate(288)"/>
-    <circle r="8" fill="#edf3f7"/>
-  </g>
-
-  <rect x="149" y="109" width="156" height="11" fill="#839bac"/>
-  <path d="m153 116 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4 7-4h5l7 4" fill="none" stroke="#dbe7ef" stroke-width="1.6"/>
-  <path d="M156 131h142m-123 0v5m34-5v5m36-5v5m34-5v5" fill="none" stroke="#526d83" stroke-width="3" stroke-linecap="round"/>
-  <path d="m175 137-5 9m5-9 5 9m29-9-5 9m5-9 5 9m31-9-5 9m5-9 5 9m29-9-5 9m5-9 5 9" fill="none" stroke="#559ebf" stroke-width="1.5" stroke-dasharray="2 2"/>
-  <rect x="149" y="149" width="156" height="31" fill="url(#tc-tower-fill)" stroke="#698397" stroke-width="1.2"/>
-  <path d="M188 149v31m39-31v31m39-31v31" stroke="#698397" stroke-width="1.2"/>
-  <path d="M150 185h154v20H150Z" fill="url(#tc-tower-louvers)"/>
-  <path d="M201 185v20m52-20v20" stroke="#afc2d1" stroke-width="3"/>
-  <path d="M145 209h164v16H145Z" fill="url(#tc-tower-water)" stroke="#547b94" stroke-width="1.2"/>
-  <path d="M148 213q10-2.5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 18 0" fill="none" stroke="#e6f7fb" stroke-width="1.35"/>
-  <path d="M135 233v4h28v-4m128 0v4h28v-4" fill="#526d83" stroke="#526d83" stroke-width="1.5"/>
-
-  <g class="tc-water-arrow tc-water-evaporation" data-water-arrow="evaporation" stroke-width="6.1">
-    <path class="tc-water-line" d="M214 54C195 35 127 39 120 12"/>
-    <path class="tc-water-arrowhead" d="M120 2l-7 13h14Z"/>
-  </g>
-  <g class="tc-water-arrow tc-water-drift" data-water-arrow="drift" stroke-width="2.4">
-    <path class="tc-water-line" d="M266 54c19-19 87-15 94-42"/>
-    <path class="tc-water-arrowhead" d="m360 2-7 13h14Z"/>
-  </g>
-  <g class="tc-water-arrow tc-water-makeup" data-water-arrow="makeup" stroke-width="7">
-    <path class="tc-water-line" d="M120 249v-24a8 8 0 0 1 8-8h24"/>
-    <path class="tc-water-arrowhead" d="m161 217-12-7v14Z"/>
-  </g>
-  <g class="tc-water-arrow tc-water-blowdown" data-water-arrow="blowdown" stroke-width="4.9">
-    <path class="tc-water-line" d="M319 221h33a8 8 0 0 1 8 8v14"/>
-    <path class="tc-water-arrowhead" d="m360 252-7-12h14Z"/>
-  </g>
-</svg>
-<div class="tc-water-streams">
-  <div class="tc-water-flow tc-water-makeup"><span>Подпитка</span><strong data-water-flow="makeup">0,871 м³/ч</strong></div>
-  <div class="tc-water-flow tc-water-blowdown"><span>Продувка</span><strong data-water-flow="blowdown">0,285 м³/ч</strong></div>
-</div>
-<p class="tc-water-equation">Подпитка = испарение + продувка + капельный унос</p>
-</figure>
-</div>
-<section class="tc-water-cycles" aria-labelledby="tc-water-cycles-title">
-<div>
-<h3 id="tc-water-cycles-title">Коэффициент упаривания</h3>
-<p id="tc-water-cycles-definition">Показывает, во сколько раз концентрация растворённых солей в оборотной воде выше, чем в подпиточной.</p>
-<p>Например, при 50 мг/л хлоридов в подпитке и 150 мг/л в оборотной воде коэффициент равен 3. Чем выше коэффициент при том же испарении, тем меньше воды требуется сбрасывать с продувкой.</p>
-</div>
-<div>
-<table class="tc-result-table tc-water-cycles-table">
-<caption>Ориентиры для предварительного расчёта</caption>
-<thead><tr><th scope="col">Подпиточная вода</th><th scope="col">Коэффициент</th></tr></thead>
-<tbody>
-<tr><th scope="row">Жёсткая вода без умягчения и реагентов</th><td>2–3</td></tr>
-<tr><th scope="row">Водопроводная вода с ингибиторами отложений</th><td>3–5</td></tr>
-<tr><th scope="row">Умягчённая или маломинерализованная вода</th><td>6–8</td></tr>
-</tbody>
-</table>
-<p class="tc-water-cycles-note">Рабочее значение выбирают по анализу воды с учётом температуры, материалов контура и применяемой водоподготовки.</p>
-</div>
-</section>
-<details class="tc-disclosure tc-method"><summary>Как считается</summary>
-<p class="tc-expression">E = Q · 3600 · f / (ρ · r)     B = max(0, E / (K − 1) − D)     M = E + B + D</p><p>E — испарение, B — продувка, D — капельный унос, M — подпитка в м³/ч. Q — отводимое тепло в кВт, f — доля тепла на испарение, r ≈ 2450 кДж/кг, ρ ≈ 1000 кг/м³. K — отношение концентрации солей в оборотной воде к концентрации в подпитке. Баланс рассчитан для установившегося режима без утечек и переливов.</p>
-<p><a href="https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100TFYV.TXT">Баланс воды градирни по руководству EPA</a>. <a href="https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management">Рекомендации DOE по упариванию</a>. <a href="https://www-pub.iaea.org/MTCD/publications/PDF/P1569_web.pdf#page=75">Влияние водоподготовки по данным МАГАТЭ</a>.</p></details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#zatraty-na-resursy">Затраты на воду и электроэнергию</a><a href="#okupaemost-gradirni">Окупаемость перехода с прямотока на градирню</a></nav>
 </article>
 <article class="tc-tool" id="diametr-truby" aria-labelledby="diametr-truby-title">
 <h2 id="diametr-truby-title" tabindex="-1">Внутренний диаметр трубы</h2>
@@ -837,7 +566,7 @@
 </div>
 <details class="tc-disclosure tc-method"><summary>Как считается</summary>
 <p class="tc-expression">t = n · h     W = P · k · t     V = G · t     C = W · Цэ + V · Цв</p><p>k — доля электрической нагрузки. Указанный расход воды постоянен на протяжении рабочих часов. Для оборотной системы введите расход подпитки. Тарифы приведены для примера, замените их своими на единой основе по НДС. Учтены только указанные вода и электроэнергия.</p></details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a><a href="#napor-i-moshchnost-nasosa">Напор и мощность насоса</a><a href="#toki-elektrodvigatelya">Токи электродвигателя</a></nav>
+<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="/kalkulyatory/podpitka-gradirni.html">Испарение, продувка и подпитка</a><a href="#napor-i-moshchnost-nasosa">Напор и мощность насоса</a><a href="#toki-elektrodvigatelya">Токи электродвигателя</a></nav>
 </article>
 <article class="tc-tool" id="perevod-moshchnosti" aria-labelledby="perevod-moshchnosti-title">
 <h2 id="perevod-moshchnosti-title" tabindex="-1">Перевод единиц мощности</h2>
@@ -925,7 +654,7 @@
 <p>Включайте только объёмы, которые самотёком попадают в этот бак. При свободном переливе установившийся уровень ограничен его кромкой. Расчёт предполагает постоянную площадь сечения бака и не определяет пиковый расход через патрубок перелива.</p>
 <p><a href="https://baltimoreaircoil.com/download_api_endpoint/6705/J163_PAHBvi_TR_RemoteSumpCT_202601.pdf">Baltimore Aircoil, расчёт выносного бака градирни</a></p>
 </details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a><a href="#kavitatsionnyy-zapas-npsh">Кавитационный запас насоса (NPSH)</a></nav>
+<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="/kalkulyatory/podpitka-gradirni.html">Испарение, продувка и подпитка</a><a href="#kavitatsionnyy-zapas-npsh">Кавитационный запас насоса (NPSH)</a></nav>
 </article>
 <article class="tc-tool" id="kavitatsionnyy-zapas-npsh" aria-labelledby="kavitatsionnyy-zapas-npsh-title">
 <h2 id="kavitatsionnyy-zapas-npsh-title" tabindex="-1">Кавитационный запас насоса (NPSH)</h2>
@@ -1080,7 +809,7 @@
 <p>Стационарный расчёт однослойной цилиндрической изоляции. Ниже 0 °C граница образования влаги определена по насыщению над льдом. В местах разрывов изоляции и тепловых мостов температура поверхности может быть ниже расчётной.</p>
 <p><a href="https://www.isover.ch/de/documents/technische-dokumentation-documentazione-tecnica-documentation-technique/ti-manual-16-01-2026.pdf">ISOVER, техническое руководство по изоляции</a></p>
 </details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#mokryy-termometr">Температура мокрого термометра</a><a href="#diametr-truby">Внутренний диаметр трубы</a></nav>
+<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="/kalkulyatory/mokryy-termometr.html">Температура мокрого термометра</a><a href="#diametr-truby">Внутренний диаметр трубы</a></nav>
 </article>
 <article class="tc-tool" id="okupaemost-gradirni" aria-labelledby="okupaemost-gradirni-title">
 <h2 id="okupaemost-gradirni-title" tabindex="-1">Окупаемость перехода с прямотока на градирню</h2>
@@ -1128,7 +857,7 @@
 <p>Испарение определяется из теплового баланса. Унос вычитается из требуемого жидкого сброса при расчёте продувки. За год принят один сезон с введённым числом рабочих суток. Мощности вводятся как средние значения за часы работы. Все цены должны быть на одной базе по НДС.</p>
 <p><a href="https://www.energy.gov/cmei/femp/best-management-practice-10-cooling-tower-management">U.S. DOE, водный баланс градирен</a></p>
 </details>
-<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#podpitka-gradirni">Испарение, продувка и подпитка</a><a href="#zatraty-na-resursy">Затраты на воду и электроэнергию</a></nav>
+<nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="/kalkulyatory/podpitka-gradirni.html">Испарение, продувка и подпитка</a><a href="#zatraty-na-resursy">Затраты на воду и электроэнергию</a></nav>
 </article>
 <article class="tc-tool" id="toki-elektrodvigatelya" aria-labelledby="toki-elektrodvigatelya-title">
 <h2 id="toki-elektrodvigatelya-title" tabindex="-1">Номинальный, рабочий и пусковой ток двигателя</h2>

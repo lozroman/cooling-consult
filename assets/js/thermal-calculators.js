@@ -10,8 +10,11 @@ const app = document.querySelector('.tc-app');
 const menu = app.querySelector('.tc-index');
 const picker = app.querySelector('#tc-picker');
 const articles = new Map([...app.querySelectorAll('.tc-tool')].map(article => [article.id, article]));
-const menuLinks = [...menu.querySelectorAll('a[href^="#"]')];
-const defaultId = menuLinks[0].hash.slice(1);
+const menuLinks = menu ? [...menu.querySelectorAll('a[href^="#"]')] : [];
+const movedTools = new Map(
+  [...app.querySelectorAll('[data-tc-page]')].map(link => [link.id, link.href])
+);
+const defaultId = articles.keys().next().value;
 const formats = new Map();
 
 function formatNumber(value, digits) {
@@ -251,13 +254,21 @@ function activate(id) {
     if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  const group = menuLinks.find(link => link.hash === '#' + id).closest('details');
-  for (const section of menu.querySelectorAll('details')) section.open = section === group;
-  picker.value = id;
+  if (menu) {
+    const group = menuLinks.find(link => link.hash === '#' + id)?.closest('details');
+    for (const section of menu.querySelectorAll('details')) section.open = section === group;
+  }
+  if (picker) picker.value = id;
   recalculate(active);
 }
 
 function visit(id, focusTitle) {
+  const movedPage = movedTools.get(id);
+  if (movedPage) {
+    picker.value = app.querySelector('.tc-tool:not([hidden])').id;
+    location.assign(movedPage);
+    return;
+  }
   if (!articles.has(id)) return;
   if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
   activate(id);
@@ -270,7 +281,9 @@ function visit(id, focusTitle) {
 
 function restoreLocation() {
   const id = location.hash.slice(1);
-  if (articles.has(id)) activate(id);
+  const movedPage = movedTools.get(id);
+  if (movedPage) location.replace(movedPage);
+  else if (articles.has(id)) activate(id);
   else if (!id || !document.getElementById(id)) activate(defaultId);
 }
 
@@ -282,7 +295,7 @@ app.addEventListener('click', event => {
   event.preventDefault();
   visit(id, true);
 });
-picker.addEventListener('change', () => visit(picker.value, false));
+picker?.addEventListener('change', () => visit(picker.value, false));
 function handleFieldChange(event) {
   const field = event.target;
   const article = field.closest('.tc-tool');
@@ -317,15 +330,20 @@ app.addEventListener('submit', event => {
 });
 
 const wetBulbArticle = articles.get('mokryy-termometr');
-const updateWetBulb = setupWetBulb(wetBulbArticle, () => recalculate(wetBulbArticle));
-setupLossRows(articles.get('poteri-davleniya'));
+const updateWetBulb = wetBulbArticle
+  ? setupWetBulb(wetBulbArticle, () => recalculate(wetBulbArticle))
+  : null;
+const pipeLossArticle = articles.get('poteri-davleniya');
+if (pipeLossArticle) setupLossRows(pipeLossArticle);
 for (const article of articles.values()) {
   const fieldset = article.querySelector('fieldset');
   if (fieldset) fieldset.disabled = false;
 }
 app.classList.add('tc-ready');
 const entry = location.hash.slice(1);
-activate(articles.has(entry) ? entry : defaultId);
+const movedPage = movedTools.get(entry);
+if (movedPage) location.replace(movedPage);
+else activate(articles.has(entry) ? entry : defaultId);
 if (articles.has(entry)) requestAnimationFrame(() => articles.get(entry).scrollIntoView({ block: 'start', behavior: 'instant' }));
 window.addEventListener('popstate', restoreLocation);
 window.addEventListener('hashchange', restoreLocation);
