@@ -28,8 +28,8 @@
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html#article","url":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html"},"inLanguage":"ru-RU","headline":"Как выбрать градирню для предприятия","description":"Интерактивная классификация градирен с иллюстрациями. Как выбрать открытые, закрытые, сухие или комбинированные градирни и проверить расчёт поставщика.","articleSection":"Градирни","datePublished":"2026-11-26","dateModified":"2026-12-06","image":["https://www.cooling-consalt.ru/assets/img/cooling-consult-cover-20261116.jpg"],"author":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"},"publisher":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Новости","item":"https://www.cooling-consalt.ru/novosti.html"},{"@type":"ListItem","position":3,"name":"Как выбрать градирню для предприятия","item":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html"}]}]}</script>
 <link rel="stylesheet" href="/assets/css/gradirni-articles.css?v=20261126">
-<link rel="stylesheet" href="/assets/css/tower-classification.css?v=20261206-compact-v6">
-<script defer src="/assets/js/tower-classification.js?v=20261206-compact-v6"></script>
+<link rel="stylesheet" href="/assets/css/tower-classification.css?v=20261206-below-info">
+<script defer src="/assets/js/tower-classification.js?v=20261206-below-info"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -111,24 +111,12 @@
 </div></div></header>
 <section class="sec tower-classification" aria-labelledby="klassifikatsiya">
   <div class="wrap">
-    <div class="tc-intro">
-      <header class="tc-heading">
-        <div>
-          <h2 id="klassifikatsiya">Классификация градирен</h2>
-          <p class="tc-help tc-help--pointer">Наведите на тип для подсказки. Нажмите, чтобы посмотреть устройство и условия применения.</p>
-          <p class="tc-help tc-help--touch">Нажмите на тип градирни, чтобы посмотреть устройство и условия применения.</p>
-        </div>
-        <nav class="tc-jumps" aria-label="Переход к веткам дерева"><a href="#vetka-wet">Испарительные <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#vetka-dry">Сухие <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
-      </header>
-      <aside class="tc-preview" aria-label="Выбранный тип градирни">
-        <div class="tc-preview__visual"><img src="/assets/img/equipment/tower-top-fan-cut.webp" alt="Открытая вентиляторная градирня в разрезе" width="1600" height="1200" decoding="async"></div>
-        <div class="tc-preview__copy">
-          <p class="tc-path">Способ охлаждения</p>
-          <h3>Испарительные градирни</h3>
-          <button type="button" class="tc-open" command="show-modal" commandfor="tower-profile-wet" aria-haspopup="dialog">Открыть карточку <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-      </aside>
-    </div>
+    <header class="tc-heading">
+      <h2 id="klassifikatsiya">Классификация градирен</h2>
+      <p class="tc-help tc-help--pointer">Наведите на тип градирни, чтобы увидеть краткое описание под схемой. Нажмите, чтобы открыть карточку.</p>
+      <p class="tc-help tc-help--touch">Нажмите на тип градирни, чтобы посмотреть устройство и условия применения.</p>
+      <nav class="tc-jumps" aria-label="Переход к веткам дерева"><a href="#vetka-wet">Испарительные <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#vetka-dry">Сухие <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
+    </header>
     <div class="tc-board">
       <div class="tc-pan" hidden>
         <p>Прокрутите схему по горизонтали</p>
@@ -146,35 +134,35 @@
           <div class="tc-tree__root"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2" width="7" height="5" rx="1.15"/><path d="M12 7v4M5 15v-4h14v4"/><rect x="2" y="15" width="6" height="5.2" rx="1.2"/><rect x="16" y="15" width="6" height="5.2" rx="1.2"/></g></svg></span> Градирни</div>
           <ul class="tc-tree__children tc-tree__children--first">
             <li class="tc-tree__item tc-tree__item--main">
-              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-wet" data-type="wet" id="vetka-wet" aria-haspopup="dialog" aria-describedby="tc-tip-wet"><span class="tc-type__text">Испарительные</span></button>
-              <span class="tc-tip" role="tooltip" id="tc-tip-wet" hidden>Когда летом нужна вода холоднее наружного воздуха по сухому термометру.</span>
+              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-wet" data-type="wet" id="vetka-wet" aria-haspopup="dialog" aria-describedby="tc-desc-wet"><span class="tc-type__text">Испарительные</span></button>
+              <span id="tc-desc-wet" hidden>Когда летом нужна вода холоднее наружного воздуха по сухому термометру.</span>
               <ul class="tc-tree__children">
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-closed" data-type="closed" aria-haspopup="dialog" aria-describedby="tc-tip-closed"><span class="tc-type__text">Закрытые</span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-closed" hidden>Для оборудования, в котором вода или раствор гликоля должны оставаться чистыми.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-closed" data-type="closed" aria-haspopup="dialog" aria-describedby="tc-desc-closed"><span class="tc-type__text">Закрытые</span></button>
+                  <span id="tc-desc-closed" hidden>Для оборудования, в котором вода или раствор гликоля должны оставаться чистыми.</span>
                 </li>
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-open" data-type="open" aria-haspopup="dialog" aria-describedby="tc-tip-open"><span class="tc-type__text">Открытые</span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-open" hidden>Для оборотной воды, которой разрешён прямой контакт с наружным воздухом.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-open" data-type="open" aria-haspopup="dialog" aria-describedby="tc-desc-open"><span class="tc-type__text">Открытые</span></button>
+                  <span id="tc-desc-open" hidden>Для оборотной воды, которой разрешён прямой контакт с наружным воздухом.</span>
                   <ul class="tc-tree__children">
                     <li class="tc-tree__item">
-                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-irrigated" data-type="irrigated" aria-haspopup="dialog" aria-describedby="tc-tip-irrigated"><span class="tc-type__text">Оросительные</span></button>
-                      <span class="tc-tip" role="tooltip" id="tc-tip-irrigated" hidden>Когда для охлаждения оборотной воды нужна развитая поверхность контакта с воздухом.</span>
+                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-irrigated" data-type="irrigated" aria-haspopup="dialog" aria-describedby="tc-desc-irrigated"><span class="tc-type__text">Оросительные</span></button>
+                      <span id="tc-desc-irrigated" hidden>Когда для охлаждения оборотной воды нужна развитая поверхность контакта с воздухом.</span>
                       <ul class="tc-tree__children">
                         <li class="tc-tree__item">
-                          <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-hybrid" data-type="hybrid" aria-haspopup="dialog" aria-describedby="tc-tip-hybrid"><span class="tc-type__text">Комбинированные</span></button>
-                          <span class="tc-tip" role="tooltip" id="tc-tip-hybrid" hidden>Для круглогодичной нагрузки, если зимой нужно отключать орошение и экономить воду.</span>
+                          <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-hybrid" data-type="hybrid" aria-haspopup="dialog" aria-describedby="tc-desc-hybrid"><span class="tc-type__text">Комбинированные</span></button>
+                          <span id="tc-desc-hybrid" hidden>Для круглогодичной нагрузки, если зимой нужно отключать орошение и экономить воду.</span>
                         </li>
                         <li class="tc-tree__item tc-tree__item--criterion" data-rule="draft">
                           <span class="tc-tree__criterion">По типу тяги</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-fan" data-type="fan" aria-haspopup="dialog" aria-describedby="tc-tip-fan"><span class="tc-type__text">Вентиляторные</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-fan" hidden>Для установок с переменной нагрузкой, где требуется управлять расходом воздуха.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-fan" data-type="fan" aria-haspopup="dialog" aria-describedby="tc-desc-fan"><span class="tc-type__text">Вентиляторные</span></button>
+                              <span id="tc-desc-fan" hidden>Для установок с переменной нагрузкой, где требуется управлять расходом воздуха.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-natural" data-type="natural" aria-haspopup="dialog" aria-describedby="tc-tip-natural"><span class="tc-type__text">Башенные</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-natural" hidden>Для станций и крупных производств с большим круглогодичным расходом воды.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-natural" data-type="natural" aria-haspopup="dialog" aria-describedby="tc-desc-natural"><span class="tc-type__text">Башенные</span></button>
+                              <span id="tc-desc-natural" hidden>Для станций и крупных производств с большим круглогодичным расходом воды.</span>
                             </li>
                           </ul>
                         </li>
@@ -182,12 +170,12 @@
                           <span class="tc-tree__criterion">По исполнению</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-factory" data-type="factory" aria-haspopup="dialog" aria-describedby="tc-tip-factory"><span class="tc-type__text">Заводской готовности</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-factory" hidden>Когда готовый модуль можно доставить на объект и быстро подключить к системе.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-factory" data-type="factory" aria-haspopup="dialog" aria-describedby="tc-desc-factory"><span class="tc-type__text">Заводской готовности</span></button>
+                              <span id="tc-desc-factory" hidden>Когда готовый модуль можно доставить на объект и быстро подключить к системе.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-field" data-type="field" aria-haspopup="dialog" aria-describedby="tc-tip-field"><span class="tc-type__text">Строительные</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-field" hidden>Для больших расходов, общей водосборной чаши или реконструкции существующего бассейна.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-field" data-type="field" aria-haspopup="dialog" aria-describedby="tc-desc-field"><span class="tc-type__text">Строительные</span></button>
+                              <span id="tc-desc-field" hidden>Для больших расходов, общей водосборной чаши или реконструкции существующего бассейна.</span>
                             </li>
                           </ul>
                         </li>
@@ -195,36 +183,36 @@
                           <span class="tc-tree__criterion">По направлению воды и воздуха</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-counter" data-type="counter" aria-haspopup="dialog" aria-describedby="tc-tip-counter"><span class="tc-type__text">Противоточные</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-counter" hidden>Для секций, в которых воздух можно подвести снизу к оросителю.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-counter" data-type="counter" aria-haspopup="dialog" aria-describedby="tc-desc-counter"><span class="tc-type__text">Противоточные</span></button>
+                              <span id="tc-desc-counter" hidden>Для секций, в которых воздух можно подвести снизу к оросителю.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-cross" data-type="cross" aria-haspopup="dialog" aria-describedby="tc-tip-cross"><span class="tc-type__text">Поперечноточные</span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-cross" hidden>Для площадок со свободным боковым воздухозабором по фронту секции.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-cross" data-type="cross" aria-haspopup="dialog" aria-describedby="tc-desc-cross"><span class="tc-type__text">Поперечноточные</span></button>
+                              <span id="tc-desc-cross" hidden>Для площадок со свободным боковым воздухозабором по фронту секции.</span>
                             </li>
                           </ul>
                         </li>
                       </ul>
                     </li>
                     <li class="tc-tree__item">
-                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-ejector" data-type="ejector" aria-haspopup="dialog" aria-describedby="tc-tip-ejector"><span class="tc-type__text">Эжекционные</span></button>
-                      <span class="tc-tip" role="tooltip" id="tc-tip-ejector" hidden>Когда для подсоса воздуха можно использовать напор оборотной воды.</span>
+                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-ejector" data-type="ejector" aria-haspopup="dialog" aria-describedby="tc-desc-ejector"><span class="tc-type__text">Эжекционные</span></button>
+                      <span id="tc-desc-ejector" hidden>Когда для подсоса воздуха можно использовать напор оборотной воды.</span>
                     </li>
                   </ul>
                 </li>
               </ul>
             </li>
             <li class="tc-tree__item tc-tree__item--main">
-              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-dry" data-type="dry" id="vetka-dry" aria-haspopup="dialog" aria-describedby="tc-tip-dry"><span class="tc-type__text">Сухие</span></button>
-              <span class="tc-tip" role="tooltip" id="tc-tip-dry" hidden>Когда подпитка ограничена и допустимая температура жидкости летом выше температуры воздуха.</span>
+              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-dry" data-type="dry" id="vetka-dry" aria-haspopup="dialog" aria-describedby="tc-desc-dry"><span class="tc-type__text">Сухие</span></button>
+              <span id="tc-desc-dry" hidden>Когда подпитка ограничена и допустимая температура жидкости летом выше температуры воздуха.</span>
               <ul class="tc-tree__children">
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-drycooler" data-type="drycooler" aria-haspopup="dialog" aria-describedby="tc-tip-drycooler"><span class="tc-type__text">Драйкулеры</span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-drycooler" hidden>Для замкнутого контура воды или гликоля, в том числе для охлаждения наружным воздухом в холодный сезон.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-drycooler" data-type="drycooler" aria-haspopup="dialog" aria-describedby="tc-desc-drycooler"><span class="tc-type__text">Драйкулеры</span></button>
+                  <span id="tc-desc-drycooler" hidden>Для замкнутого контура воды или гликоля, в том числе для охлаждения наружным воздухом в холодный сезон.</span>
                 </li>
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-avo" data-type="avo" aria-haspopup="dialog" aria-describedby="tc-tip-avo"><span class="tc-type__text">АВО</span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-avo" hidden>Аппараты воздушного охлаждения для технологических газов, паров и жидкостей.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-avo" data-type="avo" aria-haspopup="dialog" aria-describedby="tc-desc-avo"><span class="tc-type__text">АВО</span></button>
+                  <span id="tc-desc-avo" hidden>Аппараты воздушного охлаждения для технологических газов, паров и жидкостей.</span>
                 </li>
               </ul>
             </li>
@@ -232,6 +220,14 @@
         </div>
       </div>
     </div>
+    <aside class="tc-preview" aria-label="Выбранный тип градирни">
+      <div class="tc-preview__visual"><img src="/assets/img/equipment/tower-top-fan-cut.webp" alt="Открытая вентиляторная градирня в разрезе" width="1600" height="1200" decoding="async"></div>
+      <div class="tc-preview__copy">
+        <h3 id="tc-preview-title">Испарительные градирни</h3>
+        <p class="tc-preview__summary">Когда летом нужна вода холоднее наружного воздуха по сухому термометру.</p>
+      </div>
+      <button type="button" class="tc-open" command="show-modal" commandfor="tower-profile-wet" aria-haspopup="dialog" aria-describedby="tc-preview-title">Открыть карточку <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </aside>
     <dialog class="tc-profile" id="tower-profile-wet" aria-labelledby="tc-title-wet">
       <div class="tc-profile__sheet">
         <header class="tc-profile__head">
