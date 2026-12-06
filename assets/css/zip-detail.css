@@ -110,6 +110,7 @@
 .zip-guides a,
 .zip-categories a,
 .zip-request__panel noscript a,
+.zip-draft__links a,
 .zip-policy {
   color: var(--blueprint);
   text-decoration: underline;
@@ -288,6 +289,27 @@
 
 .zip-draft [role="status"]:empty {
   display: none;
+}
+
+.zip-draft__email {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.zip-draft__email summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.zip-draft__email p,
+.zip-draft__links {
+  margin-top: 10px;
+}
+
+.zip-draft__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
 }
 
 .zip-categories {

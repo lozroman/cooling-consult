@@ -7,12 +7,14 @@
   const { part, model, quantity, details, reply } = form.elements;
   const draft = document.getElementById('zip-draft');
   const draftText = document.getElementById('draft-text');
+  const telegram = document.getElementById('draft-telegram');
   const email = document.getElementById('draft-email');
   const copy = document.getElementById('draft-copy');
   const status = document.getElementById('draft-status');
   const help = document.getElementById('draft-help');
   const defaultHelp = help.textContent;
   const mailAddress = email.getAttribute('href');
+  const telegramChat = telegram.getAttribute('href');
 
   function updateFields() {
     details.required = part.value === 'other';
@@ -52,13 +54,21 @@
     }
 
     draftText.value = lines.join('\n');
+
+    // Keep longer requests intact for copying if they exceed a practical link length.
+    const telegramDraft = telegramChat + '?text=' + encodeURIComponent(draftText.value);
+    const fitsTelegram = telegramDraft.length <= 4000;
+    telegram.href = fitsTelegram ? telegramDraft : telegramChat;
+    telegram.textContent = fitsTelegram ? 'Открыть Telegram с заявкой' : 'Открыть чат в Telegram';
+    help.textContent = fitsTelegram ? defaultHelp : 'Скопируйте заявку и вставьте её в чат. Фото или чертёж можно приложить перед отправкой.';
+
     const addressWithSubject = mailAddress + '?subject=' + encodeURIComponent(subject);
     const mailto = addressWithSubject + '&body=' + encodeURIComponent(draftText.value.replace(/\r?\n/g, '\r\n'));
     // Long mailto URLs are truncated by some email applications.
     const fitsEmail = mailto.length <= 2000;
     email.href = fitsEmail ? mailto : addressWithSubject;
     email.textContent = fitsEmail ? 'Открыть письмо' : 'Открыть почту';
-    help.textContent = fitsEmail ? defaultHelp : 'Скопируйте длинную заявку и вставьте её в письмо или сообщение Telegram. Фото можно приложить перед отправкой.';
+    document.getElementById('draft-email-help').hidden = fitsEmail;
     status.textContent = '';
     draft.hidden = false;
     document.getElementById('draft-title').focus();
@@ -67,7 +77,7 @@
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(draftText.value);
-      status.textContent = 'Текст скопирован. Его можно вставить в письмо или сообщение Telegram.';
+      status.textContent = 'Заявка скопирована. Вставьте её в письмо или чат.';
     } catch {
       draftText.focus();
       draftText.select();

@@ -28,8 +28,8 @@
 
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
-<link rel="stylesheet" href="assets/css/zip-detail.css">
-<script defer src="assets/js/zip-request.js"></script>
+<link rel="stylesheet" href="assets/css/zip-detail.css?v=20261206-zip-send">
+<script defer src="assets/js/zip-request.js?v=20261206-zip-send"></script>
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 </head>
 <body>
@@ -192,7 +192,7 @@
     </div>
     <div class="zip-request__panel">
       <form id="zip-request" aria-labelledby="request-title" data-category="Насосы" hidden>
-        <p class="zip-form-note">Форма подготовит текст для почты или Telegram. Обязательные поля отмечены звёздочкой.</p>
+        <p class="zip-form-note">Заполните заявку, затем выберите способ отправки. Обязательные поля отмечены звёздочкой.</p>
         <div class="zip-fields">
           <label class="zip-field zip-field--wide" for="part">
             <span>Какая деталь нужна *</span>
@@ -230,20 +230,31 @@
           </label>
         </div>
         <div class="zip-form-actions">
-          <button class="btn btn--primary" type="submit">Подготовить заявку</button>
+          <button class="btn btn--primary" type="submit">Перейти к отправке</button>
           <a class="zip-policy" href="personal-data.html">Обработка персональных данных</a>
         </div>
       </form>
       <noscript><p>Напишите нужную деталь, модель оборудования и количество в письме на <a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a> или в <a href="https://t.me/Cooling_C">Telegram</a>.</p></noscript>
       <section class="zip-draft" id="zip-draft" aria-labelledby="draft-title" hidden>
-        <h3 id="draft-title" tabindex="-1">Текст заявки готов</h3>
-        <p id="draft-help">Откройте письмо, приложите фотографии и нажмите «Отправить» в своей почте. Для Telegram скопируйте текст.</p>
-        <label class="zip-field" for="draft-text"><span class="sr-only">Подготовленная заявка</span><textarea id="draft-text" rows="5" readonly></textarea></label>
+        <h3 id="draft-title" tabindex="-1">Отправьте заявку</h3>
+        <p id="draft-help">Откройте чат с готовым текстом и нажмите «Отправить» в Telegram. Фото или чертёж можно приложить в чате.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" id="draft-email" href="mailto:info@cooling-consalt.ru">Открыть письмо</a>
-          <button class="btn btn--outline" type="button" id="draft-copy">Скопировать текст</button>
+          <a class="btn btn--primary" id="draft-telegram" href="https://t.me/Cooling_C" target="_blank" rel="noopener noreferrer">Открыть Telegram с заявкой</a>
+          <button class="btn btn--outline" type="button" id="draft-copy">Скопировать заявку</button>
         </div>
         <p role="status" id="draft-status"></p>
+        <label class="zip-field" for="draft-text"><span class="sr-only">Текст заявки</span><textarea id="draft-text" rows="5" readonly></textarea></label>
+        <details class="zip-draft__email">
+          <summary>Отправить по почте</summary>
+          <p id="draft-email-help" hidden>Для длинной заявки скопируйте текст перед открытием почты.</p>
+          <p>Если письмо не открывается, скопируйте заявку и вставьте её в письмо на <strong>info@cooling-consalt.ru</strong> в своей веб-почте.</p>
+          <div class="zip-draft__links">
+            <a id="draft-email" href="mailto:info@cooling-consalt.ru">Открыть письмо</a>
+            <a href="https://mail.yandex.ru/" target="_blank" rel="noopener noreferrer">Яндекс Почта</a>
+            <a href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Gmail</a>
+            <a href="https://e.mail.ru/" target="_blank" rel="noopener noreferrer">Почта Mail</a>
+          </div>
+        </details>
       </section>
     </div>
   </div>
