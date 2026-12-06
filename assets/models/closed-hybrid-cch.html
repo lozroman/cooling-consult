@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закрытая гибридная градирня · 3D-модель</title>
+<style>
+  :root{--green:#6ea7d6;--green-d:#477da9;--line:#2e373d;--txt:#e8edf0;--txt2:#9aa7b0}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#ffffff;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt)}
+  #app{position:fixed;inset:0}canvas{display:block}
+  #hdr{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;
+    padding:0 18px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));
+    pointer-events:none;z-index:5}
+  #hdr .mark{width:8px;height:26px;background:var(--green);border-radius:2px}
+  #hdr h1{font-size:16px;font-weight:600;margin:0;letter-spacing:.3px;color:#1a2226}
+  #hdr h1 span{color:#5b6770;font-weight:400;font-size:13px;margin-left:8px}
+  #ui{position:absolute;top:56px;left:0;bottom:0;width:340px;background:rgba(20,25,29,.94);
+    border-right:1px solid var(--line);overflow-y:auto;z-index:6;backdrop-filter:blur(6px);
+    transition:transform .25s ease}
+  #ui.hidden{transform:translateX(-100%)}
+  #ui::-webkit-scrollbar{width:8px}#ui::-webkit-scrollbar-thumb{background:#39444c;border-radius:4px}
+  .grp{border-bottom:1px solid var(--line)}
+  .grp>summary{cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.4px;
+    text-transform:uppercase;color:var(--txt2);list-style:none;display:flex;align-items:center;
+    justify-content:space-between;user-select:none}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary:hover{color:var(--txt);background:rgba(141,198,63,.06)}
+  .grp>summary::after{content:"+";font-size:15px;color:var(--green)}
+  .grp[open]>summary::after{content:"–"}
+  .grp .body{padding:4px 14px 14px}
+  .row{display:flex;align-items:center;gap:9px;margin:8px 0}
+  .row label{flex:1;font-size:12.5px;color:var(--txt2);line-height:1.25}
+  .row input[type=color]{width:56px;height:26px;padding:0;background:none;border:1px solid var(--line);
+    border-radius:5px;cursor:pointer}
+  .row input[type=range]{flex:1.1;accent-color:var(--green);height:3px;min-width:90px}
+  .row .num{width:50px;text-align:right;font-size:11.5px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .row select{flex:1;background:#232b31;color:var(--txt);border:1px solid var(--line);border-radius:5px;
+    padding:5px 6px;font-size:12px}
+  .chk{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:12.5px;color:var(--txt2);cursor:pointer}
+  .chk input{accent-color:var(--green);width:15px;height:15px;flex:0 0 auto}
+  .pres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .pres button{display:flex;align-items:center;gap:7px;padding:7px 8px;font-size:11.5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);border-radius:5px;color:var(--txt);text-align:left}
+  .pres button:hover{border-color:var(--green);background:#2b343b}
+  .pres button.on{border-color:var(--green);background:rgba(141,198,63,.14)}
+  .sw{width:14px;height:14px;border-radius:3px;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+  .btns.in{padding:6px 0 2px}
+  .btn{flex:1 1 auto;min-width:66px;padding:7px 8px;font-size:12px;border-radius:5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);color:var(--txt);transition:.15s}
+  .btn:hover{background:var(--green);border-color:var(--green);color:#0d1114}
+  .btn.acc{background:var(--green);border-color:var(--green);color:#0d1114;font-weight:600}
+  table.spec{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.spec td{padding:3px 0;border-bottom:1px solid rgba(46,55,61,.6);color:var(--txt2);vertical-align:top}
+  table.spec td:last-child{text-align:right;color:var(--txt);font-variant-numeric:tabular-nums;padding-left:8px}
+  table.spec tr.warn td{color:#ffb454}
+  .sub{font-size:11px;color:#6ea7d6;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 2px}
+  .note{font-size:11px;color:#69757d;line-height:1.5;padding:0 14px 14px}
+  #tgl{position:absolute;top:66px;left:350px;z-index:7;background:rgba(20,25,29,.94);border:1px solid var(--line);
+    color:var(--txt);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:15px;transition:left .25s}
+  #ui.hidden ~ #tgl{left:10px}
+  #tgl:hover{background:var(--green);color:#0d1114;border-color:var(--green)}
+  #views{position:absolute;right:14px;top:66px;z-index:6;display:flex;flex-direction:column;gap:6px}
+  #views .btn{min-width:118px}
+  #views .btn.cut{border-color:#6ea7d6}
+  #hud{position:absolute;right:14px;bottom:14px;z-index:5;text-align:right;font-size:11px;color:#4a555d;
+    line-height:1.6;pointer-events:none}
+  #legend{position:absolute;left:354px;bottom:14px;z-index:5;font-size:11px;color:#8b979f;
+    background:rgba(20,25,29,.8);border:1px solid var(--line);border-radius:6px;padding:8px 11px;transition:left .25s}
+  #ui.hidden ~ #legend{left:14px}
+  #legend b{color:var(--green)}
+  #loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#ffffff;
+    z-index:20;font-size:13px;color:var(--txt2)}
+  @media (max-width:900px){#ui{width:290px}#tgl{left:300px}#legend{display:none}}
+
+#model-fallback:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:0;padding:20px;background:#f5f7f9;color:#273f53;font:16px/1.45 Arial,sans-serif;text-align:center}#model-fallback img{width:min(90%,900px);height:68vh;object-fit:contain}</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="loader">Загрузка 3D-сцены…</div>
+
+<div id="hdr"><div class="mark"></div>
+  <h1>Закрытая градирня<span>Градирня закрытого типа, гибридная · центробежные вентиляторы · параметрическая 3D-модель</span></h1>
+</div>
+
+<div id="ui">
+
+<details class="grp" open><summary>Разрез</summary><div class="body">
+  <div class="chk"><input type="checkbox" id="SEC"><label for="SEC">Разрезать модель</label></div>
+  <div class="row"><label>Плоскость</label><select id="SAX">
+    <option value="x">Поперечная (через вентилятор)</option>
+    <option value="z">Продольная (вдоль вала)</option></select></div>
+  <div class="row"><label>Положение, мм</label><input type="range" id="SPOS" min="-2700" max="2700" step="5"><span class="num" id="SPOS_v"></span></div>
+  <div class="chk"><input type="checkbox" id="SFLIP"><label for="SFLIP">Оставить другую половину</label></div>
+  <div class="chk"><input type="checkbox" id="GHOST" checked><label for="GHOST">Отсечённая часть — прозрачным контуром</label></div>
+  <div class="btns in">
+    <button class="btn" id="sc_mid">По центру</button>
+    <button class="btn" id="sc_fan">По оси вентилятора</button>
+    <button class="btn acc" id="sc_view">Вид на разрез</button>
+  </div>
+</div></details>
+
+<details class="grp" open><summary>Габариты и вентиляторы</summary><div class="body" id="pg_g"></div></details>
+<details class="grp"><summary>Мокрый змеевик · орошение</summary><div class="body" id="pg_w">
+  <div class="row"><label>Наружный Ø трубы (AISI 304), мм</label><select id="TOD">
+    <option value="25">25,0</option><option value="26.9">26,9</option><option value="33.7">33,7</option></select></div>
+</div></details>
+<details class="grp"><summary>Сухой змеевик (медный)</summary><div class="body" id="pg_d">
+  <div class="chk"><input type="checkbox" id="DRY" checked><label for="DRY">Сухая секция установлена</label></div>
+  <div class="row"><label>Наружный Ø трубы Cu, мм</label><select id="DOD">
+    <option value="9.52">9,52 (3/8")</option><option value="12.7">12,7 (1/2")</option><option value="15.88">15,88 (5/8")</option></select></div>
+  <div class="row"><label>Материал ламелей</label><select id="FINM">
+    <option value="cu">Медь</option><option value="al">Алюминий с покрытием</option></select></div>
+</div></details>
+<details class="grp"><summary>Поддон и насос</summary><div class="body" id="pg_s">
+  <div class="chk"><input type="checkbox" id="PUMP" checked><label for="PUMP">Насос орошения на торце</label></div>
+  <div class="chk"><input type="checkbox" id="REMOTE"><label for="REMOTE">Вынесенный поддон (без воды в корпусе)</label></div>
+</div></details>
+
+<details class="grp"><summary>Состав и отображение</summary><div class="body">
+  <div class="row"><label>Обшивка</label><select id="CASE">
+    <option value="solid">Сплошная</option><option value="glass">Полупрозрачная</option><option value="none">Скрыть</option></select></div>
+  <div class="chk"><input type="checkbox" id="LBL"><label for="LBL">Подписи узлов</label></div>
+  <div class="chk"><input type="checkbox" id="AIR"><label for="AIR">Потоки воздуха</label></div>
+  <div class="chk"><input type="checkbox" id="WATER" checked><label for="WATER">Вода в поддоне и факелы распыла</label></div>
+  <div class="chk"><input type="checkbox" id="FLOW" checked><label for="FLOW">Маркировка трубопроводов (гор./перемычка/охл.)</label></div>
+  <div class="chk"><input type="checkbox" id="SPIN" checked><label for="SPIN">Вращение вентиляторов и привода</label></div>
+  <div class="chk"><input type="checkbox" id="BEAM" checked><label for="BEAM">Опорные балки</label></div>
+  <div class="chk"><input type="checkbox" id="ROT" checked><label for="ROT">Автовращение камеры</label></div>
+  <div class="chk"><input type="checkbox" id="EDG" checked><label for="EDG">Рёбра (технический контур)</label></div>
+  <div class="chk"><input type="checkbox" id="DIM"><label for="DIM">Габариты и отметки</label></div>
+  <div class="chk"><input type="checkbox" id="GRD" checked><label for="GRD">Сетка и тень</label></div>
+</div></details>
+
+<details class="grp"><summary>Цветовые схемы</summary><div class="body">
+  <div class="pres" id="presets"></div>
+</div></details>
+
+<details class="grp"><summary>Цвета элементов</summary><div class="body">
+  <div class="row"><label>Панели обшивки</label><input type="color" id="c_panel"></div>
+  <div class="row"><label>Каркас и пояса</label><input type="color" id="c_frame"></div>
+  <div class="row"><label>Защитные сетки</label><input type="color" id="c_mesh"></div>
+  <div class="row"><label>Основание</label><input type="color" id="c_base"></div>
+  <div class="row"><label>Опорные балки</label><input type="color" id="c_beam"></div>
+  <div class="row"><label>Внешние трубопроводы</label><input type="color" id="c_pipe"></div>
+  <div class="row"><label>Улитки и колёса</label><input type="color" id="c_fan"></div>
+  <div class="row"><label>Двигатели</label><input type="color" id="c_motor"></div>
+  <div class="row"><label>Мокрый змеевик (нерж.)</label><input type="color" id="c_wet"></div>
+  <div class="row"><label>Трубы сухого змеевика</label><input type="color" id="c_dry"></div>
+  <div class="row"><label>Ламели</label><input type="color" id="c_fin"></div>
+  <div class="row"><label>ПВХ (орошение, каплеул.)</label><input type="color" id="c_pvc"></div>
+  <div class="row"><label>Фон сцены</label><input type="color" id="c_bg"></div>
+  <div class="row"><label>Металличность корпуса</label><input type="range" id="metal" min="0" max="100" step="1"><span class="num" id="metal_v"></span></div>
+  <div class="row"><label>Матовость корпуса</label><input type="range" id="rough" min="0" max="100" step="1"><span class="num" id="rough_v"></span></div>
+</div></details>
+
+<details class="grp" open><summary>Паспорт (расчёт по модели)</summary><div class="body">
+  <table class="spec" id="spec"></table>
+</div></details>
+
+<div class="btns">
+  <button class="btn acc" id="reset">Сброс</button>
+  <button class="btn" id="png">Снимок PNG</button>
+  <button class="btn" id="json">Параметры JSON</button>
+</div>
+<div class="note">Наружные габариты по умолчанию — по ТКП на градирню закрытого типа IRIS Z 145-3 (09.09.26):
+5385 × 2397 × 4248 мм + сухой оребрённый змеевик 865 мм = 5113 мм, 3 центробежных вентилятора на общем валу,
+1 двигатель 45 кВт / 1500 об/мин, вентилятор 498 об/мин. Внутренняя компоновка (нагнетательные DWDI-вентиляторы
+в нижней секции, наклонный лоток над ними, поддон у тыльной стенки, змеевик → форсунки → каплеуловитель → сухой змеевик)
+— по открытым данным BAC VFL и EVAPCO LSWE. Размеры внутренних узлов — инженерная оценка, все выведены в параметры.</div>
+</div>
+
+<button id="tgl" title="Панель">≡</button>
+
+<div id="views">
+  <button class="btn" data-v="iso">Изометрия</button>
+  <button class="btn" data-v="front">Спереди</button>
+  <button class="btn" data-v="back">Сзади</button>
+  <button class="btn" data-v="side">Торец (обвязка)</button>
+  <button class="btn" data-v="left">Торец (привод)</button>
+  <button class="btn" data-v="top">Сверху</button>
+  <button class="btn cut" data-v="cut">Разрез</button>
+</div>
+<div id="legend"><b>ЛКМ</b> — вращение  ·  <b>ПКМ</b> — панорама  ·  <b>Колесо</b> — зум</div>
+<div id="hud"></div>
+
+<script src="/assets/vendor/three-r128.min.js"></script>
+
+<figure id="model-fallback" hidden><img src="/assets/img/tower-catalog/closed.webp" alt="Закрытая градирня с центробежными вентиляторами"><figcaption>Общий вид модели. Для вращения и разреза включите аппаратное ускорение в браузере.</figcaption></figure><script>
+(function(){
+"use strict";
+if(!window.THREE){document.getElementById('loader').textContent='three.js не загружен.';return;}
+var V3=THREE.Vector3;
+
+/* =====================================================================
+   1. ПАРАМЕТРЫ. Единицы — мм. Оси сцены: X — длина, Y — высота, Z — ширина.
+      Лицевая грань (всасывание вентиляторов) — +Z. Обвязка и насос — торец +X.
+      Отсек привода (двигатель) — торец −X.
+   ===================================================================== */
+var PS=[ /* ключ, группа, подпись, min, max, шаг, по умолчанию */
+ ['L','g','Длина корпуса, мм',3600,9000,5,5385],
+ ['W','g','Ширина корпуса, мм',1800,3400,1,2397],
+ ['HF','g','Высота вентиляторной секции, мм',1300,2300,10,1650],
+ ['NF','g','Число вентиляторов на валу',1,5,1,3],
+ ['FD','g','Ø рабочего колеса, мм',500,1100,10,800],
+ ['FRPM','g','Частота вентилятора, об/мин',300,900,1,498],
+ ['BAY','g','Длина отсека привода, мм',1000,1600,10,1100],
+ ['NB','w','Пакетов змеевика по ширине',1,3,1,2],
+ ['NR','w','Рядов труб по высоте (чётное)',8,32,2,20],
+ ['SV','w','Шаг рядов по высоте, мм',45,90,1,62],
+ ['SH','w','Шаг контуров по ширине, мм',40,90,1,55],
+ ['PLEN','w','Воздушная камера под змеевиком, мм',150,600,10,300],
+ ['SPG','w','Змеевик → коллектор орошения, мм',120,500,5,230],
+ ['BP','w','Шаг веток орошения, мм',250,700,10,420],
+ ['NP','w','Шаг форсунок на ветке, мм',200,600,10,320],
+ ['ELG','w','Коллектор → каплеуловитель, мм',150,700,5,380],
+ ['ELH','w','Высота пакета каплеуловителя, мм',100,300,5,180],
+ ['TOPW','w','Зазор над каплеуловителем, мм',60,500,1,223],
+ ['DH','d','Высота сухой секции, мм',500,1400,5,865],
+ ['DR','d','Рядов труб по ходу воздуха (чётное)',2,8,2,4],
+ ['DSV','d','Шаг рядов по ходу воздуха, мм',20,50,1,33],
+ ['DSH','d','Поперечный шаг труб, мм',25,60,1,38],
+ ['FPI','d','Плотность оребрения, FPI',4,14,1,8],
+ ['DPL','d','Камера под сухим змеевиком, мм',120,600,5,330],
+ ['FINV','d','Отрисовка: каждая N-я ламель',1,8,1,3],
+ ['WL','s','Уровень воды в поддоне, мм',150,700,10,400]
+];
+var SELS={TOD:'26.9',DOD:'15.88',FINM:'cu',CASE:'solid',SAX:'x'};
+var CHKS={SEC:false,SFLIP:false,GHOST:true,DRY:true,PUMP:true,REMOTE:false,LBL:false,AIR:false,
+          WATER:true,FLOW:true,SPIN:true,BEAM:true,ROT:true,EDG:true,DIM:false,GRD:true};
+var REBUILD_CHK=['DRY','PUMP','REMOTE','LBL','AIR','WATER','FLOW','BEAM'];
+
+/* =====================================================================
+   2. ЦВЕТОВЫЕ СХЕМЫ
+   ===================================================================== */
+var MATC={motor:'#3f4b55',wet:'#c9d1d6',dry:'#b8703d',fin:'#c9905f',pvc:'#a3aaae'};
+var FINC={cu:'#c9905f',al:'#c7cdd1'};
+var PRESETS=[
+ {n:'Cooling Consult',     c:{panel:'#5687b6',frame:'#304f6c',mesh:'#aeb6bb',base:'#2e455b',beam:'#445768',pipe:'#344959',fan:'#4679a5',bg:'#ffffff'},m:30,r:50},
+ {n:'Оцинковка',     c:{panel:'#c3ccd2',frame:'#4a555d',mesh:'#39434a',base:'#4a555d',beam:'#5c6b45',pipe:'#445768',fan:'#9aa5ac',bg:'#ffffff'},m:55,r:46},
+ {n:'RAL 7035',      c:{panel:'#d3d5d1',frame:'#7f8683',mesh:'#4a504e',base:'#7f8683',beam:'#6a716c',pipe:'#55595a',fan:'#c6c9c5',bg:'#ffffff'},m:30,r:62},
+ {n:'Оливковый', c:{panel:'#cdd8c4',frame:'#5c8a25',mesh:'#3a4a2c',base:'#4c6b25',beam:'#415c20',pipe:'#3a443c',fan:'#8DC63F',bg:'#ffffff'},m:40,r:52},
+ {n:'RAL 9003 белый',c:{panel:'#f1f3f2',frame:'#aab2b4',mesh:'#565d5f',base:'#9aa2a4',beam:'#848c8e',pipe:'#6a7274',fan:'#dfe3e3',bg:'#ffffff'},m:22,r:58},
+ {n:'Нержавейка',    c:{panel:'#cdd5da',frame:'#939da3',mesh:'#414a50',base:'#8c979d',beam:'#77828a',pipe:'#8a949a',fan:'#b8c1c6',bg:'#ffffff'},m:88,r:26},
+ {n:'RAL 5015 синий',c:{panel:'#2b6ca3',frame:'#17415f',mesh:'#8a98a3',base:'#17415f',beam:'#143a52',pipe:'#445768',fan:'#2b6ca3',bg:'#ffffff'},m:45,r:48},
+ {n:'Графит',        c:{panel:'#4e565b',frame:'#2b3135',mesh:'#8d979d',base:'#2b3135',beam:'#343b3f',pipe:'#262c2f',fan:'#5b646a',bg:'#ffffff'},m:62,r:44},
+ {n:'RAL 1018 жёлт.',c:{panel:'#e5be2a',frame:'#7d6a17',mesh:'#4a4114',base:'#7d6a17',beam:'#6a5a14',pipe:'#4a4f52',fan:'#e5be2a',bg:'#ffffff'},m:35,r:55}
+];
+var GK=['panel','frame','mesh','base','beam','fan'];           /* корпусные группы: металличность/матовость */
+var CC=['panel','frame','mesh','base','beam','pipe','fan','motor','wet','dry','fin','pvc','bg'];
+
+var P={preset:0,metal:PRESETS[0].m,rough:PRESETS[0].r};
+function setDefaults(){
+  PS.forEach(function(p){P[p[0]]=p[6];});
+  Object.keys(SELS).forEach(function(k){P[k]=SELS[k];});
+  Object.keys(CHKS).forEach(function(k){P[k]=CHKS[k];});
+  P.SPOS=null;
+}
+setDefaults();
+P.c=Object.assign({},MATC,PRESETS[0].c);
+
+/* =====================================================================
+   3. СЦЕНА
+   ===================================================================== */
+var app=document.getElementById('app');
+var scene=new THREE.Scene(); scene.background=new THREE.Color(P.c.bg);
+scene.fog=new THREE.Fog(P.c.bg,12000,40000);
+var camera=new THREE.PerspectiveCamera(38,1,20,160000);
+var renderer;
+try {
+  renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+} catch (error) {
+  document.getElementById('model-fallback').hidden=false;
+  return;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding; renderer.localClippingEnabled=true;
+app.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xdcecf8,0x1b2228,0.85));
+var key=new THREE.DirectionalLight(0xffffff,0.95);
+key.position.set(7000,10000,8000); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+key.shadow.bias=-0.0006;key.shadow.normalBias=6; scene.add(key);
+var fill=new THREE.DirectionalLight(0x9fc4e0,0.42); fill.position.set(-6000,3000,-5000); scene.add(fill);
+var rim=new THREE.DirectionalLight(0x467fb1,0.16); rim.position.set(-2500,1500,6000); scene.add(rim);
+var inner=new THREE.PointLight(0xffffff,0.0,9000); scene.add(inner);   /* подсветка внутренностей в разрезе */
+
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(90000,90000),new THREE.ShadowMaterial({opacity:0.22}));
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+var grid=new THREE.GridHelper(40000,40,0xc3cbd0,0xdde2e5);
+grid.material.opacity=.55; grid.material.transparent=true; scene.add(grid);
+
+/* ---- орбита ---- */
+var tgt=new THREE.Vector3(0,2200,0),sph={r:14000,th:Math.PI*0.24,ph:Math.PI*0.40},drag=null,lx=0,ly=0,auto=true;
+function updCam(){var s=Math.sin(sph.ph),c=Math.cos(sph.ph);
+  camera.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*c,tgt.z+sph.r*s*Math.cos(sph.th));
+  camera.lookAt(tgt); scene.fog.near=sph.r*0.85; scene.fog.far=sph.r*2.8;}
+var cv=renderer.domElement;
+cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+cv.addEventListener('pointerdown',function(e){drag=(e.button===2||e.shiftKey)?'pan':'rot';
+  lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerup',function(e){drag=null;try{cv.releasePointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!drag)return;
+  var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  if(drag==='rot'){sph.th-=dx*0.006;sph.ph=Math.max(0.03,Math.min(Math.PI-0.06,sph.ph-dy*0.006));stopAuto();}
+  else{var k=sph.r*0.0011;var right=new THREE.Vector3(Math.cos(sph.th),0,-Math.sin(sph.th));
+    tgt.addScaledVector(right,-dx*k);tgt.y+=dy*k;}
+  updCam();});
+cv.addEventListener('wheel',function(e){e.preventDefault();
+  sph.r=Math.max(400,Math.min(150000,sph.r*(1+Math.sign(e.deltaY)*0.11)));updCam();},{passive:false});
+var pinch=0;
+cv.addEventListener('touchmove',function(e){if(e.touches.length===2){
+  var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinch){sph.r=Math.max(400,Math.min(150000,sph.r*pinch/d));updCam();} pinch=d; e.preventDefault();}},{passive:false});
+cv.addEventListener('touchend',function(){pinch=0;});
+function stopAuto(){auto=false;P.ROT=false;document.getElementById('ROT').checked=false;}
+
+/* =====================================================================
+   4. МАТЕРИАЛЫ И ТЕКСТУРЫ
+   ===================================================================== */
+function wireTex(){            /* сварная сетка: прозрачный фон, ячейка 50 мм (2×2 ячейки на тайл) */
+  var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');
+  g.clearRect(0,0,128,128);g.fillStyle='#ffffff';
+  [0,64].forEach(function(p){g.fillRect(p,0,7,128);g.fillRect(0,p,128,7);});
+  var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+}
+var WIRE_TEX=wireTex();
+function M(c,m,r,o){return new THREE.MeshStandardMaterial(Object.assign(
+  {color:c||0xffffff,metalness:m===undefined?.5:m,roughness:r===undefined?.5:r,side:THREE.DoubleSide,clipShadows:true},o||{}));}
+var MAT={
+  panel:M(),frame:M(),base:M(),beam:M(),fan:M(),
+  mesh:M(0xffffff,.5,.5,{map:WIRE_TEX,alphaTest:.5}),
+  pipe:M(0,.6,.42),motor:M(0,.45,.5),wet:M(0,.85,.28),dry:M(0,.9,.32),fin:M(0,.8,.38),pvc:M(0,.05,.62),
+  galv:M(0xb7bfc4,.75,.38),belt:M(0x151719,.1,.85),dark:M(0x0d1013,.2,.9),float:M(0xe9e3d2,.05,.6),
+  hot:M(0xd6402b,.45,.45),jmp:M(0xe8912d,.45,.45),cold:M(0x2f80d0,.45,.45),brass:M(0xc8a24a,.85,.35),
+  water:M(0x2a8fd8,.1,.15,{transparent:true,opacity:.42,depthWrite:false}),
+  spray:M(0x9fd4ff,0,.3,{transparent:true,opacity:.13,depthWrite:false})
+};
+var EDGE_MAT=new THREE.LineBasicMaterial({color:0x161c21,transparent:true,opacity:.85});
+var GHOST=new THREE.MeshBasicMaterial({color:0x6f8594,transparent:true,opacity:.10,depthWrite:false,side:THREE.DoubleSide});
+
+function applyColors(){
+  var m=P.metal/100, r=Math.max(.08,P.rough/100);
+  GK.forEach(function(k){MAT[k].color.set(P.c[k]);MAT[k].metalness=m;MAT[k].roughness=r;});
+  ['pipe','motor','wet','dry','fin','pvc'].forEach(function(k){MAT[k].color.set(P.c[k]);});
+  var glass=P.CASE==='glass';
+  MAT.panel.transparent=glass; MAT.panel.opacity=glass?.22:1; MAT.panel.depthWrite=!glass; MAT.panel.needsUpdate=true;
+  scene.background.set(P.c.bg); scene.fog.color.set(P.c.bg);
+  TMPM.forEach(function(x){ if(x.userData.wire){x.color.set(P.c.mesh);x.metalness=m;x.roughness=r;} });
+}
+
+/* =====================================================================
+   5. ПРИМИТИВЫ
+   ===================================================================== */
+var root=new THREE.Group(); scene.add(root);
+var gS,gP,gE,gPE,gD,gA,gL,spin=[],TMPM=[];
+function addM(m,grp,thr){
+  m.castShadow=true;m.receiveShadow=true;(grp||gS).add(m);
+  if(thr){var eg=(grp===gP)?gPE:gE;
+    var e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,thr),EDGE_MAT);
+    e.position.copy(m.position);e.rotation.copy(m.rotation);e.scale.copy(m.scale);eg.add(e);}
+  return m;
+}
+function box(w,h,d,mat,x,y,z,grp,noE){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(w,.5),Math.max(h,.5),Math.max(d,.5)),mat);
+  m.position.set(x,y,z);return addM(m,grp,noE?0:25);
+}
+/* цилиндр; axis: 'y' | 'x' (верх → +X) | '-x' (верх → −X) | 'z' (верх → +Z) */
+function cylG(r1,r2,h,seg,axis,open){
+  var g=new THREE.CylinderGeometry(r1,r2,h,seg||24,1,!!open);
+  if(axis==='x')g.rotateZ(-Math.PI/2);else if(axis==='-x')g.rotateZ(Math.PI/2);else if(axis==='z')g.rotateX(Math.PI/2);
+  return g;
+}
+function cyl(r1,r2,h,seg,mat,x,y,z,axis,grp,noE,open){
+  var m=new THREE.Mesh(cylG(r1,r2,h,seg,axis,open),mat); m.position.set(x,y,z);
+  return addM(m,grp,noE?0:32);
+}
+function mesh(geo,mat,x,y,z,grp){var m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);
+  m.castShadow=true;m.receiveShadow=true;(grp||gS).add(m);return m;}
+/* труба по ломаной с отводами-сферами */
+var UPY=new V3(0,1,0);
+function pipe(pts,r,mat,grp){
+  for(var i=0;i<pts.length-1;i++){
+    var a=pts[i],b=pts[i+1],d=new V3().subVectors(b,a),len=d.length(); if(len<1)continue;
+    var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,22,1,true),mat);
+    m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UPY,d.normalize());
+    m.castShadow=true;m.receiveShadow=true;(grp||gS).add(m);
+    if(i>0){var s=new THREE.Mesh(new THREE.SphereGeometry(r*1.02,18,12),mat);s.position.copy(a);(grp||gS).add(s);}
+  }
+  var e0=pts[0],e1=pts[pts.length-1];
+  [[e0,pts[1]],[e1,pts[pts.length-2]]].forEach(function(q){      /* заглушки торцов */
+    var d=new V3().subVectors(q[1],q[0]).normalize();
+    var c=new THREE.Mesh(new THREE.CircleGeometry(r,22),mat);c.position.copy(q[0]);
+    c.quaternion.setFromUnitVectors(new V3(0,0,1),d);(grp||gS).add(c);});
+}
+function flange(p,axis,r,mat,grp){cyl(r*1.55,r*1.55,22,30,mat||MAT.pipe,p.x,p.y,p.z,axis,grp,true);}
+function inst(geo,mat,mats,grp){
+  if(!mats.length)return null;
+  var im=new THREE.InstancedMesh(geo,mat,mats.length);
+  for(var i=0;i<mats.length;i++)im.setMatrixAt(i,mats[i]);
+  im.instanceMatrix.needsUpdate=true;im.castShadow=true;im.receiveShadow=true;im.frustumCulled=false;
+  (grp||gS).add(im);return im;
+}
+/* полоса постоянной толщины по ломаной (для улитки и профиля каплеуловителя) */
+function bandShape(pts,t){
+  var n=pts.length,L=[],R=[];
+  for(var i=0;i<n;i++){
+    var a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];
+    var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+    L.push([pts[i][0]+nx*t/2,pts[i][1]+ny*t/2]);R.push([pts[i][0]-nx*t/2,pts[i][1]-ny*t/2]);
+  }
+  var s=new THREE.Shape();s.moveTo(L[0][0],L[0][1]);
+  for(i=1;i<n;i++)s.lineTo(L[i][0],L[i][1]);
+  for(i=n-1;i>=0;i--)s.lineTo(R[i][0],R[i][1]);
+  s.closePath();return s;
+}
+/* выдавливание профиля (u→Z, v→Y) вдоль оси X, центрированное по X */
+function extrudeX(shape,depth,holes){
+  var g=new THREE.ExtrudeGeometry(shape,{depth:depth,bevelEnabled:false,curveSegments:28});
+  g.rotateY(-Math.PI/2);g.translate(depth/2,0,0);return g;
+}
+/* сетчатое ограждение: клон материала с повтором текстуры под размер */
+function wirePanel(w,h,x,y,z,axis){
+  var mt=MAT.mesh.clone();mt.map=WIRE_TEX.clone();mt.map.needsUpdate=true;
+  mt.map.repeat.set(w/100,h/100);mt.userData.wire=true;TMPM.push(mt);
+  var g=new THREE.PlaneGeometry(w,h);
+  if(axis==='x')g.rotateY(Math.PI/2);else if(axis==='y')g.rotateX(-Math.PI/2);
+  var m=new THREE.Mesh(g,mt);m.position.set(x,y,z);m.castShadow=true;gP.add(m);return m;
+}
+
+/* =====================================================================
+   6. ПРОИЗВОДНАЯ ГЕОМЕТРИЯ
+   ===================================================================== */
+var D;
+function derive(){
+  var d={warn:[]};
+  d.L=P.L;d.W=P.W;d.hx=P.L/2;d.hz=P.W/2;d.BH=100;
+  /* вентиляторная секция */
+  d.HF=P.HF;
+  var pitch0=(P.L/2-80-(-P.L/2+P.BAY))/P.NF;
+  var FDmax=Math.floor(Math.min((pitch0-230)/1.05,2*(P.HF-420)/2.57,2*(P.W-600)/3.02)/10)*10;
+  d.FD=Math.min(P.FD,FDmax);
+  if(d.FD<P.FD)d.warn.push('Ø колеса ограничен до '+d.FD+' мм габаритами секции');
+  if(d.FD<400){d.FD=400;d.warn.push('Секция мала для вентиляторов — увеличьте длину, ширину или высоту');}
+  var R=d.FD/2; d.R=R;
+  d.r0=1.08*R; d.rE=1.75*R; d.k=Math.log(d.rE/d.r0)/(1.5*Math.PI);
+  d.r180=d.r0*Math.exp(d.k*Math.PI/2); d.r270=d.r0*Math.exp(d.k*Math.PI);
+  d.yf=d.BH+d.r270+70;
+  d.zf=d.hz-90-d.rE;
+  d.B=Math.round(1.05*d.FD); d.Bw=d.B-70; d.rin=0.36*d.FD;
+  d.x0=-d.hx+P.BAY; d.x1=d.hx-80; d.pitch=(d.x1-d.x0)/P.NF;
+  d.xc=[];for(var i=0;i<P.NF;i++)d.xc.push(d.x0+d.pitch*(i+.5));
+  if(d.pitch<d.B+2*110)d.warn.push('Вентиляторы не помещаются по длине — уменьшите Ø колеса или число вентиляторов');
+  /* поддон и наклонный лоток */
+  d.zb=d.zf-d.r180-140;
+  if(d.zb<-d.hz+350){d.zb=-d.hz+350;d.warn.push('Поддон стал узким: колесо слишком велико для ширины');}
+  d.yF=d.HF-70;
+  var need=d.BH+500;
+  for(var th=90;th<=360;th+=5){
+    var a=th*Math.PI/180,r=d.r0*Math.exp(d.k*(a-Math.PI/2)),z=d.zf+r*Math.cos(a),y=d.yf+r*Math.sin(a);
+    var t=(d.hz-z)/(d.hz-d.zb); if(t<=0.02)continue;
+    need=Math.max(need,d.yF-(d.yF-y-60)/t);
+  }
+  d.ypb=Math.min(need,d.yF-40);
+  d.tanA=(d.yF-d.ypb)/(d.hz-d.zb); d.A=Math.atan(d.tanA);
+  d.panY=function(z){return d.ypb+(z-d.zb)*d.tanA;};
+  d.yout=Math.min(d.HF-12,d.panY(d.zf+d.rE+10)+45); d.vout=d.yout-d.yf;
+  if(d.yf+d.r0>d.panY(d.zf)-10)d.warn.push('Улитка упирается в лоток — увеличьте высоту вентиляторной секции');
+  /* привод */
+  d.nMot=1500*0.985; d.ratio=d.nMot/P.FRPM;
+  d.dm=d.ratio<1.6?250:200; d.Dp=Math.round(d.dm*d.ratio/5)*5;
+  d.xp=d.x0-160; d.bw=95;
+  d.ym=d.BH+80+225;
+  var Cmin=(d.Dp+d.dm)/2+140,dv=d.yf-d.ym;
+  d.zm=d.zf-(dv<Cmin?Math.sqrt(Cmin*Cmin-dv*dv):0);
+  d.zm=Math.max(d.zm,-d.hz+260);
+  d.C=Math.hypot(d.yf-d.ym,d.zf-d.zm);
+  if(d.Dp/2>d.yf-d.BH-20)d.warn.push('Шкив вентилятора не помещается по высоте (i='+d.ratio.toFixed(2)+')');
+  /* мокрый змеевик */
+  d.TOD=+P.TOD; d.yc0=d.HF+P.PLEN; d.Hc=(P.NR-1)*P.SV+d.TOD+80; d.yc1=d.yc0+d.Hc;
+  d.wTop=d.yc1-40-d.TOD/2; d.wBot=d.wTop-(P.NR-1)*P.SV;
+  d.Lt=P.L-2*290;
+  d.Win=P.W-2*110; d.gapB=60; d.Wb=(d.Win-(P.NB-1)*d.gapB)/P.NB;
+  d.zB=[];for(i=0;i<P.NB;i++)d.zB.push(-d.Win/2+d.Wb/2+i*(d.Wb+d.gapB));
+  d.Nc=Math.max(2,Math.floor((d.Wb-40-P.SH/2-d.TOD)/P.SH)+1);
+  d.ysp=d.yc1+P.SPG; d.ye0=d.ysp+P.ELG; d.ye1=d.ye0+P.ELH; d.HW=d.ye1+P.TOPW;
+  /* сухой змеевик */
+  d.DOD=+P.DOD; d.Hd=(P.DR-1)*P.DSV+d.DOD+40;
+  var dpl=Math.max(80,Math.min(P.DPL,P.DH-d.Hd-100));
+  if(P.DH-d.Hd-100<P.DPL&&P.DRY)d.warn.push('Камера под сухим змеевиком ограничена высотой секции');
+  d.yd0=d.HW+dpl; d.yd1=d.yd0+d.Hd; d.dTop=d.yd1-20-d.DOD/2; d.dBot=d.dTop-(P.DR-1)*P.DSV;
+  d.Ncd=Math.max(2,Math.floor((d.Wb-30-P.DSH/2-d.DOD)/P.DSH)+1);
+  d.HT=P.DRY?d.HW+P.DH:d.HW;
+  /* поддон, обвязка */
+  d.ywl=Math.min(d.BH+P.WL,d.ypb-80);
+  d.xJ=d.hx+220; d.xR=d.hx+420;
+  d.zs=d.zb-330; d.zpc=d.zs-200; d.zR=Math.max(d.zpc-220,-d.hz+110);
+  d.ys=d.BH+170;
+  d.Ltot=P.L+(P.PUMP&&!P.REMOTE?580:180);
+  /* поверхности */
+  var rbw=Math.sqrt(P.SV*P.SV+P.SH*P.SH/4)/2;
+  d.nTubeW=P.NB*d.Nc*P.NR;
+  d.lenW=d.nTubeW*d.Lt/1000+P.NB*d.Nc*(P.NR-1)*Math.PI*rbw/1000;
+  d.Fw=Math.PI*d.TOD/1000*d.lenW;
+  var rbd=Math.sqrt(P.DSV*P.DSV+P.DSH*P.DSH/4)/2;
+  d.nTubeD=P.NB*d.Ncd*P.DR;
+  d.lenD=d.nTubeD*d.Lt/1000+P.NB*d.Ncd*(P.DR-1)*Math.PI*rbd/1000;
+  d.finPitch=25.4/P.FPI; d.nFin=Math.floor((d.Lt-40)/d.finPitch)*P.NB;
+  d.Hfin=(P.DR-1)*P.DSV+d.DOD+16; d.Wfin=(d.Ncd-1)*P.DSH+P.DSH/2+d.DOD+16;
+  var holes=d.Ncd*P.DR*Math.PI*Math.pow(d.DOD/2,2);
+  d.Fd=2*(d.Hfin*d.Wfin-holes)*d.nFin/1e6+Math.PI*d.DOD/1000*d.lenD;
+  return d;
+}
+
+/* =====================================================================
+   7. ГЕОМЕТРИЯ
+   ===================================================================== */
+function disposeGroup(g){if(!g)return;g.traverse(function(o){
+  if(o.geometry)o.geometry.dispose();
+  if(o.material&&o.material.map&&o.isSprite){o.material.map.dispose();o.material.dispose();}});}
+function build(){
+  [gS,gP,gE,gPE,gD,gA,gL].forEach(function(g){if(g){root.remove(g);disposeGroup(g);}});
+  TMPM.forEach(function(m){if(m.map)m.map.dispose();m.dispose();});TMPM=[];
+  gS=new THREE.Group();gP=new THREE.Group();gE=new THREE.Group();gPE=new THREE.Group();
+  gD=new THREE.Group();gA=new THREE.Group();gL=new THREE.Group();
+  root.add(gS,gP,gE,gPE,gD,gA,gL); spin=[];
+  D=derive();
+  applyColors();
+
+  buildBase();
+  buildCasing();
+  buildFanSection();
+  buildDrive();
+  buildBasin();
+  buildWetCoil();
+  buildSpray();
+  buildEliminator();
+  if(P.DRY)buildDryCoil();
+  buildPiping();
+  if(P.AIR)buildArrows();
+  buildDim();
+  if(P.LBL)buildLabels();
+
+  var y0=P.BEAM?-200:0;
+  ground.position.y=y0-1;grid.position.y=y0-1;
+  var sc=key.shadow.camera,S=Math.max(D.L,D.HT);
+  sc.left=-S*1.1;sc.right=S*1.1;sc.top=S*1.3;sc.bottom=-S*0.6;sc.near=100;sc.far=40000;sc.updateProjectionMatrix();
+
+  gP.visible=gPE.visible=P.CASE!=='none';
+  gE.visible=P.EDG; gPE.visible=gPE.visible&&P.EDG; gD.visible=P.DIM; grid.visible=ground.visible=P.GRD;
+  updateSecUI(); applyClip(); fillSpec();
+}
+
+/* ---- основание ---- */
+function buildBase(){
+  var hx=D.hx,hz=D.hz,BH=D.BH;
+  [1,-1].forEach(function(s){
+    box(D.L,BH,80,MAT.base,0,BH/2,s*(hz-40));
+    box(80,BH,D.W-160,MAT.base,s*(hx-40),BH/2,0);
+  });
+  [D.x0].concat(D.xc.map(function(x,i){return D.x0+D.pitch*(i+1);})).forEach(function(x){
+    box(80,BH,D.W-160,MAT.base,Math.min(x,hx-120),BH/2,0);});
+  box(D.L-10,4,D.W-10,MAT.galv,0,BH+2,0,gS,true);                /* нижняя сплошная панель / днище */
+  if(P.BEAM){[1,-1].forEach(function(s){
+    box(D.L+400,200,160,MAT.beam,0,-100,s*(hz-220));
+    box(D.L+400,14,200,MAT.beam,0,-7,s*(hz-220),gS,true);box(D.L+400,14,200,MAT.beam,0,-193,s*(hz-220),gS,true);});}
+}
+
+/* ---- корпус: стойки, пояса, панели, сетки, люки, шильды ---- */
+function buildCasing(){
+  var hx=D.hx,hz=D.hz,BH=D.BH,HF=D.HF,HW=D.HW,HT=D.HT,pt=3;
+  var tops=[BH,HF,HW].concat(P.DRY?[HT]:[]);
+  /* угловые стойки по секциям */
+  for(var s=0;s<tops.length-1;s++){
+    var y0=tops[s],y1=tops[s+1];
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){
+      box(70,y1-y0,70,MAT.frame,c[0]*(hx-35),(y0+y1)/2,c[1]*(hz-35));});
+    /* пояса: низ и верх секции, по периметру */
+    [[y0,y0+70],[y1-70,y1]].forEach(function(b){
+      var h=b[1]-b[0],yc=(b[0]+b[1])/2;
+      [1,-1].forEach(function(sg){
+        box(D.L-140,h,50,MAT.frame,0,yc,sg*(hz-25));
+        box(50,h,D.W-140,MAT.frame,sg*(hx-25),yc,0);});
+    });
+  }
+  /* --- вентиляторная секция: фронт — сетка, тыл/торцы — панели --- */
+  var fy0=BH+70,fy1=HF-70,fh=fy1-fy0;
+  wirePanel(D.L-140,fh,0,(fy0+fy1)/2,hz-12);
+  var posts=[D.x0].concat(D.xc.map(function(x,i){return D.x0+D.pitch*(i+1);})).filter(function(x){return x<hx-120;});
+  posts.forEach(function(x){box(50,fh,40,MAT.frame,x,(fy0+fy1)/2,hz-20);});
+  box(D.L-140,fh,pt,MAT.panel,0,(fy0+fy1)/2,-hz+pt/2,gP);
+  box(pt,fh,D.W-140,MAT.panel,hx-pt/2,(fy0+fy1)/2,0,gP);
+  box(pt,fh,D.W-140,MAT.panel,-hx+pt/2,(fy0+fy1)/2,0,gP);
+  /* дверь отсека привода (торец −X) */
+  var dw=Math.min(900,D.W*0.42),dh=Math.min(fh-80,1150);
+  box(12,dh,dw,MAT.panel,-hx-6,fy0+40+dh/2,D.zm,gP);
+  [-1,1].forEach(function(s){box(30,30,80,MAT.dark,-hx-24,fy0+40+dh*0.5+s*dh*0.3,D.zm+dw/2-70,gP,true);});
+  /* --- мокрая секция --- */
+  var wy0=HF+70,wy1=HW-70,wh=wy1-wy0;
+  [1,-1].forEach(function(sg){box(D.L-140,wh,pt,MAT.panel,0,(wy0+wy1)/2,sg*(hz-pt/2),gP);});
+  box(pt,wh,D.W-140,MAT.panel,hx-pt/2,(wy0+wy1)/2,0,gP);
+  box(pt,wh,D.W-140,MAT.panel,-hx+pt/2,(wy0+wy1)/2,0,gP);
+  /* нахлёсты панелей (вертикальные стыки) */
+  var ns=Math.max(2,Math.ceil(D.L/1300));
+  for(var i=1;i<ns;i++){var xs=-hx+D.L*i/ns;
+    [1,-1].forEach(function(sg){box(60,wh,8,MAT.panel,xs,(wy0+wy1)/2,sg*(hz+4),gP);});}
+  /* круглый люк обслуживания (торец −X) над лотком */
+  var hy=Math.min(D.yc0+120,wy1-420);
+  cyl(310,310,14,40,MAT.panel,-hx-7,hy,0,'x',gP);
+  cyl(330,330,6,40,MAT.frame,-hx-2,hy,0,'x',gP,true);
+  for(var b=0;b<12;b++){var a=b/12*Math.PI*2;cyl(12,12,26,8,MAT.dark,-hx-13,hy+Math.sin(a)*290,Math.cos(a)*290,'x',gP,true);}
+  box(40,40,260,MAT.dark,-hx-30,hy,0,gP,true);
+  /* --- сухая секция --- */
+  if(P.DRY){
+    var dy0=HW+60,dy1=HT-80,dh2=dy1-dy0;
+    [1,-1].forEach(function(sg){box(D.L-140,dh2,pt,MAT.panel,0,(dy0+dy1)/2,sg*(hz-pt/2),gP);});
+    box(pt,dh2,D.W-140,MAT.panel,hx-pt/2,(dy0+dy1)/2,0,gP);
+    box(pt,dh2,D.W-140,MAT.panel,-hx+pt/2,(dy0+dy1)/2,0,gP);
+    for(i=1;i<ns;i++){var xs2=-hx+D.L*i/ns;
+      [1,-1].forEach(function(sg){box(60,dh2,8,MAT.panel,xs2,(dy0+dy1)/2,sg*(hz+4),gP);});}
+    /* лючок обслуживаемого пленума */
+    var ph=Math.max(200,Math.min(D.yd0-dy0-40,500));
+    box(12,ph,700,MAT.panel,-hx-6,dy0+20+ph/2,0,gP);
+    box(30,30,120,MAT.dark,-hx-24,dy0+20+ph/2,260,gP,true);
+  }
+  /* верхнее ограждение выхлопа */
+  var ty=HT-10;
+  wirePanel(D.L-100,D.W-100,0,ty,0,'y');
+  for(i=1;i<4;i++)box(40,40,D.W-100,MAT.frame,-hx+D.L*i/4,ty-22,0);
+  /* монтажные проушины */
+  [HW,HT].forEach(function(y,k){if(k===1&&!P.DRY)return;
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){
+      box(14,130,90,MAT.frame,c[0]*(hx+7),y-110,c[1]*(hz-90),gS,false);});});
+}
+
+/* ---- вентиляторы: улитки, колёса, вал, опоры ---- */
+function scrollPts(){
+  var pts=[[0,D.vout],[0,D.r0]];
+  for(var th=95;th<=360;th+=5){var a=th*Math.PI/180,r=D.r0*Math.exp(D.k*(a-Math.PI/2));
+    pts.push([r*Math.cos(a),r*Math.sin(a)]);}
+  pts.push([D.rE,D.vout]);return pts;
+}
+function buildFanSection(){
+  var pts=scrollPts();
+  /* лента улитки (развёртка вдоль оси X) */
+  var bandG=extrudeX(bandShape(pts,4),D.B);
+  /* боковины с входным отверстием */
+  var sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);
+  for(var i=1;i<pts.length;i++)sh.lineTo(pts[i][0],pts[i][1]);sh.closePath();
+  var hole=new THREE.Path();hole.absarc(0,0,D.rin,0,Math.PI*2,true);sh.holes.push(hole);
+  var sideG=extrudeX(sh,3);
+  var fanG=new THREE.Group();fanG.position.set(0,D.yf,D.zf);gS.add(fanG);
+  fanG.userData.w=2.0*P.FRPM/498;spin.push(fanG);
+  D.xc.forEach(function(xc){
+    addM(mesh(bandG,MAT.fan,xc,D.yf,D.zf),gS,30);
+    [-1,1].forEach(function(s){
+      addM(mesh(sideG,MAT.fan,xc+s*(D.B/2+1.5),D.yf,D.zf),gS,30);
+      cyl(D.rin*1.28,D.rin,85,40,MAT.fan,xc+s*(D.B/2+42),D.yf,D.zf,s>0?'x':'-x',gS,true,true);  /* коллектор-раструб */
+    });
+    /* опоры улитки */
+    [-1,1].forEach(function(s){
+      box(50,D.yf-D.r270-D.BH+30,D.B*0.6,MAT.frame,xc+s*(D.B/2-40),(D.BH+D.yf-D.r270+30)/2,D.zf-D.r270*0.15,gS);});
+    fanG.add(wheel(xc));
+  });
+  /* вал */
+  var xs0=D.xp-70,xs1=D.x1+50;
+  var shaft=new THREE.Mesh(cylG(35,35,xs1-xs0,20,'x'),MAT.galv);shaft.position.set((xs0+xs1)/2,0,0);fanG.add(shaft);
+  /* подшипниковые опоры: у отсека привода, между вентиляторами, у торца */
+  var xb=[D.x0];for(i=1;i<P.NF;i++)xb.push(D.x0+D.pitch*i);xb.push(D.x1);
+  xb.forEach(function(x){
+    var h=D.yf-75-D.BH;
+    box(100,h,160,MAT.frame,x,D.BH+h/2,D.zf);
+    box(200,14,260,MAT.frame,x,D.yf-82,D.zf);
+    box(90,48,250,MAT.dark,x,D.yf-52,D.zf);                         /* корпус подшипника (лапы) */
+    cyl(70,70,90,28,MAT.dark,x,D.yf,D.zf,'x');
+    cyl(12,12,20,10,MAT.brass,x,D.yf+74,D.zf);                        /* маслёнка */
+  });
+}
+function wheel(xc){
+  var g=new THREE.Group();g.position.set(xc,0,0);
+  var R=D.R,W=D.Bw;
+  var mk=function(geo,mat,x){var m=new THREE.Mesh(geo,mat);m.position.x=x||0;m.castShadow=true;g.add(m);return m;};
+  mk(cylG(R*0.96,R*0.96,5,48,'x'),MAT.fan,0);                          /* центральный диск DWDI */
+  [-1,1].forEach(function(s){
+    mk(cylG(R,R,24,56,'x',true),MAT.fan,s*(W/2-12));
+    var ring=new THREE.RingGeometry(R*0.80,R,56);ring.rotateY(Math.PI/2);mk(ring,MAT.fan,s*W/2);
+  });
+  mk(cylG(85,85,150,24,'x'),MAT.dark,0);
+  var n=Math.max(36,Math.round(R/9)),bg=new THREE.BoxGeometry(W-12,0.14*R,3),arr=[];
+  var q=new THREE.Quaternion(),m4=new THREE.Matrix4(),e=new THREE.Euler();
+  for(var i=0;i<n;i++){var a=i/n*Math.PI*2,rb=R*0.93;
+    e.set(a+0.55,0,0);q.setFromEuler(e);
+    m4.compose(new V3(0,Math.cos(a)*rb,Math.sin(a)*rb),q,new V3(1,1,1));arr.push(m4.clone());}
+  var im=new THREE.InstancedMesh(bg,MAT.fan,n);arr.forEach(function(m,i){im.setMatrixAt(i,m);});
+  im.frustumCulled=false;im.castShadow=true;g.add(im);
+  return g;
+}
+
+/* ---- клиноремённый привод и двигатель ---- */
+function pulley(parent,x,Dd,w){
+  var g=new THREE.Group();g.position.x=x;parent.add(g);
+  var r=Dd/2,mk=function(geo,mat,px){var m=new THREE.Mesh(geo,mat);m.position.x=px||0;m.castShadow=true;g.add(m);};
+  mk(cylG(r,r,w,48,'x',true),MAT.galv);
+  mk(cylG(r-30,r-30,w,40,'x',true),MAT.galv);
+  [-1,1].forEach(function(s){var rg=new THREE.RingGeometry(r-30,r,48);rg.rotateY(Math.PI/2);mk(rg,MAT.galv,s*w/2);});
+  for(var k=0;k<5;k++){var t=new THREE.TorusGeometry(r-2,4,6,48);t.rotateY(Math.PI/2);mk(t,MAT.dark,-w/2+10+k*(w-20)/4);}
+  mk(cylG(Math.max(45,r*0.18),Math.max(45,r*0.18),w+30,24,'x'),MAT.galv);
+  if(Dd>320){for(var s2=0;s2<5;s2++){var a=s2/5*Math.PI*2,L=r-30-r*0.18;
+      var sp=new THREE.Mesh(new THREE.BoxGeometry(24,L,50),MAT.galv);
+      sp.position.set(0,Math.cos(a)*(r*0.18+L/2),Math.sin(a)*(r*0.18+L/2));sp.rotation.x=a;g.add(sp);}}
+  else mk(cylG(r-30,r-30,18,40,'x'),MAT.galv);
+  return g;
+}
+function hullShape(c1,r1,c2,r2){
+  var dz=c2[0]-c1[0],dy=c2[1]-c1[1],d=Math.hypot(dz,dy),phi=Math.atan2(dy,dz),al=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/d)));
+  var pts=[],n=48,i,a;
+  for(i=0;i<=n;i++){a=phi+al+(2*Math.PI-2*al)*i/n;pts.push([c1[0]+r1*Math.cos(a),c1[1]+r1*Math.sin(a)]);}
+  for(i=0;i<=n;i++){a=phi-al+2*al*i/n;pts.push([c2[0]+r2*Math.cos(a),c2[1]+r2*Math.sin(a)]);}
+  return pts;
+}
+function buildDrive(){
+  var fanG=spin[0];
+  pulley(fanG,D.xp,D.Dp,D.bw+20);
+  /* двигатель: IEC 225M, 45 кВт, 4P; лапы на салазках натяжения */
+  var mG=new THREE.Group();mG.position.set(0,D.ym,D.zm);gS.add(mG);
+  mG.userData.w=fanG.userData.w*D.ratio;spin.push(mG);
+  pulley(mG,D.xp,D.dm,D.bw+20);
+  var msh=new THREE.Mesh(cylG(30,30,200,16,'x'),MAT.galv);msh.position.x=D.xp-60;mG.add(msh);
+  var xde=D.xp-110,Lb=560,ym=D.ym,zm=D.zm;
+  cyl(200,200,Lb,40,MAT.motor,xde-60-Lb/2,ym,zm,'x');
+  for(var f=0;f<20;f++){var a=f/20*Math.PI*2;if(Math.sin(a)<-0.55)continue;
+    var fin=box(Lb-30,26,6,MAT.motor,xde-60-Lb/2,ym+Math.sin(a)*212,zm+Math.cos(a)*212,gS,true);fin.rotation.x=Math.PI/2-a;}
+  cyl(192,192,60,40,MAT.motor,xde-30,ym,zm,'x');
+  cyl(192,192,50,40,MAT.motor,xde-60-Lb-25,ym,zm,'x');
+  cyl(205,205,150,40,MAT.motor,xde-60-Lb-50-75,ym,zm,'x');                   /* кожух вентилятора */
+  cyl(190,190,4,40,MAT.dark,xde-60-Lb-50-151,ym,zm,'x',gS,true);
+  box(230,160,230,MAT.motor,xde-60-Lb*0.45,ym+205+60,zm);                     /* клеммная коробка */
+  cyl(22,22,50,12,MAT.dark,xde-60-Lb*0.45,ym+265,zm+140,'z',gS,true);
+  [-1,1].forEach(function(s){box(Lb*0.7,ym-D.BH-80-150,70,MAT.motor,xde-60-Lb/2,D.BH+80+(ym-D.BH-80-150)/2+0,zm+s*150);});
+  /* салазки: две направляющие поперёк вала + винт натяжения */
+  [-1,1].forEach(function(s){box(90,80,560,MAT.frame,xde-60-Lb/2+s*Lb*0.3,D.BH+40,zm);});
+  cyl(14,14,640,12,MAT.galv,xde-60-Lb/2,D.BH+60,zm,'z',gS,true);
+  /* ремни: 5 × SPB, огибающая двух шкивов */
+  var o=hullShape([D.zf,D.yf],D.Dp/2+14,[D.zm,D.ym],D.dm/2+14),ii=hullShape([D.zf,D.yf],D.Dp/2-2,[D.zm,D.ym],D.dm/2-2);
+  var sh=new THREE.Shape();sh.moveTo(o[0][0],o[0][1]);o.forEach(function(p){sh.lineTo(p[0],p[1]);});
+  var h=new THREE.Path();h.moveTo(ii[0][0],ii[0][1]);ii.forEach(function(p){h.lineTo(p[0],p[1]);});sh.holes.push(h);
+  mesh(extrudeX(sh,D.bw),MAT.belt,D.xp,0,0);
+}
+
+/* ---- поддон, наклонный лоток, арматура поддона ---- */
+function buildBasin(){
+  var hx=D.hx,hz=D.hz,BH=D.BH;
+  /* перегородка поддона (передняя стенка) */
+  box(D.L-100,D.ypb-BH,4,MAT.galv,0,(BH+D.ypb)/2,D.zb,gS);
+  /* наклонный лоток над вентиляторами с горловинами улиток */
+  function piece(xa,xb,za,zb2){if(xb-xa<2||zb2-za<2)return;
+    var zc=(za+zb2)/2,len=(zb2-za)/Math.cos(D.A);
+    var m=new THREE.Mesh(new THREE.BoxGeometry(xb-xa,4,len),MAT.galv);
+    m.position.set((xa+xb)/2,D.panY(zc)+2,zc);m.rotation.x=-D.A;addM(m,gS,25);}
+  var cuts=D.xc.map(function(x){return[x-D.B/2-4,x+D.B/2+4];});
+  var xa=-hx+50,za=D.zb,zE=hz-50,oz0=D.zf-6,oz1=D.zf+D.rE+6;
+  cuts.forEach(function(c){piece(xa,c[0],za,zE);piece(c[0],c[1],za,oz0);piece(c[0],c[1],oz1,zE);xa=c[1];});
+  piece(xa,hx-50,za,zE);
+  /* борт по нижней кромке лотка (слив в поддон) */
+  box(D.L-100,40,4,MAT.galv,0,D.ypb+20,D.zb-2,gS,true);
+  if(P.REMOTE){
+    /* вынесенный поддон: сливной патрубок 250 мм вниз */
+    cyl(137,137,BH+260,32,MAT.pipe,hx-600,BH-(BH+260)/2+4,(-hz+D.zb)/2,'y',gS);
+    flange(new V3(hx-600,-250,(-hz+D.zb)/2),'y',137);
+    return;
+  }
+  if(P.WATER){
+    var wl=D.ywl;
+    mesh(new THREE.BoxGeometry(D.L-110,wl-BH-6,(D.zb-4)-(-hz+8)),MAT.water,0,(BH+6+wl)/2,((D.zb-4)+(-hz+8))/2);
+  }
+  /* фильтр-сетка на всасе насоса */
+  var fx=hx-230;
+  (function(){var s=260,y=BH+150,z=D.zs;
+    wirePanel(s,s,fx-s/2,y+s/2-100,z,'x');wirePanel(s,s,fx,y+s/2-100,z-s/2);wirePanel(s,s,fx,y+s/2-100,z+s/2);
+    wirePanel(s,s,fx,y+s/2-100+s/2,z,'y');})();
+  gP.children.slice(-4).forEach(function(m){gP.remove(m);gS.add(m);});
+  /* поплавковый клапан подпитки */
+  var mz=-hz+140,vy=D.ywl+300;
+  cyl(40,40,120,16,MAT.brass,hx-100,vy,mz,'x');
+  pipe([new V3(hx-150,vy,mz),new V3(hx-520,D.ywl+30,mz)],7,MAT.galv);
+  var fb=new THREE.Mesh(new THREE.SphereGeometry(95,28,18),MAT.float);fb.position.set(hx-600,D.ywl+20,mz);fb.castShadow=true;gS.add(fb);
+}
+
+/* ---- змеевик (общий для мокрого и сухого) ---- */
+function serpCoil(o){
+  var tubes=[],bends=[],stubs=[],r=o.OD/2,rb=Math.sqrt(o.SV*o.SV+o.SH*o.SH/4)/2;
+  var z0=o.zc-((o.Nc-1)*o.SH+o.SH/2)/2,m4=new THREE.Matrix4();
+  var tg=new THREE.CylinderGeometry(r,r,o.Lt,o.seg||10,1,true);tg.rotateZ(-Math.PI/2);
+  var bg=new THREE.TorusGeometry(rb,r,6,10,Math.PI);
+  var ug=new THREE.CylinderGeometry(r,r,1,o.seg||10,1,true);ug.rotateZ(-Math.PI/2);
+  for(var c=0;c<o.Nc;c++)for(var row=0;row<o.NR;row++){
+    var y=o.yTop-row*o.SV,z=z0+c*o.SH+(row%2)*o.SH/2;
+    tubes.push(new THREE.Matrix4().makeTranslation(0,y,z));
+    if(row<o.NR-1){
+      var xe=(row%2===0)?-o.Lt/2:o.Lt/2,y2=y-o.SV,z2=z0+c*o.SH+((row+1)%2)*o.SH/2;
+      var A=new V3(xe,y,z),B=new V3(xe,y2,z2),e1=new V3().subVectors(B,A).normalize(),e2=new V3(Math.sign(xe),0,0),e3=new V3().crossVectors(e1,e2);
+      m4=new THREE.Matrix4().makeBasis(e1,e2,e3);m4.setPosition(A.clone().add(B).multiplyScalar(.5));bends.push(m4);
+    }
+    if(row===0||row===o.NR-1){var xh=row===0?o.xIn:o.xOut,l=xh-o.Lt/2;
+      stubs.push(new THREE.Matrix4().compose(new V3(o.Lt/2+l/2,y,z),new THREE.Quaternion(),new V3(l,1,1)));}
+  }
+  inst(tg,o.mat,tubes);inst(bg,o.bmat||o.mat,bends);inst(ug,o.mat,stubs);
+  return {z0:z0,z1:z0+(o.Nc-1)*o.SH+o.SH/2};
+}
+
+function buildWetCoil(){
+  var Lt=D.Lt,xh=Lt/2+110;
+  D.zB.forEach(function(zc){
+    serpCoil({Lt:Lt,zc:zc,Nc:D.Nc,NR:P.NR,SV:P.SV,SH:P.SH,OD:D.TOD,yTop:D.wTop,mat:MAT.wet,xIn:xh,xOut:xh});
+    /* трубные доски, промежуточные опоры, обвязочные уголки пакета */
+    var yc=(D.yc0+D.yc1)/2;
+    [-1,1].forEach(function(s){box(8,D.Hc,D.Wb,MAT.galv,s*(Lt/2-4),yc,zc,gS);});
+    var ns=Math.max(1,Math.round(Lt/1500)-1);
+    for(var i=1;i<=ns;i++)box(6,D.Hc,D.Wb,MAT.galv,-Lt/2+Lt*i/(ns+1),yc,zc,gS);
+    [D.yc0+20,D.yc1-20].forEach(function(y){[-1,1].forEach(function(s){
+      box(Lt+60,40,40,MAT.galv,0,y,zc+s*(D.Wb/2-20),gS);});});
+    /* коллекторы: вход — верхний ряд, выход — нижний ряд (оба на торце +X) */
+    cyl(57,57,D.Wb-20,28,MAT.wet,xh,D.wTop,zc,'z');
+    cyl(57,57,D.Wb-20,28,MAT.wet,xh,D.wBot,zc,'z');
+  });
+  /* опорные балки пакетов */
+  [-1,1].forEach(function(s){box(80,60,D.W-120,MAT.frame,s*(Lt/2+20),D.yc0-30,0);});
+  box(80,60,D.W-120,MAT.frame,0,D.yc0-30,0);
+}
+
+function buildSpray(){
+  var y=D.ysp,Lt=D.Lt,hz=D.hz;
+  /* основной коллектор по длине + ввод от стояка */
+  pipe([new V3(D.hx-40,y,D.zR),new V3(D.hx-130,y,D.zR),new V3(D.hx-130,y,0),new V3(-D.hx+140,y,0)],70,MAT.pvc);
+  var zA=-hz+120,zE=hz-120,brs=[],noz=[],pls=[],cones=[];
+  for(var x=-Lt/2+P.BP/2;x<=Lt/2-P.BP/2+1;x+=P.BP){
+    brs.push(x);
+    for(var z=zA+P.NP/2;z<=zE-P.NP/2+1;z+=P.NP){if(Math.abs(z)<90)continue;noz.push([x,z]);}
+  }
+  var bg=new THREE.CylinderGeometry(31,31,zE-zA,16,1,true);bg.rotateX(Math.PI/2);
+  inst(bg,MAT.pvc,brs.map(function(x){return new THREE.Matrix4().makeTranslation(x,y,(zA+zE)/2);}));
+  var capG=new THREE.CircleGeometry(31,16);
+  inst(capG,MAT.pvc,[].concat.apply([],brs.map(function(x){return[new THREE.Matrix4().makeTranslation(x,y,zA),new THREE.Matrix4().makeTranslation(x,y,zE)];})));
+  var ng=new THREE.CylinderGeometry(20,24,70,12),pg=new THREE.CylinderGeometry(34,34,6,16),rg=new THREE.CylinderGeometry(4,4,40,6);
+  inst(ng,MAT.pvc,noz.map(function(n){return new THREE.Matrix4().makeTranslation(n[0],y-31-35,n[1]);}));
+  inst(pg,MAT.pvc,noz.map(function(n){return new THREE.Matrix4().makeTranslation(n[0],y-31-70-36,n[1]);}));
+  inst(rg,MAT.pvc,noz.map(function(n){return new THREE.Matrix4().makeTranslation(n[0],y-31-70-16,n[1]+18);}));
+  D.nNoz=noz.length;D.nBr=brs.length;
+  if(P.WATER){
+    var h=(y-31-70-40)-(D.yc1+6),rc=P.NP*0.78;
+    if(h>20){var cg=new THREE.ConeGeometry(rc,h,20,1,true);
+      var ci=inst(cg,MAT.spray,noz.map(function(n){return new THREE.Matrix4().makeTranslation(n[0],y-141-h/2,n[1]);}));if(ci)ci.castShadow=false;}
+  }
+  /* опоры коллектора */
+  for(var i=0;i<5;i++){var xs=-Lt/2+Lt*(i+.5)/5;box(40,40,D.W-120,MAT.frame,xs,y-60,0);}
+}
+
+function buildEliminator(){
+  var h=P.ELH,amp=12,t=1.6,pts=[[0,0],[amp,h/3],[0,2*h/3],[amp,h]];
+  var len=D.L-180,g=extrudeX(bandShape(pts,t),len),mats=[];
+  for(var z=-D.hz+80;z<=D.hz-80-amp;z+=28)mats.push(new THREE.Matrix4().makeTranslation(0,D.ye0,z));
+  inst(g,MAT.pvc,mats);
+  [-1,0,1].forEach(function(s){box(50,30,D.W-120,MAT.frame,s*(D.hx-200),D.ye0-15,0);});
+  [-1,1].forEach(function(s){box(D.L-140,30,50,MAT.frame,0,D.ye0-15,s*(D.hz-80));});
+}
+
+function buildDryCoil(){
+  var Lt=D.Lt,xi=Lt/2+90,xo=Lt/2+200;
+  var finG=new THREE.BoxGeometry(0.8,D.Hfin,D.Wfin),step=D.finPitch*P.FINV;
+  D.zB.forEach(function(zc){
+    var c=serpCoil({Lt:Lt,zc:zc,Nc:D.Ncd,NR:P.DR,SV:P.DSV,SH:P.DSH,OD:D.DOD,yTop:D.dTop,mat:MAT.dry,xIn:xi,xOut:xo,seg:8});
+    var fins=[],yc=(D.dTop+D.dBot)/2;
+    for(var x=-Lt/2+30;x<=Lt/2-30;x+=step)fins.push(new THREE.Matrix4().makeTranslation(x,yc,zc));
+    inst(finG,MAT.fin,fins);
+    /* оцинкованная рама пакета: торцевые швеллеры и продольные полки */
+    [-1,1].forEach(function(s){box(24,D.Hd,D.Wb,MAT.galv,s*(Lt/2-12),(D.yd0+D.yd1)/2,zc,gS);});
+    [D.yd0+8,D.yd1-8].forEach(function(y){[-1,1].forEach(function(s){box(Lt,16,60,MAT.galv,0,y,zc+s*(D.Wb/2-30),gS);});});
+    /* коллекторы: вход сверху, выход снизу */
+    cyl(44.5,44.5,D.Wb-30,24,MAT.dry,xi,D.dTop,zc,'z');
+    cyl(44.5,44.5,D.Wb-30,24,MAT.dry,xo,D.dBot,zc,'z');
+  });
+  [-1,0,1].forEach(function(s){box(60,50,D.W-120,MAT.frame,s*(Lt/2+60)*(s?1:0),D.yd0-25,0);});
+}
+
+/* ---- внешняя обвязка: сухой → мокрый последовательно; насос и стояк ---- */
+function buildPiping(){
+  var hx=D.hx,Lt=D.Lt,FL=P.FLOW;
+  var mh=FL?MAT.hot:MAT.pipe,mj=FL?MAT.jmp:MAT.pipe,mc=FL?MAT.cold:MAT.pipe;
+  D.zB.forEach(function(zc){
+    var zI=zc-D.Wb/4,zJ=zc+D.Wb/4,xw=Lt/2+110;
+    if(P.DRY){
+      /* вход горячей жидкости → сухой змеевик (верхний коллектор) */
+      pipe([new V3(Lt/2+90,D.dTop,zc),new V3(Lt/2+90,D.dTop,zI),new V3(hx+160,D.dTop,zI)],44.5,mh);
+      flange(new V3(hx+160,D.dTop,zI),'x',44.5,mh);flange(new V3(hx+2,D.dTop,zI),'x',44.5,MAT.pipe);
+      /* перемычка: выход сухого (нижний коллектор) → вход мокрого (верхний коллектор) */
+      pipe([new V3(Lt/2+200,D.dBot,zc),new V3(Lt/2+200,D.dBot,zJ),new V3(D.xJ,D.dBot,zJ),new V3(D.xJ,D.wTop,zJ),
+            new V3(xw,D.wTop,zJ),new V3(xw,D.wTop,zc)],44.5,mj);
+      cyl(44.5,57,160,24,mj,D.xJ,D.wTop+260,zJ,'y',gS,true);                    /* переход Ду80→Ду100 */
+      flange(new V3(hx+2,D.dBot,zJ),'x',44.5,MAT.pipe);flange(new V3(hx+2,D.wTop,zJ),'x',57,MAT.pipe);
+    }else{
+      pipe([new V3(xw,D.wTop,zc),new V3(xw,D.wTop,zJ),new V3(hx+160,D.wTop,zJ)],57,mh);
+      flange(new V3(hx+160,D.wTop,zJ),'x',57,mh);
+    }
+    /* выход охлаждённой жидкости — нижний коллектор мокрого змеевика */
+    pipe([new V3(xw,D.wBot,zc),new V3(xw,D.wBot,zI),new V3(hx+160,D.wBot,zI)],57,mc);
+    flange(new V3(hx+160,D.wBot,zI),'x',57,mc);flange(new V3(hx+2,D.wBot,zI),'x',57,MAT.pipe);
+  });
+  /* патрубки поддона на торце +X: перелив Ду80, слив Ду50, подпитка Ду50 */
+  if(!P.REMOTE){
+    var nz=[[D.ywl+120,D.zb-180,44.5],[D.BH+70,D.zb-180,28.5],[D.ywl+300,-D.hz+140,28.5]];
+    nz.forEach(function(n){pipe([new V3(hx-40,n[0],n[1]),new V3(hx+140,n[0],n[1])],n[2],MAT.pipe);
+      flange(new V3(hx+140,n[0],n[1]),'x',n[2]);});
+  }
+  /* насос орошения и стояк */
+  var yS=D.ysp;
+  if(P.PUMP&&!P.REMOTE){
+    var xR=D.xR,ys=D.ys,zp=D.zpc;
+    /* кронштейн насоса от рамы */
+    [-1,1].forEach(function(s){box(600,D.BH,80,MAT.base,hx+300,D.BH/2,zp+s*190);});
+    box(520,12,460,MAT.base,hx+320,D.BH+6,zp);
+    /* всас: поддон → насос */
+    pipe([new V3(hx-230+130,ys,D.zs),new V3(xR,ys,D.zs),new V3(xR,ys,zp+150)],57,MAT.pipe);
+    flange(new V3(hx+2,ys,D.zs),'x',57);
+    /* насос вертикальный in-line */
+    cyl(135,135,150,32,MAT.motor,xR,ys,zp,'y');
+    cyl(60,60,300,24,MAT.motor,xR,ys,zp,'z',gS,true);
+    [-1,1].forEach(function(s){flange(new V3(xR,ys,zp+s*150),'z',60,MAT.motor);});
+    box(260,ys-75-D.BH-12,200,MAT.motor,xR,(D.BH+12+ys-75)/2,zp);
+    cyl(80,90,90,24,MAT.motor,xR,ys+120,zp,'y');
+    cyl(115,115,300,32,MAT.motor,xR,ys+315,zp,'y');
+    for(var f=0;f<14;f++){var a=f/14*Math.PI*2;var fn=box(6,260,20,MAT.motor,xR+Math.cos(a)*120,ys+315,zp+Math.sin(a)*120,gS,true);fn.rotation.y=Math.PI/2-a;}
+    cyl(118,118,90,32,MAT.motor,xR,ys+510,zp,'y');
+    box(130,90,130,MAT.motor,xR-150,ys+330,zp);
+    /* напорный стояк Ø160 → коллектор орошения */
+    pipe([new V3(xR,ys,zp-150),new V3(xR,ys,D.zR),new V3(xR,yS,D.zR),new V3(hx-40,yS,D.zR)],80,MAT.pipe);
+    flange(new V3(hx+2,yS,D.zR),'x',80);
+    /* задвижка на стояке */
+    cyl(95,95,40,28,MAT.dark,xR,ys+900,D.zR,'y');cyl(12,12,260,10,MAT.galv,xR,ys+1050,D.zR,'y',gS,true);
+    cyl(90,90,10,24,MAT.hot,xR,ys+1185,D.zR,'y',gS,true);
+    /* продувка */
+    pipe([new V3(xR,ys+1400,D.zR),new V3(xR+140,ys+1400,D.zR),new V3(xR+140,ys+1400,D.zb-180)],14,MAT.galv);
+  }else{
+    pipe([new V3(hx-40,yS,D.zR),new V3(hx+160,yS,D.zR)],80,MAT.pipe);flange(new V3(hx+160,yS,D.zR),'x',80);
+  }
+}
+
+/* ---- потоки воздуха ---- */
+function arrow(p,dir,len,col,r){
+  var m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,depthWrite:false});
+  var d=dir.clone().normalize(),hl=Math.min(len*0.35,r*5),sh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len-hl,12),m);
+  sh.position.copy(p).addScaledVector(d,(len-hl)/2);sh.quaternion.setFromUnitVectors(UPY,d);gA.add(sh);
+  var hd=new THREE.Mesh(new THREE.ConeGeometry(r*2.4,hl,16),m);hd.position.copy(p).addScaledVector(d,len-hl/2);
+  hd.quaternion.setFromUnitVectors(UPY,d);gA.add(hd);
+}
+function buildArrows(){
+  var i,xs=[];for(i=0;i<=P.NF;i++)xs.push(D.x0+D.pitch*i);xs[P.NF]=Math.min(xs[P.NF],D.hx-300);
+  xs.forEach(function(x){arrow(new V3(x,D.yf,D.hz+900),new V3(0,0,-1),700,0x2f9bff,32);});
+  D.xc.forEach(function(x){arrow(new V3(x,D.yout+20,D.zf+D.rE/2),new V3(0,1,0),Math.max(200,D.yc0-D.yout-40),0x5fb2ff,30);});
+  var top=P.DRY?D.yd0-40:D.HW+200;
+  [-0.6,0,0.6].forEach(function(f){
+    arrow(new V3(D.hx*f,D.ye1+30,0),new V3(0,1,0),Math.max(150,top-D.ye1-60),0xa9cfe8,26);
+    [-0.4,0.4].forEach(function(g){arrow(new V3(D.hx*f,D.HT+80,D.hz*g),new V3(0,1,0),800,0xff8f4a,34);});});
+}
+
+/* ---- габариты и отметки ---- */
+function spriteText(txt,col,k,screen){
+  var c=document.createElement('canvas'),g=c.getContext('2d');
+  g.font='600 42px Segoe UI, Arial';var w=Math.ceil(g.measureText(txt).width)+34;
+  c.width=w;c.height=72;g=c.getContext('2d');g.font='600 42px Segoe UI, Arial';
+  g.fillStyle='rgba(13,17,20,.88)';g.strokeStyle=col||'#8DC63F';g.lineWidth=3;
+  g.beginPath();g.rect(2,2,w-4,68);g.fill();g.stroke();
+  g.fillStyle='#e8edf0';g.textBaseline='middle';g.fillText(txt,17,38);
+  var t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,sizeAttenuation:!screen}));
+  if(screen){s.userData.ar=c.width/c.height;s.userData.scr=true;}
+  else{k=k||Math.max(D.L,D.HT)/1900;s.scale.set(c.width*k,c.height*k,1);}
+  s.renderOrder=10;return s;
+}
+function line(a,b,col,grp){var l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),
+  new THREE.LineBasicMaterial({color:col||0x467fb1,depthTest:false,transparent:true}));l.renderOrder=9;(grp||gD).add(l);}
+function dline(a,b,txt){line(a,b);var s=spriteText(txt);s.position.set((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);gD.add(s);}
+function buildDim(){
+  var hx=D.hx,hz=D.hz,e=Math.max(D.L,D.HT)*0.09;
+  dline(new V3(-hx,-e,hz+e),new V3(hx,-e,hz+e),D.L+' мм');
+  dline(new V3(hx+e,-e,-hz),new V3(hx+e,-e,hz),D.W+' мм');
+  dline(new V3(hx+e,0,hz+e),new V3(hx+e,D.HT,hz+e),Math.round(D.HT)+' мм');
+  [[D.HF,'вент. секция'],[D.HW,'мокрая секция']].concat(P.DRY?[[D.HT,'верх']]:[]).forEach(function(q){
+    line(new V3(-hx-e*1.6,q[0],hz),new V3(-hx,q[0],hz));
+    var s=spriteText('+'+(q[0]/1000).toFixed(3)+' · '+q[1]);s.position.set(-hx-e*1.6-s.scale.x/2,q[0],hz);gD.add(s);});
+}
+
+/* ---- подписи узлов ---- */
+function buildLabels(){
+  var hx=D.hx,hz=D.hz,k=Math.max(D.L,D.HT)/2300,gap=Math.max(D.L,D.HT)*0.068;
+  var L=[];
+  if(P.DRY)L.push(['Сухой змеевик: медные трубы Ø'+D.DOD+', ламели '+(P.FINM==='cu'?'Cu':'Al'),new V3(-hx*0.55,(D.yd0+D.yd1)/2,hz*0.2)]);
+  L.push(['Каплеуловитель ПВХ',new V3(-hx*0.6,(D.ye0+D.ye1)/2,0)]);
+  L.push(['Коллектор и форсунки орошения',new V3(-hx*0.5,D.ysp,0)]);
+  L.push(['Мокрый змеевик AISI 304, гладкие трубы',new V3(-hx*0.62,(D.yc0+D.yc1)/2,D.zB[0])]);
+  L.push(['Наклонный лоток',new V3(-hx*0.45,D.panY(0),0)]);
+  L.push(['Центробежный вентилятор DWDI (улитка)',new V3(D.xc[0],D.yf+D.r0,D.zf)]);
+  L.push(['Клиноремённая передача, i = '+D.ratio.toFixed(2),new V3(D.xp,(D.yf+D.ym)/2,(D.zf+D.zm)/2)]);
+  L.push(['Электродвигатель 45 кВт на салазках',new V3(D.xp-400,D.ym,D.zm)]);
+  if(!P.REMOTE)L.push(['Поддон',new V3(-hx*0.3,D.BH+150,(-hz+D.zb)/2)]);
+  L.sort(function(a,b){return a[1].y-b[1].y;});
+  var ys=L.map(function(l){return l[1].y;});
+  for(var i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
+  L.forEach(function(l,i){
+    var s=spriteText(l[0],'#8DC63F',k,true);s.center.set(1,0.5);var p=new V3(-hx-700,ys[i],hz+500);
+    s.position.copy(p);gL.add(s);line(p,l[1],0x467fb1,gL);
+    var dot=new THREE.Mesh(new THREE.SphereGeometry(28,12,8),new THREE.MeshBasicMaterial({color:0x467fb1,depthTest:false}));
+    dot.position.copy(l[1]);dot.renderOrder=11;gL.add(dot);
+  });
+  var R=[];
+  if(P.DRY)R.push(['Вход горячей жидкости → сухой змеевик',new V3(hx+160,D.dTop,D.zB[D.zB.length-1]-D.Wb/4)]);
+  if(P.DRY)R.push(['Перемычка: сухой → мокрый (последовательно)',new V3(D.xJ,(D.dBot+D.wTop)/2,D.zB[D.zB.length-1]+D.Wb/4)]);
+  R.push(['Выход охлаждённой жидкости',new V3(hx+160,D.wBot,D.zB[D.zB.length-1]-D.Wb/4)]);
+  if(P.PUMP&&!P.REMOTE){R.push(['Стояк орошения',new V3(D.xR,(D.ys+D.ysp)/2,D.zR)]);R.push(['Насос орошения',new V3(D.xR,D.ys+300,D.zpc)]);}
+  R.sort(function(a,b){return a[1].y-b[1].y;});
+  ys=R.map(function(l){return l[1].y;});
+  for(i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+gap);
+  R.forEach(function(l,i){
+    var s=spriteText(l[0],'#e8912d',k,true);s.center.set(0,0.5);var p=new V3(hx+900,ys[i],hz+500);
+    s.position.copy(p);gL.add(s);line(p,l[1],0xe8912d,gL);
+  });
+}
+
+/* =====================================================================
+   8. РАЗРЕЗ
+   ===================================================================== */
+var CLIP=new THREE.Plane(new V3(-1,0,0),0),CLIPN=new THREE.Plane();
+GHOST.clippingPlanes=[CLIPN];
+function secLimits(){return P.SAX==='x'?D.hx+700:D.hz+200;}
+function updateSecUI(){
+  var el=document.getElementById('SPOS'),lim=Math.round(secLimits());
+  el.min=-lim;el.max=lim;
+  if(P.SPOS===null||Math.abs(P.SPOS)>lim)P.SPOS=secFan();
+  el.value=P.SPOS;document.getElementById('SPOS_v').textContent=Math.round(P.SPOS);
+}
+function secFan(){return P.SAX==='x'?Math.round(D.xc[Math.floor((P.NF-1)/2)]):Math.round(D.zf);}
+function applyClip(){
+  var n=P.SAX==='x'?new V3(-1,0,0):new V3(0,0,-1),c=P.SPOS;
+  if(P.SFLIP){n.negate();c=-c;}
+  CLIP.set(n,c);CLIPN.copy(CLIP).negate();
+  var arr=P.SEC?[CLIP]:[];
+  [gS,gP,gE,gPE].forEach(function(g){g.traverse(function(o){if(o.material)o.material.clippingPlanes=arr;});});
+  Object.keys(MAT).forEach(function(k){MAT[k].clippingPlanes=arr;});
+  EDGE_MAT.clippingPlanes=arr;
+  inner.intensity=P.SEC?0.55:0;
+  if(P.SEC){var a=P.SAX==='x';inner.position.set(a?P.SPOS+(P.SFLIP?-1500:1500):0,D.HT*0.45,a?0:P.SPOS+(P.SFLIP?-1500:1500));}
+  hud();
+}
+
+/* =====================================================================
+   9. ПАСПОРТ, HUD
+   ===================================================================== */
+function f0(x){return Math.round(x).toLocaleString('ru-RU');}
+function fillSpec(){
+  var rows=[
+    ['Модель','Закрытая градирня'],
+    ['Тип','закрытый контур, гибрид сухой + мокрый'],
+    ['Корпус Д × Ш × В, мм',f0(D.L)+' × '+f0(D.W)+' × '+f0(D.HT)],
+    ['Длина с насосом/патрубками, мм',f0(D.Ltot)],
+    ['Отметки секций, мм','+'+f0(D.HF)+' / +'+f0(D.HW)+(P.DRY?' / +'+f0(D.HT):'')],
+    ['SUB','Вентиляторная секция'],
+    ['Вентиляторы','центробежные DWDI, '+P.NF+' шт. на общем валу'],
+    ['Ø рабочего колеса, мм',f0(D.FD)],
+    ['Частота вентилятора, об/мин',f0(P.FRPM)],
+    ['Двигатель','1 × 45 кВт, 1500 об/мин, IEC 225'],
+    ['Привод','клиноремённый 5×SPB, i = '+D.ratio.toFixed(2)],
+    ['Шкивы вент./двиг., мм','Ø'+f0(D.Dp)+' / Ø'+f0(D.dm)],
+    ['Межосевое расстояние, мм',f0(D.C)],
+    ['SUB','Мокрый змеевик'],
+    ['Материал','AISI 304, гладкая труба Ø'+D.TOD],
+    ['Пакетов × контуров × рядов',P.NB+' × '+D.Nc+' × '+P.NR],
+    ['Длина прямого участка, мм',f0(D.Lt)],
+    ['Поверхность, м²',f0(D.Fw)+' ('+P.NB+' × '+f0(D.Fw/P.NB)+')'],
+    ['Орошение','веток '+D.nBr+', форсунок '+D.nNoz]
+  ];
+  if(P.DRY)rows=rows.concat([
+    ['SUB','Сухой змеевик'],
+    ['Трубы','Cu Ø'+D.DOD+', '+P.DR+' ряда, шаг '+P.DSH+'×'+P.DSV],
+    ['Ламели',(P.FINM==='cu'?'медь':'алюминий')+', '+P.FPI+' FPI (шаг '+D.finPitch.toFixed(2)+' мм)'],
+    ['Пакетов × труб в ряду',P.NB+' × '+D.Ncd],
+    ['Наружная поверхность, м²','≈ '+f0(D.Fd)],
+    ['Подключение','последовательно: сухой → мокрый']
+  ]);
+  rows=rows.concat([
+    ['SUB','Патрубки и поддон'],
+    ['Вход / выход жидкости',P.NB+' × Ду'+(P.DRY?'80':'100')+' / '+P.NB+' × Ду100'],
+    ['Перелив / подпитка / слив','Ду80 / Ду50 / Ду50'],
+    ['Поддон',P.REMOTE?'вынесенный, патрубок вниз 250 мм':'встроенный, уровень +'+f0(D.ywl)],
+    ['Насос орошения',P.PUMP&&!P.REMOTE?'на торце, вертикальный in-line, стояк Ø160':'нет']
+  ]);
+  D.warn.forEach(function(w){rows.push(['WARN',w]);});
+  document.getElementById('spec').innerHTML=rows.map(function(r){
+    if(r[0]==='SUB')return '<tr><td colspan="2"><div class="sub">'+r[1]+'</div></td></tr>';
+    if(r[0]==='WARN')return '<tr class="warn"><td colspan="2">⚠ '+r[1]+'</td></tr>';
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+  hud();
+}
+function hud(){
+  if(!D)return;
+  var s='габарит корпуса &nbsp;<b style="color:#245b8d">'+f0(D.L)+' × '+f0(D.W)+' × '+f0(D.HT)+'</b>&nbsp; мм';
+  s+='<br>мокрый змеевик '+f0(D.Fw)+' м²'+(P.DRY?' · сухой ≈ '+f0(D.Fd)+' м²':'');
+  if(P.SEC)s+='<br><span style="color:#245b8d">разрез '+(P.SAX==='x'?'поперечный, X = ':'продольный, Z = ')+f0(P.SPOS)+' мм</span>';
+  if(D.warn.length)s+='<br><span style="color:#c27a00">⚠ '+D.warn.length+' предупр. — см. паспорт</span>';
+  document.getElementById('hud').innerHTML=s;
+}
+
+/* =====================================================================
+   10. ИНТЕРФЕЙС
+   ===================================================================== */
+var GROUPS={g:'pg_g',w:'pg_w',d:'pg_d',s:'pg_s'};
+PS.forEach(function(p){
+  var wrap=document.getElementById(GROUPS[p[1]]),row=document.createElement('div');row.className='row';
+  row.innerHTML='<label>'+p[2]+'</label><input type="range" id="'+p[0]+'" min="'+p[3]+'" max="'+p[4]+'" step="'+p[5]+'"><span class="num" id="'+p[0]+'_v"></span>';
+  wrap.appendChild(row);
+});
+var pend=false;function rebuild(){if(pend)return;pend=true;requestAnimationFrame(function(){pend=false;build();});}
+PS.forEach(function(p){document.getElementById(p[0]).addEventListener('input',function(e){
+  P[p[0]]=+e.target.value;document.getElementById(p[0]+'_v').textContent=e.target.value;rebuild();});});
+Object.keys(SELS).forEach(function(k){document.getElementById(k).addEventListener('change',function(e){
+  P[k]=e.target.value;
+  if(k==='FINM'){P.c.fin=FINC[P[k]];document.getElementById('c_fin').value=P.c.fin;}
+  if(k==='SAX'){P.SPOS=null;updateSecUI();applyClip();return;}
+  build();});});
+Object.keys(CHKS).forEach(function(k){document.getElementById(k).addEventListener('change',function(e){
+  P[k]=e.target.checked;
+  if(k==='ROT')auto=P[k];
+  else if(k==='EDG'){gE.visible=P[k];gPE.visible=P[k]&&P.CASE!=='none';}
+  else if(k==='DIM')gD.visible=P[k];
+  else if(k==='GRD'){grid.visible=ground.visible=P[k];}
+  else if(k==='SEC'||k==='SFLIP'){applyClip();if(k==='SEC'&&P[k])setView('cut');}
+  else if(k==='GHOST'||k==='SPIN'){}
+  else if(REBUILD_CHK.indexOf(k)>=0)build();
+});});
+document.getElementById('SPOS').addEventListener('input',function(e){
+  P.SPOS=+e.target.value;document.getElementById('SPOS_v').textContent=e.target.value;
+  if(!P.SEC){P.SEC=true;document.getElementById('SEC').checked=true;}applyClip();});
+document.getElementById('sc_mid').addEventListener('click',function(){P.SPOS=0;enableSec();});
+document.getElementById('sc_fan').addEventListener('click',function(){P.SPOS=secFan();enableSec();});
+document.getElementById('sc_view').addEventListener('click',function(){if(!P.SEC){P.SEC=true;document.getElementById('SEC').checked=true;applyClip();}setView('cut');});
+function enableSec(){P.SEC=true;document.getElementById('SEC').checked=true;updateSecUI();applyClip();}
+
+function syncAll(){
+  PS.forEach(function(p){document.getElementById(p[0]).value=P[p[0]];document.getElementById(p[0]+'_v').textContent=P[p[0]];});
+  Object.keys(SELS).forEach(function(k){document.getElementById(k).value=P[k];});
+  Object.keys(CHKS).forEach(function(k){document.getElementById(k).checked=P[k];});
+  syncColors();
+}
+var presWrap=document.getElementById('presets');
+PRESETS.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.innerHTML='<span class="sw" style="background:'+p.c.panel+'"></span>'+p.n;
+  b.addEventListener('click',function(){
+    P.preset=i;var keep={motor:P.c.motor,wet:P.c.wet,dry:P.c.dry,fin:P.c.fin,pvc:P.c.pvc};
+    P.c=Object.assign({},MATC,keep,p.c);P.metal=p.m;P.rough=p.r;syncColors();applyColors();markPreset();});
+  presWrap.appendChild(b);
+});
+function markPreset(){[].forEach.call(presWrap.children,function(b,i){b.className=i===P.preset?'on':'';});}
+function syncColors(){
+  CC.forEach(function(k){var el=document.getElementById('c_'+k);if(el)el.value=P.c[k];});
+  document.getElementById('metal').value=P.metal;document.getElementById('rough').value=P.rough;
+  document.getElementById('metal_v').textContent=P.metal+'%';document.getElementById('rough_v').textContent=P.rough+'%';
+}
+CC.forEach(function(k){var el=document.getElementById('c_'+k);if(!el)return;
+  el.addEventListener('input',function(e){P.c[k]=e.target.value;P.preset=-1;markPreset();applyColors();});});
+['metal','rough'].forEach(function(k){document.getElementById(k).addEventListener('input',function(e){
+  P[k]=+e.target.value;document.getElementById(k+'_v').textContent=P[k]+'%';P.preset=-1;markPreset();applyColors();});});
+document.getElementById('reset').addEventListener('click',function(){
+  setDefaults();P.preset=0;P.c=Object.assign({},MATC,PRESETS[0].c);P.metal=PRESETS[0].m;P.rough=PRESETS[0].r;
+  syncAll();markPreset();build();setView('iso');auto=true;P.ROT=true;document.getElementById('ROT').checked=true;});
+document.getElementById('png').addEventListener('click',function(){
+  draw();var a=document.createElement('a');a.download='Cooling_Consult_Closed_3D'+(P.SEC?'_razrez':'')+'.png';
+  a.href=renderer.domElement.toDataURL('image/png');a.click();});
+document.getElementById('json').addEventListener('click',function(){
+  var o={};PS.forEach(function(p){o[p[0]]=P[p[0]];});Object.keys(SELS).forEach(function(k){o[k]=P[k];});
+  Object.keys(CHKS).forEach(function(k){o[k]=P[k];});o.SPOS=P.SPOS;o.colors=P.c;
+  o.derived={HF:D.HF,HW:Math.round(D.HW),HT:Math.round(D.HT),wetArea_m2:+D.Fw.toFixed(1),dryArea_m2:+D.Fd.toFixed(1),ratio:+D.ratio.toFixed(3),pulleys:[D.Dp,D.dm]};
+  var a=document.createElement('a');a.download='Cooling_Consult_Closed_params.json';
+  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(o,null,2));a.click();});
+var panelToggle=document.getElementById('tgl'),settingsPanel=document.getElementById('ui');
+if(window.matchMedia('(max-width:650px)').matches)settingsPanel.classList.add('hidden');
+panelToggle.setAttribute('aria-controls','ui');panelToggle.setAttribute('aria-label','Параметры модели');
+panelToggle.setAttribute('aria-expanded',String(!settingsPanel.classList.contains('hidden')));
+panelToggle.addEventListener('click',function(){var hidden=settingsPanel.classList.toggle('hidden');panelToggle.setAttribute('aria-expanded',String(!hidden));onResize();});
+
+function setFov(f){camera.fov=f;camera.updateProjectionMatrix();}
+function setView(v){
+  stopAuto();
+  var R=Math.max(D.L,D.W,D.HT)*1.05;
+  if(v==='iso'){setFov(36);tgt.set(0,D.HT*0.42,0);sph.th=Math.PI*0.24;sph.ph=Math.PI*0.40;sph.r=R*1.9;}
+  else if(v==='top'){setFov(10);tgt.set(0,0,0);sph.th=0;sph.ph=0.02;sph.r=R*7.2;}
+  else if(v==='cut'){
+    setFov(30);var a=P.SAX==='x',s=P.SFLIP?-1:1;
+    tgt.set(a?P.SPOS:0,D.HT*0.46,a?0:P.SPOS);
+    sph.th=a?(s>0?Math.PI/2-0.42:-Math.PI/2+0.42):(s>0?0.42:Math.PI+0.42);sph.ph=Math.PI*0.44;sph.r=R*(a?1.55:1.75);}
+  else{setFov(10);tgt.set(0,D.HT*0.5,0);sph.ph=Math.PI/2;sph.r=R*7.2;
+    sph.th=v==='front'?0:v==='back'?Math.PI:v==='side'?Math.PI/2:-Math.PI/2;}
+  updCam();
+}
+[].forEach.call(document.querySelectorAll('#views .btn'),function(b){b.addEventListener('click',function(){setView(b.dataset.v);});});
+window.__cam=function(th,ph,r,tx,ty,tz,fov){stopAuto();if(fov)setFov(fov);sph.th=th;sph.ph=ph;sph.r=r;tgt.set(tx,ty,tz);updCam();};
+window.__set=function(o){Object.keys(o).forEach(function(k){P[k]=o[k];});syncAll();build();};
+window.__D=function(){return D;};
+window.__info=function(){draw();var i=renderer.info;return {calls:i.render.calls,tris:i.render.triangles,geo:i.memory.geometries};};
+window.__stop=false;
+
+function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
+addEventListener('resize',onResize);
+
+function draw(){
+  if(gL&&gL.visible){var hh=0.021*Math.tan(camera.fov*Math.PI/360)/Math.tan(18*Math.PI/180);
+    gL.children.forEach(function(o){if(o.userData.scr)o.scale.set(hh*o.userData.ar,hh,1);});}
+  renderer.render(scene,camera);
+  if(P.SEC&&P.GHOST){
+    var vis=[gE.visible,gPE.visible,gD.visible,gL.visible,gA.visible,ground.visible,grid.visible,gS.visible,gP.visible];
+    gE.visible=gPE.visible=gD.visible=gL.visible=gA.visible=ground.visible=grid.visible=gS.visible=false;gP.visible=true;
+    var bg=scene.background;scene.background=null;scene.overrideMaterial=GHOST;renderer.autoClear=false;renderer.shadowMap.autoUpdate=false;
+    renderer.render(scene,camera);
+    renderer.autoClear=true;renderer.shadowMap.autoUpdate=true;scene.overrideMaterial=null;scene.background=bg;
+    gE.visible=vis[0];gPE.visible=vis[1];gD.visible=vis[2];gL.visible=vis[3];gA.visible=vis[4];ground.visible=vis[5];grid.visible=vis[6];gS.visible=vis[7];gP.visible=vis[8];
+  }
+}
+var clock=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  if(window.__stop)return;
+  var dt=Math.min(clock.getDelta(),0.1);
+  if(auto){sph.th+=dt*0.18;updCam();}
+  if(P.SPIN)spin.forEach(function(g){g.rotation.x+=dt*g.userData.w;});
+  draw();
+}
+syncAll();markPreset();build();onResize();setView('iso');
+auto=true;P.ROT=true;document.getElementById('ROT').checked=true;
+document.getElementById('loader').style.display='none';
+loop();
+})();
+</script>
+</body>
+</html>
