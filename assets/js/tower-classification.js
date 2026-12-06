@@ -31,7 +31,7 @@
     selectedModel = link;
     link.setAttribute('data-selected', '');
     const page = pageFor(link);
-    spot.querySelector('h2').textContent = link.dataset.heading;
+    spot.querySelector('#spot-title').textContent = link.dataset.heading;
     spot.querySelector('.kicker').textContent = page.querySelector('.kicker').textContent;
     spot.querySelector('.spot-summary').textContent = page.querySelector('.lead').textContent;
     spot.querySelector('.button').setAttribute('href', link.hash);
@@ -52,7 +52,7 @@
     const image = page.querySelector('.detail-art');
     art.hidden = !image;
     art.dataset.img = image?.dataset.img || '';
-    panel.querySelector('h3').textContent = page.querySelector('h1').textContent;
+    panel.querySelector('h3').textContent = page.querySelector('.page-head h2').textContent;
     panel.querySelector('p').textContent = document.getElementById(link.getAttribute('aria-describedby')).textContent;
     panel.querySelector('a').setAttribute('href', link.hash);
   }
@@ -132,7 +132,7 @@
     const target = document.getElementById(location.hash.slice(1));
     const page = target?.closest('.page');
     const inChart = !!target?.closest('.classification');
-    document.title = page ? page.querySelector('h1').textContent + ' · Cooling Consult' : catalogTitle;
+    document.title = page ? page.querySelector('.page-head h2').textContent + ' · Cooling Consult' : catalogTitle;
     if (page) {
       const model = models.find(link => link.hash === '#' + page.id);
       if (model) selectModel(model);
@@ -142,12 +142,8 @@
         back.href = fromChart ? '#klassifikatsiya' : '#catalog';
         back.textContent = fromChart ? 'К классификации' : 'Все модели';
       }
-      if (target === page) {
-        if (!initial) page.querySelector('h1').focus({preventScroll:true});
-        window.scrollTo({top:0, behavior:'instant'});
-      } else {
-        target.scrollIntoView({block:'start', behavior:'instant'});
-      }
+      if (target === page && !initial) page.querySelector('.page-head h2').focus({preventScroll:true});
+      target.scrollIntoView({block:'start', behavior:'instant'});
       return;
     }
     if (inChart) {
@@ -157,11 +153,10 @@
         focus.focus({preventScroll:true});
       }
       (target.matches('.matrix-type') ? target : chart).scrollIntoView({block:'start', behavior:'instant'});
-    } else if (!initial && (!target || target === home)) {
-      const focus = returnLink?.matches('.rail-link') ? returnLink : selectedModel;
+    } else if (!initial && target === home) {
+      const focus = returnLink?.matches('.rail-link') ? returnLink : home.querySelector('#catalog-title');
       focus.focus({preventScroll:true});
-      focus.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
-      window.scrollTo({top:0,behavior:'instant'});
+      home.scrollIntoView({block:'start',behavior:'instant'});
     }
     updateRail();
   }
