@@ -29,6 +29,7 @@
 
 
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
+<link rel="stylesheet" href="assets/css/zip-catalog.css">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 </head>
 <body>
@@ -118,17 +119,72 @@
   </div>
 </section>
 
-<section class="sec sec--surface" aria-labelledby="h-get">
+<section class="sec gridbg" id="katalog-zip" aria-labelledby="h-get">
   <div class="wrap sec-body">
-    <div class="sec-head__title">
-      <span class="eyebrow">Что подбираем</span>
-      <h2 class="h2" id="h-get">Что подбираем</h2>
+    <div class="sec-head">
+      <div class="sec-head__title">
+        <span class="eyebrow">Каталог</span>
+        <h2 class="h2" id="h-get">ЗИП по типу оборудования</h2>
+      </div>
+      <p class="sec-head__aside">Если маркировка стёрлась, пришлите чертёж с размерами или сфотографируйте деталь рядом с линейкой.</p>
     </div>
-    <div class="gets">
-      <div class="get"><span class="get__k">01</span><h3 class="get__title">Для градирен</h3><p class="get__text">Оросители, каплеуловители, водораспределительные форсунки, вентиляторы и приводы.</p></div>
-      <div class="get"><span class="get__k">02</span><h3 class="get__title">Для теплообменников</h3><p class="get__text">Пластины, уплотнения, рамы и стяжные шпильки. <a href="products-components.html">Подробнее</a></p></div>
-      <div class="get"><span class="get__k">03</span><h3 class="get__title">Для насосов</h3><p class="get__text">Торцевые уплотнения, рабочие колёса, подшипники и муфты.</p></div>
-      <div class="get"><span class="get__k">04</span><h3 class="get__title">Для чиллеров</h3><p class="get__text">Фильтры, датчики и комплектующие гидравлического контура.</p></div>
+    <div class="cat cat--zip">
+      <a class="cat-card" href="equipment-gradirni.html" aria-labelledby="zip-tower-link">
+        <div class="cat-card__img">
+          <img src="assets/img/zip-gradirni.webp" width="900" height="600" loading="lazy" alt="Водораспределительные форсунки, блок плёночного оросителя и пластинчатый каплеуловитель">
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">Градирни</h3>
+          <p class="cat-card__text">Форсунки, блоки оросителя и каплеуловителя, вентиляторы и детали привода.</p>
+          <div class="spec">
+            <p><span>Форсунки</span><span>расход и давление</span></p>
+            <p><span>Блоки</span><span>габариты и профиль</span></p>
+          </div>
+          <span class="link-arrow" id="zip-tower-link">О градирнях <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="cat-card" href="equipment-chillery.html" aria-labelledby="zip-chiller-link">
+        <div class="cat-card__img">
+          <img src="assets/img/zip-chillery.webp" width="900" height="600" loading="lazy" alt="Холодильный компрессор и осевой вентилятор конденсатора чиллера">
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">Чиллеры</h3>
+          <p class="cat-card__text">Холодильные компрессоры, вентиляторы конденсатора, фильтры, датчики и детали гидромодуля.</p>
+          <div class="spec">
+            <p><span>Компрессор</span><span>модель и хладагент</span></p>
+            <p><span>Вентилятор</span><span>диаметр и обороты</span></p>
+          </div>
+          <span class="link-arrow" id="zip-chiller-link">О чиллерах <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="cat-card" href="products-components.html" aria-labelledby="zip-hx-link">
+        <div class="cat-card__img">
+          <img src="assets/img/zip-teploobmenniki.webp" width="900" height="600" loading="lazy" alt="Гофрированные пластины, контурное уплотнение и рама разборного теплообменника">
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">Теплообменники</h3>
+          <p class="cat-card__text">Пластины, уплотнения и корпуса разборных аппаратов. Для рам подбираем прижимные плиты и стяжные шпильки.</p>
+          <div class="spec">
+            <p><span>Пластина</span><span>размер и рисунок гофры</span></p>
+            <p><span>Уплотнение</span><span>среда и температура</span></p>
+          </div>
+          <span class="link-arrow" id="zip-hx-link">ЗИП теплообменников <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="cat-card" href="equipment-nasosy.html" aria-labelledby="zip-pump-link">
+        <div class="cat-card__img">
+          <img src="assets/img/zip-nasosy.webp" width="900" height="600" loading="lazy" alt="Рабочие колёса центробежного насоса и торцевое уплотнение вала">
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">Насосы</h3>
+          <p class="cat-card__text">Рабочие колёса, торцевые уплотнения вала, подшипники и муфты центробежных насосов.</p>
+          <div class="spec">
+            <p><span>Колесо</span><span>диаметр и посадка</span></p>
+            <p><span>Уплотнение</span><span>диаметр вала и среда</span></p>
+          </div>
+          <span class="link-arrow" id="zip-pump-link">О насосах <span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
