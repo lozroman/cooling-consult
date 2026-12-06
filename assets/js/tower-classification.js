@@ -8,7 +8,7 @@
   const previewImage = preview.querySelector('img');
   const previewPath = preview.querySelector('.tc-path');
   const previewTitle = preview.querySelector('h3');
-  const previewCaption = preview.querySelector('.tc-preview__caption');
+  const previewVisual = preview.querySelector('.tc-preview__visual');
   const previewButton = preview.querySelector('.tc-open');
   const hover = window.matchMedia('(any-hover: hover)');
   let selected = tree.querySelector('[data-type="wet"]');
@@ -28,9 +28,15 @@
     previewButton.setAttribute('commandfor', dialog.id);
     previewTitle.textContent = dialog.querySelector('h3').textContent;
     previewPath.textContent = dialog.querySelector('.tc-path').textContent;
-    previewCaption.textContent = image.alt;
-    previewImage.alt = image.alt;
-    previewImage.src = image.getAttribute('src');
+    previewVisual.hidden = !image;
+    if (image) {
+      previewImage.alt = image.alt;
+      previewImage.src = image.getAttribute('src');
+      if (!previewImage.isConnected) previewVisual.append(previewImage);
+    } else {
+      previewImage.remove();
+      previewImage.removeAttribute('src');
+    }
   }
 
   function hideTip() {
@@ -46,7 +52,9 @@
     const width = document.documentElement.clientWidth;
     const height = window.innerHeight;
     const visibleTop = Math.max(0, siteHeader?.getBoundingClientRect().bottom || 0);
-    if (anchor.bottom <= visibleTop || anchor.top >= height) {
+    const viewport = tree.getBoundingClientRect();
+    if (anchor.bottom <= visibleTop || anchor.top >= height ||
+        anchor.right <= viewport.left || anchor.left >= viewport.right) {
       hideTip();
       return;
     }
@@ -116,6 +124,35 @@
   }
   window.addEventListener('scroll', schedulePosition, { passive: true });
   window.addEventListener('resize', schedulePosition);
+
+  const pan = section.querySelector('.tc-pan');
+  const back = pan.querySelector('[data-pan="-1"]');
+  const forward = pan.querySelector('[data-pan="1"]');
+
+  function updatePan() {
+    const end = tree.scrollWidth - tree.clientWidth;
+    pan.hidden = end < 2;
+    back.disabled = tree.scrollLeft < 1;
+    forward.disabled = tree.scrollLeft >= end - 1;
+    tree.tabIndex = end < 2 ? -1 : 0;
+  }
+  pan.addEventListener('click', event => {
+    const control = event.target.closest('button[data-pan]');
+    if (!control) return;
+    hideTip();
+    tree.scrollBy({
+      left: Number(control.dataset.pan) * tree.clientWidth * .75,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  });
+  tree.addEventListener('scroll', () => {
+    updatePan();
+    schedulePosition();
+  }, { passive: true });
+  const observer = new ResizeObserver(updatePan);
+  observer.observe(tree);
+  observer.observe(tree.querySelector('.tc-tree__canvas'));
+  updatePan();
   section.addEventListener('click', event => {
     const button = event.target.closest('button[commandfor]');
     if (!button) return;
