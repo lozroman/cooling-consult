@@ -28,8 +28,8 @@
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html#article","url":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html"},"inLanguage":"ru-RU","headline":"Как выбрать градирню для предприятия","description":"Интерактивная классификация градирен с иллюстрациями. Как выбрать открытые, закрытые, сухие или комбинированные градирни и проверить расчёт поставщика.","articleSection":"Градирни","datePublished":"2026-11-26","dateModified":"2026-12-06","image":["https://www.cooling-consalt.ru/assets/img/cooling-consult-cover-20261116.jpg"],"author":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"},"publisher":{"@type":"Organization","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Новости","item":"https://www.cooling-consalt.ru/novosti.html"},{"@type":"ListItem","position":3,"name":"Как выбрать градирню для предприятия","item":"https://www.cooling-consalt.ru/stati/kak-vybrat-gradirnyu.html"}]}]}</script>
 <link rel="stylesheet" href="/assets/css/gradirni-articles.css?v=20261126">
-<link rel="stylesheet" href="/assets/css/tower-classification.css?v=20261206-horizontal-v2">
-<script defer src="/assets/js/tower-classification.js?v=20261206-horizontal-v2"></script>
+<link rel="stylesheet" href="/assets/css/tower-classification.css?v=20261206-compact-v6">
+<script defer src="/assets/js/tower-classification.js?v=20261206-compact-v6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -115,8 +115,8 @@
       <header class="tc-heading">
         <div>
           <h2 id="klassifikatsiya">Классификация градирен</h2>
-          <p class="tc-help tc-help--pointer">Наведите на тип, чтобы узнать, где его применяют. Нажмите, чтобы открыть карточку.</p>
-          <p class="tc-help tc-help--touch">Нажмите на тип градирни, чтобы узнать, как она устроена и где её применяют.</p>
+          <p class="tc-help tc-help--pointer">Наведите на тип для подсказки. Нажмите, чтобы посмотреть устройство и условия применения.</p>
+          <p class="tc-help tc-help--touch">Нажмите на тип градирни, чтобы посмотреть устройство и условия применения.</p>
         </div>
         <nav class="tc-jumps" aria-label="Переход к веткам дерева"><a href="#vetka-wet">Испарительные <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#vetka-dry">Сухие <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 4v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
       </header>
@@ -139,88 +139,92 @@
       </div>
       <div class="tc-tree" id="tc-chart" tabindex="0" role="region" aria-label="Горизонтальное дерево классификации градирен">
         <div class="tc-tree__canvas">
+          <svg class="tc-wire tc-wire--families" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4H12 M12 2V6 M12 2H24 M12 6H24" vector-effect="non-scaling-stroke"/></svg>
+          <svg class="tc-wire tc-wire--circuits" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2H12 M12 1V3 M12 1H24 M12 3H24 M0 6H12 M12 5V7 M12 5H24 M12 7H24" vector-effect="non-scaling-stroke"/></svg>
+          <svg class="tc-wire tc-wire--contact" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3H12 M12 2V5 M12 2H24 M12 5H24" vector-effect="non-scaling-stroke"/></svg>
+          <svg class="tc-wire tc-wire--irrigation" viewBox="0 0 24 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 2H12 M12 1V7 M12 1H24 M12 3H24 M12 5H24 M12 7H24" vector-effect="non-scaling-stroke"/></svg>
           <div class="tc-tree__root"><span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="2" width="7" height="5" rx="1.15"/><path d="M12 7v4M5 15v-4h14v4"/><rect x="2" y="15" width="6" height="5.2" rx="1.2"/><rect x="16" y="15" width="6" height="5.2" rx="1.2"/></g></svg></span> Градирни</div>
           <ul class="tc-tree__children tc-tree__children--first">
             <li class="tc-tree__item tc-tree__item--main">
-              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-wet" data-type="wet" id="vetka-wet" aria-haspopup="dialog" aria-describedby="tc-tip-wet"><span class="tc-type__text">Испарительные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <span class="tc-tip" role="tooltip" id="tc-tip-wet" hidden>Когда летом нужна оборотная вода холоднее наружного воздуха по сухому термометру и есть вода для подпитки.</span>
+              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-wet" data-type="wet" id="vetka-wet" aria-haspopup="dialog" aria-describedby="tc-tip-wet"><span class="tc-type__text">Испарительные</span></button>
+              <span class="tc-tip" role="tooltip" id="tc-tip-wet" hidden>Когда летом нужна вода холоднее наружного воздуха по сухому термометру.</span>
               <ul class="tc-tree__children">
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-closed" data-type="closed" aria-haspopup="dialog" aria-describedby="tc-tip-closed"><span class="tc-type__text">Закрытые</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-closed" hidden>Для чистого замкнутого контура с водой или гликолем. С наружным воздухом контактирует вода орошения.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-closed" data-type="closed" aria-haspopup="dialog" aria-describedby="tc-tip-closed"><span class="tc-type__text">Закрытые</span></button>
+                  <span class="tc-tip" role="tooltip" id="tc-tip-closed" hidden>Для оборудования, в котором вода или раствор гликоля должны оставаться чистыми.</span>
                 </li>
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-open" data-type="open" aria-haspopup="dialog" aria-describedby="tc-tip-open"><span class="tc-type__text">Открытые</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-open" hidden>Для оборотной воды, которой разрешён прямой контакт с воздухом. Например, в контуре охлаждения теплообменников.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-open" data-type="open" aria-haspopup="dialog" aria-describedby="tc-tip-open"><span class="tc-type__text">Открытые</span></button>
+                  <span class="tc-tip" role="tooltip" id="tc-tip-open" hidden>Для оборотной воды, которой разрешён прямой контакт с наружным воздухом.</span>
                   <ul class="tc-tree__children">
                     <li class="tc-tree__item">
-                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-irrigated" data-type="irrigated" aria-haspopup="dialog" aria-describedby="tc-tip-irrigated"><span class="tc-type__text">Оросительные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                      <span class="tc-tip" role="tooltip" id="tc-tip-irrigated" hidden>Для отвода тепла от оборотной воды на оросителе. Применяют и в компактных модулях, и в крупных промышленных секциях.</span>
+                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-irrigated" data-type="irrigated" aria-haspopup="dialog" aria-describedby="tc-tip-irrigated"><span class="tc-type__text">Оросительные</span></button>
+                      <span class="tc-tip" role="tooltip" id="tc-tip-irrigated" hidden>Когда для охлаждения оборотной воды нужна развитая поверхность контакта с воздухом.</span>
                       <ul class="tc-tree__children">
                         <li class="tc-tree__item">
-                          <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-hybrid" data-type="hybrid" aria-haspopup="dialog" aria-describedby="tc-tip-hybrid"><span class="tc-type__text">Комбинированные<small>Сухой режим зимой</small></span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                          <span class="tc-tip" role="tooltip" id="tc-tip-hybrid" hidden>Для круглогодичной нагрузки. Летом работает орошение, зимой при достаточной холодопроизводительности его можно отключить.</span>
+                          <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-hybrid" data-type="hybrid" aria-haspopup="dialog" aria-describedby="tc-tip-hybrid"><span class="tc-type__text">Комбинированные</span></button>
+                          <span class="tc-tip" role="tooltip" id="tc-tip-hybrid" hidden>Для круглогодичной нагрузки, если зимой нужно отключать орошение и экономить воду.</span>
                         </li>
-                        <li class="tc-tree__item tc-tree__item--criterion">
+                        <li class="tc-tree__item tc-tree__item--criterion" data-rule="draft">
                           <span class="tc-tree__criterion">По типу тяги</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-fan" data-type="fan" aria-haspopup="dialog" aria-describedby="tc-tip-fan"><span class="tc-type__text">Вентиляторные<small>Осевые и центробежные</small></span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-fan" hidden>Когда расход воздуха нужно регулировать вслед за тепловой нагрузкой. Тип вентилятора выбирают по сопротивлению и шуму.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-fan" data-type="fan" aria-haspopup="dialog" aria-describedby="tc-tip-fan"><span class="tc-type__text">Вентиляторные</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-fan" hidden>Для установок с переменной нагрузкой, где требуется управлять расходом воздуха.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-natural" data-type="natural" aria-haspopup="dialog" aria-describedby="tc-tip-natural"><span class="tc-type__text">Башенные<small>Естественная тяга</small></span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-natural" hidden>Для ТЭЦ и крупных промышленных объектов со стабильным большим расходом оборотной воды. Тягу создаёт вытяжная башня.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-natural" data-type="natural" aria-haspopup="dialog" aria-describedby="tc-tip-natural"><span class="tc-type__text">Башенные</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-natural" hidden>Для станций и крупных производств с большим круглогодичным расходом воды.</span>
                             </li>
                           </ul>
                         </li>
-                        <li class="tc-tree__item tc-tree__item--criterion">
+                        <li class="tc-tree__item tc-tree__item--criterion" data-rule="build">
                           <span class="tc-tree__criterion">По исполнению</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-factory" data-type="factory" aria-haspopup="dialog" aria-describedby="tc-tip-factory"><span class="tc-type__text">Заводской готовности</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-factory" hidden>Когда важен короткий монтаж и на площадку можно доставить готовую секцию. Модули подключают к общим сетям.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-factory" data-type="factory" aria-haspopup="dialog" aria-describedby="tc-tip-factory"><span class="tc-type__text">Заводской готовности</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-factory" hidden>Когда готовый модуль можно доставить на объект и быстро подключить к системе.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-field" data-type="field" aria-haspopup="dialog" aria-describedby="tc-tip-field"><span class="tc-type__text">Строительные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-field" hidden>Для больших расходов или реконструкции под существующий бассейн. Каркас и секции собирают на площадке.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-field" data-type="field" aria-haspopup="dialog" aria-describedby="tc-tip-field"><span class="tc-type__text">Строительные</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-field" hidden>Для больших расходов, общей водосборной чаши или реконструкции существующего бассейна.</span>
                             </li>
                           </ul>
                         </li>
-                        <li class="tc-tree__item tc-tree__item--criterion">
+                        <li class="tc-tree__item tc-tree__item--criterion" data-rule="flow">
                           <span class="tc-tree__criterion">По направлению воды и воздуха</span>
                           <ul class="tc-tree__children">
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-counter" data-type="counter" aria-haspopup="dialog" aria-describedby="tc-tip-counter"><span class="tc-type__text">Противоточные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-counter" hidden>Для секций с нижним забором воздуха. Воздух проходит через ороситель вверх, навстречу падающей воде.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-counter" data-type="counter" aria-haspopup="dialog" aria-describedby="tc-tip-counter"><span class="tc-type__text">Противоточные</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-counter" hidden>Для секций, в которых воздух можно подвести снизу к оросителю.</span>
                             </li>
                             <li class="tc-tree__item">
-                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-cross" data-type="cross" aria-haspopup="dialog" aria-describedby="tc-tip-cross"><span class="tc-type__text">Поперечноточные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                              <span class="tc-tip" role="tooltip" id="tc-tip-cross" hidden>Для компоновки с боковым забором воздуха. Воздух проходит поперёк оросителя, вода стекает сверху вниз.</span>
+                              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-cross" data-type="cross" aria-haspopup="dialog" aria-describedby="tc-tip-cross"><span class="tc-type__text">Поперечноточные</span></button>
+                              <span class="tc-tip" role="tooltip" id="tc-tip-cross" hidden>Для площадок со свободным боковым воздухозабором по фронту секции.</span>
                             </li>
                           </ul>
                         </li>
                       </ul>
                     </li>
                     <li class="tc-tree__item">
-                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-ejector" data-type="ejector" aria-haspopup="dialog" aria-describedby="tc-tip-ejector"><span class="tc-type__text">Эжекционные</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                      <span class="tc-tip" role="tooltip" id="tc-tip-ejector" hidden>Когда воздух можно увлекать напорными струями воды. При выборе проверяют доступный напор насоса и требуемое охлаждение.</span>
+                      <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-ejector" data-type="ejector" aria-haspopup="dialog" aria-describedby="tc-tip-ejector"><span class="tc-type__text">Эжекционные</span></button>
+                      <span class="tc-tip" role="tooltip" id="tc-tip-ejector" hidden>Когда для подсоса воздуха можно использовать напор оборотной воды.</span>
                     </li>
                   </ul>
                 </li>
               </ul>
             </li>
             <li class="tc-tree__item tc-tree__item--main">
-              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-dry" data-type="dry" id="vetka-dry" aria-haspopup="dialog" aria-describedby="tc-tip-dry"><span class="tc-type__text">Сухие<small>Радиаторные</small></span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-              <span class="tc-tip" role="tooltip" id="tc-tip-dry" hidden>Для площадок с ограниченной подпиткой, если летом допустима температура теплоносителя выше температуры наружного воздуха.</span>
+              <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-dry" data-type="dry" id="vetka-dry" aria-haspopup="dialog" aria-describedby="tc-tip-dry"><span class="tc-type__text">Сухие</span></button>
+              <span class="tc-tip" role="tooltip" id="tc-tip-dry" hidden>Когда подпитка ограничена и допустимая температура жидкости летом выше температуры воздуха.</span>
               <ul class="tc-tree__children">
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-drycooler" data-type="drycooler" aria-haspopup="dialog" aria-describedby="tc-tip-drycooler"><span class="tc-type__text">Драйкулеры</span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-drycooler" hidden>Для замкнутых контуров воды или гликоля, в том числе для фрикулинга, когда наружный воздух достаточно холодный.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-drycooler" data-type="drycooler" aria-haspopup="dialog" aria-describedby="tc-tip-drycooler"><span class="tc-type__text">Драйкулеры</span></button>
+                  <span class="tc-tip" role="tooltip" id="tc-tip-drycooler" hidden>Для замкнутого контура воды или гликоля, в том числе для охлаждения наружным воздухом в холодный сезон.</span>
                 </li>
                 <li class="tc-tree__item">
-                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-avo" data-type="avo" aria-haspopup="dialog" aria-describedby="tc-tip-avo"><span class="tc-type__text">АВО<small>Аппараты воздушного охлаждения</small></span><span class="tc-type__action"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-                  <span class="tc-tip" role="tooltip" id="tc-tip-avo" hidden>Для технологических газов, жидкостей и конденсации паров на компрессорных станциях, химических и нефтеперерабатывающих предприятиях.</span>
+                  <button class="tc-type" type="button" command="show-modal" commandfor="tower-profile-avo" data-type="avo" aria-haspopup="dialog" aria-describedby="tc-tip-avo"><span class="tc-type__text">АВО</span></button>
+                  <span class="tc-tip" role="tooltip" id="tc-tip-avo" hidden>Аппараты воздушного охлаждения для технологических газов, паров и жидкостей.</span>
                 </li>
               </ul>
             </li>
@@ -245,8 +249,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>Для охлаждения оборотной воды, в том числе когда летом нужна температура воды ниже температуры наружного воздуха по сухому термометру.</dd></div>
-          <div><dt>Особенности</dt><dd>Часть воды испаряется и отводит тепло. Для подбора нужна температура воздуха по мокрому термометру. Водный баланс учитывает подпитку и продувку.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для оборотного охлаждения на заводах и электростанциях, когда нужна холодная вода летом и на площадке есть резерв подпитки.</dd></div>
+          <div><dt>Особенности</dt><dd>Часть воды испаряется и забирает тепло у оставшегося потока. Для подбора задайте температуру наружного воздуха по мокрому термометру. Отдельно посчитайте расход воды на испарение и продувку.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -267,8 +271,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>Когда нужно сохранить технологический теплоноситель чистым или в контуре циркулирует раствор гликоля.</dd></div>
-          <div><dt>Особенности</dt><dd>Теплоноситель течёт внутри труб. Снаружи трубы омывает вода отдельного контура орошения. Подпитку и водоподготовку предусматривают для этого наружного контура.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для чистых контуров технологического оборудования, в том числе с водным раствором гликоля. Рабочую жидкость можно направить из оборудования прямо в змеевик градирни.</dd></div>
+          <div><dt>Особенности</dt><dd>Воздух и вода орошения охлаждают змеевик снаружи. Рабочая жидкость остаётся внутри труб. Водоподготовка и подпитка нужны контуру орошения. Для гликоля укажите его концентрацию при подборе.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -289,8 +293,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>В системах оборотного водоснабжения, где оборотной воде разрешён контакт с воздухом. Чувствительное оборудование можно подключить через промежуточный теплообменник.</dd></div>
-          <div><dt>Особенности</dt><dd>Охлаждаемая вода контактирует с наружным воздухом и собирается в поддоне или бассейне. Качество воды поддерживают фильтрацией, водоподготовкой и продувкой.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Когда один оборотный контур обслуживает теплообменники или другое оборудование, допускающее такую воду. Чувствительного потребителя можно отделить пластинчатым теплообменником.</dd></div>
+          <div><dt>Особенности</dt><dd>Тёплая вода соприкасается с воздухом, затем собирается в бассейне и возвращается к потребителю. В контур попадает пыль, при испарении растёт концентрация солей. Учитывайте фильтрацию и продувку.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -311,8 +315,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>В промышленных системах оборотного водоснабжения. Для небольшого контура подойдёт заводской модуль, для большого расхода — несколько секций на общем бассейне.</dd></div>
-          <div><dt>Особенности</dt><dd>Форсунки распределяют воду по оросителю. Насадка увеличивает площадь контакта воды с воздухом. Её подбирают с учётом загрязнений в воде и обслуживания.</dd></div>
+          <div><dt>Когда применяют</dt><dd>В системах оборотного водоснабжения, где вода может распределяться по насадке. Такой принцип применяют и в небольших модулях, и в многосекционных сооружениях.</dd></div>
+          <div><dt>Особенности</dt><dd>Форсунки смачивают ороситель. Вода стекает по нему плёнкой или дробится на капли. Для воды со взвесями проверьте проходы насадки и возможность промывки секции.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -333,8 +337,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>При круглогодичной работе, когда летом нужно испарительное охлаждение, а в холодный сезон выгодно уменьшить расход воды.</dd></div>
-          <div><dt>Особенности</dt><dd>Если сухая секция отводит всю нагрузку, насос орошения можно отключить. При потеплении или росте нагрузки орошение включают снова. Такой режим встречается в открытых и закрытых установках. На иллюстрации показано исполнение со змеевиком.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Когда летом нужна производительность испарительной градирни, а зимой часть сезона можно отработать без орошения.</dd></div>
+          <div><dt>Особенности</dt><dd>В холодную погоду тепло отводит сухой теплообменник. Насос орошения отключают, пока сухая секция держит температуру подачи. Точку переключения рассчитывают для нагрузки объекта и температуры воздуха.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -355,8 +359,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>Когда нужен регулируемый расход воздуха. Для открытой площадки часто выбирают осевые вентиляторы. Для воздуховодов и при повышенном сопротивлении проверяют центробежные.</dd></div>
-          <div><dt>Особенности</dt><dd>Вентилятор нагнетает воздух на входе или вытягивает на выходе. При подборе проверяют рабочую точку вентилятора, электрическую мощность и шум.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для производственных линий с меняющейся нагрузкой. Частотное регулирование вентилятора помогает поддерживать температуру подачи.</dd></div>
+          <div><dt>Особенности</dt><dd>Воздух нагнетает или вытягивает вентилятор. При свободном выбросе часто используют осевую машину. Если предусмотрены воздуховоды или шумоглушитель, проверьте рабочую точку и необходимый напор.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -377,8 +381,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>На электростанциях и крупных производствах с большим расходом оборотной воды и длительной работой.</dd></div>
-          <div><dt>Особенности</dt><dd>Воздух движется за счёт разницы плотностей наружного воздуха и тёплого влажного воздуха в башне. Теплообменная часть находится у её основания.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для крупных объектов энергетики и промышленности, где через систему охлаждения постоянно проходит большой поток оборотной воды.</dd></div>
+          <div><dt>Особенности</dt><dd>Тёплый влажный воздух поднимается по вытяжной башне и втягивает наружный воздух через нижние окна. Такая тяга обходится без привода вентилятора. В компоновке учитывают размеры башни и бассейна.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -399,8 +403,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>При замене оборудования или строительстве новой системы, если готовую секцию можно доставить и поднять на место. Заводская сборка сокращает объём монтажа на объекте.</dd></div>
-          <div><dt>Особенности</dt><dd>Основные узлы собирают на заводе. На площадке устанавливают модули, стыкуют секции и подключают трубы и электрику.</dd></div>
+          <div><dt>Когда применяют</dt><dd>При замене градирни во время короткой остановки или поэтапном вводе мощностей. Потребный расход можно распределить между несколькими модулями.</dd></div>
+          <div><dt>Особенности</dt><dd>Корпус и внутренние узлы собирают на заводе. До заказа проверьте транспортные габариты секции, массу подъёма и место для крана. На площадке останутся стыковка и подключение.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -421,8 +425,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>При больших расходах, строительстве нескольких секций на общем бассейне или компоновке под существующие сооружения.</dd></div>
-          <div><dt>Особенности</dt><dd>Каркас, ограждения и внутренние узлы монтируют на площадке. В проекте увязывают фундаменты, бассейн, секционирование и доступ для обслуживания.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Когда размеры заводского блока ограничивают доставку или секции нужно разместить над конкретным бассейном. Подходит и для реконструкции оборотного цикла.</dd></div>
+          <div><dt>Особенности</dt><dd>Каркас, ограждение и внутреннее оборудование собирают на объекте. Шаг секций и доступ к форсункам можно увязать с площадкой. В графике работ учтите подготовку основания и монтаж каркаса.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -443,8 +447,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>В заводских и строительных секциях с нижним забором воздуха и вертикальным проходом через ороситель.</dd></div>
-          <div><dt>Особенности</dt><dd>Вода движется сверху вниз, воздух поднимается навстречу. Система водораспределения расположена над оросителем.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Когда на площадке удобно подвести воздух к нижним окнам секции, а выброс вывести вверх. Эту схему применяют в модульных и строительных градирнях.</dd></div>
+          <div><dt>Особенности</dt><dd>Вода стекает вниз. Воздух поднимается через насадку навстречу воде. Проверьте свободный приток к окнам и равномерность орошения по площади секции.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -465,8 +469,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>В секциях с боковым забором воздуха, в том числе при гравитационном распределении воды из верхних лотков.</dd></div>
-          <div><dt>Особенности</dt><dd>Вода стекает вертикально, а воздух пересекает ороситель горизонтально. Для такой схемы важно оставить свободный подход воздуха с боков.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Когда вдоль боковой поверхности градирни можно оставить свободный приток воздуха и доступ для обслуживания водораспределения.</dd></div>
+          <div><dt>Особенности</dt><dd>Вода движется вниз, воздух пересекает насадку сбоку. В исполнениях с верхним лотком вода распределяется самотёком. Соседнее здание или экран может перекрыть часть воздухозабора.</dd></div>
         </dl>
       </div>
     </dialog>
@@ -477,53 +481,43 @@
           <form method="dialog"><button class="tc-close" type="submit" aria-label="Закрыть карточку" autofocus><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
         </header>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>В открытых контурах, в том числе при реконструкции, когда эжекционное охлаждение подходит по температуре воды, доступному напору и компоновке.</dd></div>
-          <div><dt>Особенности</dt><dd>Струи из форсунок увлекают воздух. Вода охлаждается при контакте с воздухом в эжекционных каналах. На распыление и подачу воздуха расходуется напор насоса.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для открытого контура, если насос может обеспечить рабочий напор на соплах во всём диапазоне расходов.</dd></div>
+          <div><dt>Особенности</dt><dd>Струя воды из сопла увлекает воздух в эжекционный канал. Охлаждение идёт при контакте капель с воздухом. При сравнении вариантов включите в расчёт мощность насоса, капельный унос и зимний режим.</dd></div>
         </dl>
       </div>
     </dialog>
-    <dialog class="tc-profile" id="tower-profile-dry" aria-labelledby="tc-title-dry">
+    <dialog class="tc-profile tc-profile--model" id="tower-profile-dry" aria-labelledby="tc-title-dry">
       <div class="tc-profile__sheet">
         <header class="tc-profile__head">
           <div><p class="tc-path">Способ охлаждения</p><h3 id="tc-title-dry">Сухие градирни</h3></div>
           <form method="dialog"><button class="tc-close" type="submit" aria-label="Закрыть карточку" autofocus><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
         </header>
-        <div class="tc-profile__media">
-            <figure class="tc-figure">
-              <figcaption><span>Вид оборудования</span> Пример сухого охладителя с V-образными теплообменниками</figcaption>
-              <a href="/assets/img/tower-types/studio-drycooler.webp" target="_blank" rel="noopener" aria-label="Открыть крупнее — Пример сухого охладителя с V-образными теплообменниками"><img src="/assets/img/tower-types/studio-drycooler.webp" alt="Пример сухого охладителя с V-образными теплообменниками" loading="lazy" decoding="async" width="980" height="560"></a>
-            </figure>
-            <figure class="tc-figure">
-              <figcaption><span>Схема</span> Оребрённые теплообменники и воздушное охлаждение</figcaption>
-              <a href="/assets/img/tower-types/drycooler.webp?v=20261206-clean" target="_blank" rel="noopener" aria-label="Открыть крупнее — Оребрённые теплообменники и воздушное охлаждение"><img src="/assets/img/tower-types/drycooler.webp?v=20261206-clean" alt="Оребрённые теплообменники и воздушное охлаждение" loading="lazy" decoding="async" width="800" height="450"></a>
-            </figure>
-        </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>При ограниченной подпитке и там, где допустима температура теплоносителя выше расчётной температуры наружного воздуха.</dd></div>
-          <div><dt>Особенности</dt><dd>Воздух обдувает оребрённые трубы. Для воды и гликоля обычно выбирают драйкулер. Для технологических жидкостей, газов или паров используют соответствующие промышленные АВО.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для площадок с дефицитом подпиточной воды. Сначала сопоставьте требуемую температуру жидкости с расчётной летней температурой наружного воздуха.</dd></div>
+          <div><dt>Особенности</dt><dd>Воздух отводит тепло через стенку оребрённой трубы. В сухом режиме вода на охлаждение не расходуется. Для водяных и гликолевых систем применяют драйкулеры, для технологических сред подбирают АВО.</dd></div>
         </dl>
+        <figure class="tc-model">
+          <figcaption><strong>Промхолод V6</strong><a href="/assets/models/promholod-v6-drycooler.html" target="_blank" rel="noopener">Открыть 3D-модель отдельно <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="tc-model__stage"><a class="tc-model__poster" href="/assets/models/promholod-v6-drycooler.html" target="_blank" rel="noopener" aria-label="Открыть 3D-модель драйкулера Промхолод V6"><img src="/assets/img/tower-types/promholod-v6.webp" width="750" height="518" loading="lazy" decoding="async" alt="V-образный драйкулер Промхолод V6 с шестью осевыми вентиляторами"></a></div>
+          <div class="tc-model__foot"><span>Вращайте модель или выберите режим «Разрез» или «Потоки».</span><a href="/assets/img/tower-types/promholod-v6-views.jpg" target="_blank" rel="noopener">Сборка и поперечный разрез <span aria-hidden="true">↗</span></a></div>
+        </figure>
       </div>
     </dialog>
-    <dialog class="tc-profile" id="tower-profile-drycooler" aria-labelledby="tc-title-drycooler">
+    <dialog class="tc-profile tc-profile--model" id="tower-profile-drycooler" aria-labelledby="tc-title-drycooler">
       <div class="tc-profile__sheet">
         <header class="tc-profile__head">
           <div><p class="tc-path">Сухие градирни</p><h3 id="tc-title-drycooler">Драйкулеры</h3></div>
           <form method="dialog"><button class="tc-close" type="submit" aria-label="Закрыть карточку" autofocus><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
         </header>
-        <div class="tc-profile__media">
-            <figure class="tc-figure">
-              <figcaption><span>Вид оборудования</span> V-образный драйкулер с тремя осевыми вентиляторами</figcaption>
-              <a href="/assets/img/tower-types/studio-drycooler.webp" target="_blank" rel="noopener" aria-label="Открыть крупнее — V-образный драйкулер с тремя осевыми вентиляторами"><img src="/assets/img/tower-types/studio-drycooler.webp" alt="V-образный драйкулер с тремя осевыми вентиляторами" loading="lazy" decoding="async" width="980" height="560"></a>
-            </figure>
-            <figure class="tc-figure">
-              <figcaption><span>Схема</span> V-образные секции и верхняя группа вентиляторов</figcaption>
-              <a href="/assets/img/tower-types/drycooler.webp?v=20261206-clean" target="_blank" rel="noopener" aria-label="Открыть крупнее — V-образные секции и верхняя группа вентиляторов"><img src="/assets/img/tower-types/drycooler.webp?v=20261206-clean" alt="V-образные секции и верхняя группа вентиляторов" loading="lazy" decoding="async" width="800" height="450"></a>
-            </figure>
-        </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>Для замкнутых водяных и водно-гликолевых контуров, фрикулинга и отвода тепла от оборудования.</dd></div>
-          <div><dt>Особенности</dt><dd>Жидкость циркулирует в оребрённом теплообменнике, который обдувают вентиляторы. Выходную температуру проверяют при расчётной температуре воздуха по сухому термометру.</dd></div>
+          <div><dt>Когда применяют</dt><dd>Для отвода тепла от оборудования или сезонного фрикулинга. Драйкулер подходит, когда наружный воздух достаточно холоден для заданной температуры подачи.</dd></div>
+          <div><dt>Особенности</dt><dd>В модели «Промхолод V6» коллекторы распределяют жидкость между двумя наклонными батареями. Шесть верхних вентиляторов протягивают воздух через оребрение. Для подбора задайте расход, температуру воздуха и концентрацию гликоля.</dd></div>
         </dl>
+        <figure class="tc-model">
+          <figcaption><strong>Промхолод V6</strong><a href="/assets/models/promholod-v6-drycooler.html" target="_blank" rel="noopener">Открыть 3D-модель отдельно <span aria-hidden="true">↗</span></a></figcaption>
+          <div class="tc-model__stage"><a class="tc-model__poster" href="/assets/models/promholod-v6-drycooler.html" target="_blank" rel="noopener" aria-label="Открыть 3D-модель драйкулера Промхолод V6"><img src="/assets/img/tower-types/promholod-v6.webp" width="750" height="518" loading="lazy" decoding="async" alt="V-образный драйкулер Промхолод V6 с шестью осевыми вентиляторами"></a></div>
+          <div class="tc-model__foot"><span>Вращайте модель или выберите режим «Разрез» или «Потоки».</span><a href="/assets/img/tower-types/promholod-v6-views.jpg" target="_blank" rel="noopener">Сборка и поперечный разрез <span aria-hidden="true">↗</span></a></div>
+        </figure>
       </div>
     </dialog>
     <dialog class="tc-profile" id="tower-profile-avo" aria-labelledby="tc-title-avo">
@@ -543,8 +537,8 @@
             </figure>
         </div>
         <dl class="tc-profile__facts">
-          <div><dt>Когда применяют</dt><dd>На компрессорных станциях, в химии и нефтепереработке для охлаждения газов и жидкостей или конденсации паров.</dd></div>
-          <div><dt>Особенности</dt><dd>Среду подают в трубный пучок через коллекторы. Воздух омывает оребрение снаружи. Материалы, проходы и расчётное давление выбирают под технологическую среду.</dd></div>
+          <div><dt>Когда применяют</dt><dd>На компрессорных станциях, химических и нефтеперерабатывающих установках для охлаждения потока или конденсации паров.</dd></div>
+          <div><dt>Особенности</dt><dd>Технологическая среда идёт внутри трубного пучка, вентиляторы подают воздух на наружное оребрение. Для выбора аппарата нужны состав среды, рабочее давление и допустимая потеря давления.</dd></div>
         </dl>
       </div>
     </dialog>

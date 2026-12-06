@@ -21,7 +21,7 @@
   function select(button) {
     if (button === selected) return;
     const dialog = document.getElementById(button.getAttribute('commandfor'));
-    const image = dialog.querySelector('.tc-figure img');
+    const image = dialog.querySelector('.tc-model__poster img, .tc-figure img');
     delete selected.dataset.active;
     selected = button;
     selected.dataset.active = '';
@@ -153,6 +153,19 @@
   observer.observe(tree);
   observer.observe(tree.querySelector('.tc-tree__canvas'));
   updatePan();
+  function loadModel(dialog) {
+    const stage = dialog.querySelector('.tc-model__stage');
+    if (!stage || stage.querySelector('iframe')) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Промхолод V6 — интерактивная 3D-модель драйкулера';
+    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    frame.setAttribute('allow', 'fullscreen *');
+    frame.allowFullscreen = true;
+    frame.src = stage.querySelector('.tc-model__poster').href;
+    stage.append(frame);
+    stage.querySelector('.tc-model__poster').hidden = true;
+  }
+
   section.addEventListener('click', event => {
     const button = event.target.closest('button[commandfor]');
     if (!button) return;
@@ -161,9 +174,17 @@
     hideTip();
     const dialog = document.getElementById(button.getAttribute('commandfor'));
     if (!dialog.open) dialog.showModal();
+    loadModel(dialog);
   });
 
   for (const dialog of section.querySelectorAll('.tc-profile')) {
+    if (dialog.querySelector('.tc-model')) {
+      dialog.addEventListener('close', () => {
+        if (dialog.open) return;
+        dialog.querySelector('.tc-model__stage iframe')?.remove();
+        dialog.querySelector('.tc-model__poster').hidden = false;
+      });
+    }
     let startedOutside = false;
     function outside(event) {
       if (event.target !== dialog) return false;
