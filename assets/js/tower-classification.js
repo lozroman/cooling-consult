@@ -1,34 +1,28 @@
 (() => {
   'use strict';
 
-  const classification = document.querySelector('[data-tower-classification]');
-  if (!classification) return;
+  const tree = document.querySelector('.tower-tree');
+  if (!tree) return;
 
-  const types = [...classification.querySelectorAll('.tower-type')];
-  const preview = classification.querySelector('.tower-classification__preview');
-  const wide = window.matchMedia('(min-width: 1050px)');
-  let displayed;
+  const scrollHint = document.querySelector('.tower-tree__scroll-hint');
+  const observer = new ResizeObserver(() => {
+    scrollHint.hidden = tree.scrollWidth <= tree.clientWidth;
+  });
+  observer.observe(tree);
+  observer.observe(tree.firstElementChild);
 
-  function showPreview() {
-    if (!wide.matches) return;
+  tree.addEventListener('click', (event) => {
+    const label = event.target.closest('.tower-tree__branch > summary');
+    if (!label) return;
 
-    const selected = types.find((type) =>
-      type.open && !type.closest('.tower-classification__criterion:not([open])')
-    ) || types[0];
-    if (displayed === selected) return;
-
-    preview.replaceChildren(selected.querySelector('.tower-profile').cloneNode(true));
-    displayed = selected;
-  }
-
-  function setLayout() {
-    classification.classList.toggle('has-side-panel', wide.matches);
-    preview.hidden = !wide.matches;
-    showPreview();
-  }
-
-  if (wide.matches) types[0].open = true;
-  classification.addEventListener('toggle', showPreview, true);
-  wide.addEventListener('change', setLayout);
-  setLayout();
+    requestAnimationFrame(() => {
+      const viewport = tree.getBoundingClientRect();
+      const node = label.getBoundingClientRect();
+      if (node.left < viewport.left) {
+        tree.scrollLeft -= viewport.left - node.left + 12;
+      } else if (node.right > viewport.right) {
+        tree.scrollLeft += node.right - viewport.right + 12;
+      }
+    });
+  });
 })();
