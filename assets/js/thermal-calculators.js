@@ -1,3 +1,4 @@
+import { showChillerCalculator } from './chiller-calculators.js?v=20261206-chillery';
 import { calculators as thermalCalculators } from './thermal-models.js?v=20261201-wet-bulb';
 import { plantCalculators } from './plant-calculators.js?v=20261201-wet-bulb';
 
@@ -197,6 +198,7 @@ function setupLossRows(article) {
 }
 
 function recalculate(article) {
+  if (article.hasAttribute('data-chiller')) return showChillerCalculator(article);
   const form = article.querySelector('form');
   const area = article.querySelector('.tc-result');
   updateMediumFields(article, form);
@@ -317,7 +319,10 @@ app.addEventListener('submit', event => {
 const wetBulbArticle = articles.get('mokryy-termometr');
 const updateWetBulb = setupWetBulb(wetBulbArticle, () => recalculate(wetBulbArticle));
 setupLossRows(articles.get('poteri-davleniya'));
-for (const article of articles.values()) article.querySelector('fieldset').disabled = false;
+for (const article of articles.values()) {
+  const fieldset = article.querySelector('fieldset');
+  if (fieldset) fieldset.disabled = false;
+}
 app.classList.add('tc-ready');
 const entry = location.hash.slice(1);
 activate(articles.has(entry) ? entry : defaultId);

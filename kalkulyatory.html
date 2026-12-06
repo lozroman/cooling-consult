@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Калькуляторы для градирен, воды и теплоэнергетики | Cooling Consult</title>
-<meta name="description" content="22 инженерных калькулятора для градирен, чиллеров и насосов. Рассчитайте токи двигателя, часы фрикулинга, объём баков, подпитку, изоляцию и окупаемость.">
+<meta name="description" content="29 инженерных калькуляторов для градирен, чиллеров и насосов. Рассчитайте заправку хладагента, мощность и потребление чиллера, стоимость эксплуатации и окупаемость градирни.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.cooling-consalt.ru/kalkulyatory.html">
 <meta property="og:title" content="Калькуляторы для градирен, воды и теплоэнергетики | Cooling Consult">
-<meta property="og:description" content="22 инженерных калькулятора для градирен, чиллеров и насосов. Рассчитайте токи двигателя, часы фрикулинга, объём баков, подпитку, изоляцию и окупаемость.">
+<meta property="og:description" content="29 инженерных калькуляторов для градирен, чиллеров и насосов. Рассчитайте заправку хладагента, мощность и потребление чиллера, стоимость эксплуатации и окупаемость градирни.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.cooling-consalt.ru/kalkulyatory.html">
 <meta property="og:image" content="https://www.cooling-consalt.ru/assets/img/cooling-consult-cover-20261116.jpg">
@@ -27,7 +27,8 @@
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 <link rel="stylesheet" href="/assets/css/thermal-calculators.css?v=20261201-water-balance">
 <link rel="stylesheet" href="/assets/css/wet-bulb.css?v=20261201">
-<script type="module" src="/assets/js/thermal-calculators.js?v=20261201-water-balance"></script>
+<link rel="stylesheet" href="/assets/css/chiller-calculators.css?v=20261206-chillery">
+<script type="module" src="/assets/js/thermal-calculators.js?v=20261206-chillery"></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -103,7 +104,7 @@
 <section class="page-hero eng-hero tc-hero gridbg sec" aria-labelledby="h1"><div class="wrap"><div class="page-hero__main">
 <nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/inzhenernyy-tsentr.html">Инженерный центр</a></li><li><a href="/inzhenernyy-tsentr.html#raschety">Расчёты онлайн</a></li><li><span aria-current="page">Калькуляторы</span></li></ol></nav>
 <h1 id="h1">Инженерные калькуляторы</h1>
-<p class="lead">Тепловая мощность, водный баланс градирни, фрикулинг, насосы, токи электродвигателей и экономика охлаждения.</p>
+<p class="lead">Тепловая мощность, водный баланс градирни, заправка и энергопотребление чиллеров, фрикулинг, насосы и экономика охлаждения.</p>
 </div></div></section>
 <div class="tc-app">
 <div class="wrap tc-layout">
@@ -122,6 +123,13 @@
 <li><a href="#pereliv-baka-gradirni">Перелив бака при остановке градирни</a></li>
 </ul></details>
 <details name="tc-group"><summary>Чиллеры и фрикулинг</summary><ul>
+<li><a href="#zapravka-monobloka">Заправка фреона в моноблоке</a></li>
+<li><a href="#zapravka-s-trassoy">Заправка чиллера с выносным конденсатором</a></li>
+<li><a href="#moshchnost-chillera-po-temperature-vozduha">Мощность чиллера по температуре воздуха</a></li>
+<li><a href="#potreblenie-elektroenergii-kompressora">Потребление электроэнергии компрессора</a></li>
+<li><a href="#temperatura-vody-na-vhode-v-kondensator">Эффективность по температуре охлаждающей воды на входе в конденсатор</a></li>
+<li><a href="#sravnenie-chillerov">Сравнение трёх чиллеров</a></li>
+<li><a href="#okupaemost-chillera-s-gradirney">Когда окупится чиллер с градирней</a></li>
 <li><a href="#chiller-i-kondensator">Чиллер и нагрузка на конденсатор</a></li>
 <li><a href="#bufer-chillera">Буферный бак чиллера</a></li>
 <li><a href="#chasy-frikulinga">Часы фрикулинга по городу</a></li>
@@ -144,7 +152,7 @@
 <div class="tc-picker"><label for="tc-picker">Выберите калькулятор</label><span><select id="tc-picker">
 <optgroup label="Тепло и вода"><option value="teplovaya-moshchnost">Тепловая мощность</option><option value="rashod-teplonositelya">Расход теплоносителя</option><option value="vremya-nagreva">Время нагрева или охлаждения</option><option value="smeshenie-vody">Смешение потоков воды</option><option value="rasshiritelnyy-bak">Расширительный бак закрытого контура</option><option value="doliv-glikolya">Сколько гликоля слить и долить</option></optgroup>
 <optgroup label="Градирни"><option value="mokryy-termometr">Температура мокрого термометра</option><option value="podpitka-gradirni">Испарение, продувка и подпитка</option><option value="pereliv-baka-gradirni">Перелив бака при остановке градирни</option></optgroup>
-<optgroup label="Чиллеры и фрикулинг"><option value="chiller-i-kondensator">Чиллер и нагрузка на конденсатор</option><option value="bufer-chillera">Буферный бак чиллера</option><option value="chasy-frikulinga">Часы фрикулинга по городу</option></optgroup>
+<optgroup label="Чиллеры и фрикулинг"><option value="zapravka-monobloka">Заправка фреона в моноблоке</option><option value="zapravka-s-trassoy">Заправка чиллера с выносным конденсатором</option><option value="moshchnost-chillera-po-temperature-vozduha">Мощность чиллера по температуре воздуха</option><option value="potreblenie-elektroenergii-kompressora">Потребление электроэнергии компрессора</option><option value="temperatura-vody-na-vhode-v-kondensator">Эффективность по температуре охлаждающей воды на входе в конденсатор</option><option value="sravnenie-chillerov">Сравнение трёх чиллеров</option><option value="okupaemost-chillera-s-gradirney">Когда окупится чиллер с градирней</option><option value="chiller-i-kondensator">Чиллер и нагрузка на конденсатор</option><option value="bufer-chillera">Буферный бак чиллера</option><option value="chasy-frikulinga">Часы фрикулинга по городу</option></optgroup>
 <optgroup label="Трубы и насосы"><option value="diametr-truby">Внутренний диаметр трубы</option><option value="skorost-v-trube">Скорость воды в трубе</option><option value="poteri-davleniya">Потери давления в трубопроводе</option><option value="napor-i-moshchnost-nasosa">Напор и мощность насоса</option><option value="kavitatsionnyy-zapas-npsh">Кавитационный запас насоса (NPSH)</option><option value="izolyatsiya-ot-kondensata">Изоляция трубы от конденсата</option></optgroup>
 <optgroup label="Энергия и затраты"><option value="toki-elektrodvigatelya">Токи электродвигателя</option><option value="zatraty-na-resursy">Затраты на воду и электроэнергию</option><option value="perevod-moshchnosti">Перевод единиц мощности</option><option value="okupaemost-gradirni">Окупаемость перехода с прямотока на градирню</option></optgroup>
 </select></span></div>
@@ -751,6 +759,41 @@
 <p class="tc-expression">H = Δz + (Δpпот + Δpёмк) / (ρ · g)     Pэл = ρ · g · (G / 3600) · H / (1000 · η)</p><p>В формуле давления выражены в Па, η — общий КПД в долях единицы. Включите потери по трубам, арматуре и оборудованию расчётного пути. Для открытых ёмкостей Δz — разность отметок свободных поверхностей. Изменение скоростного напора на границах принято равным нулю.</p>
 <p><a href="https://www.pumps.org/wp-content/uploads/2025/02/PSC-Exam-Formula-Reference-Sheet.pdf">Формулы мощности насосов Hydraulic Institute</a></p></details>
 <nav class="tc-related" aria-label="Связанные расчёты"><span>Связанные расчёты</span><a href="#poteri-davleniya">Потери давления в трубопроводе</a><a href="#zatraty-na-resursy">Затраты на воду и электроэнергию</a><a href="#kavitatsionnyy-zapas-npsh">Кавитационный запас насоса (NPSH)</a></nav>
+</article>
+<article class="tc-tool" id="zapravka-monobloka" aria-labelledby="zapravka-monobloka-title" data-chiller="mono">
+<h2 id="zapravka-monobloka-title" tabindex="-1">Заправка фреона в моноблоке</h2>
+<p class="tc-tool-intro">Введите холодопроизводительность и выберите похожую машину с известной заправкой. Расчёт покажет ориентировочную массу хладагента для всего чиллера.</p>
+<noscript><p class="tc-noscript">У Carrier 30RB100S при 100,9 кВт паспортная заправка составляет 20 кг R410A.</p></noscript>
+</article>
+<article class="tc-tool" id="zapravka-s-trassoy" aria-labelledby="zapravka-s-trassoy-title" data-chiller="remote">
+<h2 id="zapravka-s-trassoy-title" tabindex="-1">Заправка чиллера с выносным конденсатором</h2>
+<p class="tc-tool-intro">Оцените массу хладагента в машине, выносном конденсаторе и соединительных трубопроводах.</p>
+<noscript><p class="tc-noscript">Для Daikin EWLQ025 с жидкостной линией 20 м и конденсатором объёмом 10 л ориентировочная заправка составляет 7,7 кг R410A.</p></noscript>
+</article>
+<article class="tc-tool" id="moshchnost-chillera-po-temperature-vozduha" aria-labelledby="moshchnost-chillera-po-temperature-vozduha-title" data-chiller="air">
+<h2 id="moshchnost-chillera-po-temperature-vozduha-title" tabindex="-1">Мощность чиллера по температуре воздуха</h2>
+<p class="tc-tool-intro">Рассчитайте холодопроизводительность при изменении температуры воздуха на входе в конденсатор. Можно менять номинальную температуру воздуха. Температура охлаждённой воды в обоих режимах одинакова.</p>
+<noscript><p class="tc-noscript">При воде 7 °C на выходе испарителя у Carrier 30RB100S рост температуры воздуха с 35 до 40 °C снижает холодопроизводительность со 100,9 до 93,4 кВт.</p></noscript>
+</article>
+<article class="tc-tool" id="potreblenie-elektroenergii-kompressora" aria-labelledby="potreblenie-elektroenergii-kompressora-title" data-chiller="compressor">
+<h2 id="potreblenie-elektroenergii-kompressora-title" tabindex="-1">Потребление электроэнергии компрессора</h2>
+<p class="tc-tool-intro">Укажите температуру наружного воздуха, режим испарителя и часы работы. Калькулятор покажет потребляемую мощность компрессора в кВт и расход электроэнергии за выбранное время в кВт·ч.</p>
+<noscript><p class="tc-noscript">При кипении 0 °C и конденсации 45 °C компрессор Hanbell RC2-100 на R134a потребляет 15,6 кВт. За 24 часа работы расход составит 374,4 кВт·ч.</p></noscript>
+</article>
+<article class="tc-tool" id="temperatura-vody-na-vhode-v-kondensator" aria-labelledby="temperatura-vody-na-vhode-v-kondensator-title" data-chiller="water">
+<h2 id="temperatura-vody-na-vhode-v-kondensator-title" tabindex="-1">Эффективность по температуре охлаждающей воды на входе в конденсатор</h2>
+<p class="tc-tool-intro">Задайте температуру охлаждающей воды, которая поступает из градирни в конденсатор. Сравните холодильный коэффициент COP, потребляемую мощность и расход электроэнергии чиллера за сутки.</p>
+<noscript><p class="tc-noscript">У Trane RTWS 85 при воде 7 °C на выходе испарителя повышение температуры воды на входе в конденсатор с 25 до 35 °C снижает COP полной нагрузки с 6,17 до 4,51.</p></noscript>
+</article>
+<article class="tc-tool" id="sravnenie-chillerov" aria-labelledby="sravnenie-chillerov-title" data-chiller="compare">
+<h2 id="sravnenie-chillerov-title" tabindex="-1">Сравнение трёх чиллеров</h2>
+<p class="tc-tool-intro">Моноблок, выносной воздушный конденсатор и водоохлаждаемый чиллер с градирней работают на одну нагрузку. Сравните годовые расходы и полную стоимость за выбранный срок.</p>
+<noscript><p class="tc-noscript">Годовые расходы складываются из электроэнергии, обслуживания и воды, испарившейся в градирне. Затраты за выбранный срок включают также первоначальные вложения.</p></noscript>
+</article>
+<article class="tc-tool" id="okupaemost-chillera-s-gradirney" aria-labelledby="okupaemost-chillera-s-gradirney-title" data-chiller="payback">
+<h2 id="okupaemost-chillera-s-gradirney-title" tabindex="-1">Когда окупится чиллер с градирней</h2>
+<p class="tc-tool-intro">Сопоставьте стоимость двух построенных систем и ежегодные расходы. Параметры общие с расчётом «Сравнение трёх чиллеров».</p>
+<noscript><p class="tc-noscript">Дополнительные вложения в систему с градирней делятся на экономию за год при одинаковой нагрузке по холоду.</p></noscript>
 </article>
 <article class="tc-tool" id="chiller-i-kondensator" aria-labelledby="chiller-i-kondensator-title">
 <h2 id="chiller-i-kondensator-title" tabindex="-1">Чиллер и нагрузка на конденсатор</h2>
