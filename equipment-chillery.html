@@ -27,7 +27,7 @@
 
 
 
-<link rel="stylesheet" href="assets/css/equipment-model.css?v=20261116b">
+<link rel="stylesheet" href="assets/css/equipment-model.css?v=20261209">
 <link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
 <script defer src="/assets/js/engineering.js?v=20261126"></script>
 </head>
@@ -114,21 +114,24 @@
         <a class="btn btn--outline" href="equipment.html">Всё оборудование <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="equipment-model" data-equipment-model="chiller" aria-label="Просмотр 3D-модели оборудования">
+    <div class="equipment-model" id="model-chiller">
       <div class="equipment-model__stage">
-        <img class="equipment-model__poster" src="assets/img/equipment/chiller.webp" width="1600" height="1200" alt="Чиллер с воздушным охлаждением и модулем фрикулинга">
+        <img class="equipment-model__poster" src="/assets/img/equipment/chiller.webp?v=20261209" width="1250" height="773" alt="Моноблочный чиллер с воздушным охлаждением и восемью вентиляторами">
       </div>
-      <button class="btn btn--outline equipment-model__start" type="button" data-model-start hidden>Вращать 3D-модель <span aria-hidden="true">↗</span></button>
-      <div class="equipment-model__toolbar" aria-label="Управление моделью" hidden>
-        <button type="button" data-model-zoom-in aria-label="Приблизить модель">+</button>
-        <button type="button" data-model-zoom-out aria-label="Отдалить модель">−</button>
-        <button type="button" data-model-reset>Общий вид</button>
-        <button type="button" data-model-fullscreen>На весь экран</button>
+      <div class="equipment-model__actions">
+        <a class="btn btn--outline" id="open-chiller-viewer" href="/engineering/training/chiller/">Открыть 3D-модель <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="equipment-model__status" data-model-status aria-live="polite">Пример компоновки оборудования</p>
     </div>
   </div>
 </section>
+
+<dialog class="chiller-viewer" id="chiller-viewer" aria-label="3D-модель моноблочного чиллера">
+  <div class="chiller-viewer__bar">
+    <a class="link-arrow" href="/engineering/training/chiller/" target="_blank" rel="noopener">Открыть в новой вкладке <span aria-hidden="true">↗</span></a>
+    <button class="btn btn--outline" id="close-chiller-viewer" type="button" autofocus>Закрыть</button>
+  </div>
+  <iframe class="chiller-viewer__frame" title="Интерактивная модель чиллера CH–08" allowfullscreen></iframe>
+</dialog>
 
 <section class="sec sec--surface" aria-labelledby="h-get">
   <div class="wrap sec-body">
@@ -267,7 +270,7 @@
 
 
 
-<script src="assets/js/equipment-model.js?v=20261116b" defer></script>
+<script src="/assets/js/chiller-viewer.js" defer></script>
 <script src="assets/js/main.js?v=20261116-contact-only" defer></script>
 <aside class="cookie" id="cookie-notice" aria-label="Информация о файлах cookie">
   <p>Сайт не использует cookies для аналитики и рекламы. Браузер запоминает закрытие этого уведомления до конца сессии вкладки. <a href="/cookies.html">О файлах cookie</a></p>
