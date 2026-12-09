@@ -13,6 +13,14 @@
     dialog.showModal();
   });
 
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => frame.removeAttribute('src'));
+  function closeViewer() {
+    frame.removeAttribute('src');
+    dialog.close();
+  }
+
+  close.addEventListener('click', closeViewer);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeViewer();
+  });
 })();
