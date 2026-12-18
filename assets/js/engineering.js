@@ -101,3 +101,67 @@
     });
   }
 })();
+
+// Add the two training models before the catalog and the section search collect their items.
+(() => {
+  'use strict';
+  const catalog = document.querySelector('main.training .train-cards');
+  const results = document.querySelector('main [data-search-results] .svc-list');
+  const anchor = '/engineering/training/centrifugal-tower/';
+  const cardAnchor = catalog?.querySelector('a.train-card[href="' + anchor + '"]');
+  const rowAnchor = results?.querySelector('a[data-search-item][href="' + anchor + '"]');
+  if (!cardAnchor && !rowAnchor) return;
+
+  const models = [
+    { id: 'g-100', title: 'Градирня Г-100', text: 'Два осевых вентилятора. Сравните базовую градирню и вариант на двухметровой раме с площадкой обслуживания.' },
+    { id: 'g-60', title: 'Градирня Г-60', text: 'Один осевой вентилятор. Во второй конфигурации можно осмотреть лестницу с площадкой и открыть шкаф управления.' }
+  ];
+  for (const { id, title, text } of models) {
+    const url = '/engineering/training/' + id + '/';
+    if (cardAnchor && !catalog.querySelector('a[href="' + url + '"]')) {
+      const link = document.createElement('a');
+      link.className = 'train-card';
+      link.href = url;
+      link.dataset.family = 'tower';
+      link.setAttribute('aria-labelledby', 'card-' + id);
+      const picture = document.createElement('div');
+      picture.className = 'train-card__picture';
+      const cover = new Image(1004, 540);
+      cover.alt = '';
+      cover.loading = 'lazy';
+      cover.src = '/assets/training/' + id + '/cover.webp';
+      picture.append(cover);
+      const body = document.createElement('div');
+      body.className = 'train-card__body';
+      const heading = document.createElement('h2');
+      heading.id = 'card-' + id;
+      heading.textContent = title;
+      const description = document.createElement('p');
+      description.textContent = text;
+      body.append(heading, description);
+      link.append(picture, body);
+      cardAnchor.before(link);
+    }
+    if (rowAnchor && !results.querySelector('a[href="' + url + '"]')) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.className = 'row';
+      link.dataset.searchItem = '';
+      const label = document.createElement('span');
+      const heading = document.createElement('span');
+      heading.className = 'row__name';
+      heading.textContent = title;
+      const description = document.createElement('span');
+      description.className = 'row__sub';
+      description.textContent = 'Две конфигурации · ' + text;
+      label.append(heading, ' ', description);
+      const arrow = document.createElement('span');
+      arrow.className = 'arr';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      link.append(label, arrow);
+      rowAnchor.before(link);
+    }
+  }
+})();
+

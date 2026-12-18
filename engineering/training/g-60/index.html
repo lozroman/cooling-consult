@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Градирня Г-60 в 3D · Две конфигурации | ПРОМХОЛОД</title>
+<meta name="description" content="Интерактивная 3D-модель градирни Г-60 от ПРОМХОЛОД. Один осевой вентилятор. Во второй конфигурации можно осмотреть лестницу с площадкой и открыть шкаф управления.">
+<meta name="author" content="ПРОМХОЛОД">
+<link rel="canonical" href="https://www.cooling-consalt.ru/engineering/training/g-60/">
+<meta property="og:title" content="Градирня Г-60 в 3D · Две конфигурации | ПРОМХОЛОД">
+<meta property="og:description" content="Интерактивная 3D-модель градирни Г-60 от ПРОМХОЛОД. Один осевой вентилятор. Во второй конфигурации можно осмотреть лестницу с площадкой и открыть шкаф управления.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.cooling-consalt.ru/engineering/training/g-60/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ПРОМХОЛОД">
+<meta property="og:image" content="https://www.cooling-consalt.ru/assets/training/g-60/cover.webp">
+<meta property="og:image:alt" content="Градирня Г-60 в базовой и расширенной конфигурациях">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#edf3f6">
+<link rel="icon" href="/assets/training/g-series/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/training/g-series/viewer.css">
+<script defer src="/assets/vendor/three-r128.min.js"></script>
+<script defer src="/assets/training/g-series/viewer.js"></script>
+</head>
+<body data-tower="60" data-config="base">
+<header>
+ <a class="brand" href="/engineering/training/" aria-label="ПРОМХОЛОД. Вернуться ко всем моделям"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div>ПРОМХОЛОД<small>← Все модели</small></div></a>
+ <div class="project-head"><span class="eyebrow">ОТКРЫТАЯ ВЕНТИЛЯТОРНАЯ</span><h1>Градирня Г-60</h1></div>
+ <div role="group" class="variant" aria-label="Конфигурация градирни">
+  <button type="button" aria-pressed="true" data-variant="base" aria-controls="stage">Базовая</button>
+  <button type="button" aria-pressed="false" data-variant="plus" aria-controls="stage">С лестницей и щитом</button>
+ </div>
+ <span aria-live="polite" class="sr-only" id="variantStatus"></span>
+   <div class="header-actions"><button id="sourceBtn" class="quiet">Параметры <span>↗</span></button><button id="helpBtn" class="round" title="Управление моделью" aria-label="Управление моделью">?</button><button id="fullBtn" class="round" title="На весь экран" aria-label="На весь экран"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 2H2v4m8-4h4v4M2 10v4h4m8-4v4h-4"/></svg></button></div>
+</header>
+<main>
+  <aside class="left-panel">
+    <div class="section-caption">РЕЖИМ ПРОСМОТРА</div>
+    <div class="modes" role="group" aria-label="Режим просмотра">
+      <button class="mode active" data-mode="exterior"><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5z M3 7v10l9 5 9-5V7 M12 12v10"/></svg></span><span>Внешний вид<small>Корпус в сборе</small></span></button>
+      <button class="mode" data-mode="cut"><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5z M3 7v10l9 5 9-5 M12 12v10 M21 7v2m0 3v1m0 3v1"/></svg></span><span>Внутреннее устройство<small>Снять часть обшивки</small></span></button>
+      <button class="mode" data-mode="explode"><span class="mode-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5"/></svg></span><span>Разборка по узлам<small>Разнести компоненты</small></span></button>
+    </div>
+    <div class="explode-controls" id="explodeControls" hidden><label for="explodeRange">Степень разборки <output id="explodeValue">100%</output></label><input type="range" id="explodeRange" min="0" max="100" value="100"></div>
+    <button class="tour-start" id="tourBtn"><span class="play-triangle">▶</span> Экскурсия по узлам <span id="tourSize">8</span></button>
+    <div class="section-caption parts-heading">УЗЛЫ ГРАДИРНИ <span>Выберите узел для осмотра</span></div>
+    <div id="parts" class="parts"></div>
+    <div class="scene-options"><button id="liftBtn" hidden class="lift" aria-pressed="false">Приподнять градирню <span>↑</span></button>      <label class="switch-row"><span>Подписи узлов</span><input id="labelsCheck" type="checkbox"><b></b></label>    </div>
+
+  </aside>
+  <section class="stage" id="stage" aria-label="Интерактивная 3D-модель градирни Г-60">
+    <div id="view"></div><svg id="leaders" aria-hidden="true"></svg><div id="labels"></div>
+    <div class="stage-top"><span class="stage-status"><i></i><span id="modeTitle">Внешний вид</span></span><div class="stage-tools"><button id="flowQuickBtn" title="Показать движение потоков · F" aria-label="Показать движение потоков"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3 M3 12h16a2.5 2.5 0 1 1-2.5 2.5 M3 16h7a3 3 0 1 1-3 3"/></svg></button><button id="autoBtn" title="Автовращение" aria-label="Автовращение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M20 5v6h-6 M20 11a8 8 0 1 0-2 6"/></svg></button><button id="shotBtn" title="Сохранить изображение модели" aria-label="Сохранить изображение модели"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 9h3l2-3h8l2 3h3v11H3z M16 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg></button><button id="resetBtn" title="Общий вид · клавиша 0" aria-label="Общий вид"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M4 21V10L12 3l8 7v11h-6v-8h-4v8z"/></svg></button></div></div>
+    <div class="flow-legend" id="flowLegend"><span><i class="air"></i>Воздух</span><span><i class="hot"></i>Нагретая вода</span><span><i class="cold"></i>Охлаждённая вода</span><span><i class="heat"></i>Отвод тепла</span></div>
+    <div class="tour-card" id="tourCard" hidden><div class="tour-line"><span id="tourCount">01 / 8</span><button id="tourClose" aria-label="Закончить экскурсию">×</button></div><h3 id="tourTitle"></h3><p id="tourText"></p><div class="tour-nav"><button id="tourPrev">← Назад</button><button id="tourPause" aria-label="Пауза экскурсии">Ⅱ</button><button id="tourNext">Далее →</button></div><div class="tour-progress"><i id="tourProgress"></i></div></div>
+    <div class="bottom-stage"><div class="camera-views" aria-label="Ракурсы"><button data-view="iso" class="active">3/4</button><button data-view="front">Спереди</button><button data-view="right">Сбоку</button><button data-view="back">Сзади</button><button data-view="top">Сверху</button></div><button id="dimensionsBtn" class="dimension-btn" aria-pressed="false">Размеры</button></div>
+    <canvas id="axes" width="170" height="140" aria-hidden="true"></canvas>
+    <div class="gesture-hint" id="gestureHint"><span>Вращение мышью</span><span>Масштаб колёсиком</span><span>Сдвиг правой кнопкой</span><span class="touch-help">Поворот одним пальцем · Масштаб и сдвиг двумя</span></div>
+    <div id="loader"><div class="load-icon"></div><strong>Собираем градирню</strong><p>Подготовка узлов к осмотру</p></div>
+    <div id="error" hidden><h2>Не удалось включить 3D</h2><p>Для просмотра нужен браузер с поддержкой WebGL. Включите аппаратное ускорение и обновите страницу.</p><img src="/assets/training/g-60/cover.webp" loading="lazy" alt="Градирня Г-60 в двух конфигурациях"><p><a href="/engineering/training/">Ко всем моделям</a></p><small id="errorDetail"></small></div><button id="touchDoor" hidden>Открыть шкаф</button><button class="tools-toggle" id="toolsBtn" aria-label="Открыть свойства модели">Свойства</button>  </section>
+  <aside class="right-panel">
+    <div id="inspector">
+      <div class="section-caption">КОНСТРУКЦИЯ И ПРИНЦИП РАБОТЫ</div><span id="partNumber" class="part-number">Г-60</span>
+      <h2 id="partTitle">Противоточная<br>градирня</h2><p class="part-desc" id="partDesc">Вода стекает по оросителю. Нижний осевой вентилятор нагнетает воздух в камеру под ним. Воздух поднимается навстречу воде.</p>
+      <div id="partFacts" class="part-facts"></div>
+      <button id="focusBtn" class="focus-btn" hidden>Приблизить узел <span>↗</span></button><button class="focus-btn" id="doorBtn" hidden aria-pressed="false">Открыть шкаф</button><div id="actions" hidden><button id="solo">Только узел</button><button id="ghost">Прозрачный</button><button id="hide">Скрыть</button></div><button id="showAll" class="restore" hidden>Восстановить все узлы</button>      <button id="overviewBtn" class="back-overview" hidden>← Все узлы</button>
+    </div>
+    <div class="process-box"><div class="section-caption">ДВИЖЕНИЕ ПОТОКОВ</div><label class="switch-row flow-master"><span>Показать процесс</span><input id="flowCheck" type="checkbox"><b></b></label><div class="flow-toggles"><button data-flow="air" class="on"><i class="air"></i>Воздух</button><button data-flow="water" class="on"><i class="cold"></i>Вода</button><button data-flow="heat" class="on"><i class="heat"></i>Тепло</button></div><label class="speed-label" for="speedRange">Скорость анимации <output id="speedValue">1×</output></label><input id="speedRange" type="range" min="25" max="200" value="100" step="25"><button id="pauseBtn" class="pause-btn">Ⅱ Приостановить анимацию</button></div>
+    <div class="body-opacity"><label for="opacityRange">Прозрачность корпуса <output id="opacityValue">0%</output></label><input id="opacityRange" type="range" min="0" max="90" value="0"></div><div class="model-note">Учебная модель ПРОМХОЛОД. <button id="notesBtn">Подробнее ↗</button></div>  </aside>
+</main>
+<footer>  <div class="metric"><b>80 <small>м³/ч</small></b><span>Расход в примере</span></div><div class="metric"><b>35 <i>→</i> 30 <small>°C</small></b><span>Температура воды в примере</span></div><div class="metric"><b>463 <small>кВт</small></b><span>Нагрузка в примере</span></div><div class="metric dimensions"><b>2600 <i>×</i> 1480 <i>×</i> 3394 <small>мм</small></b><span>Габариты градирни · Д × Ш × В</span></div></footer>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+ <div class="modal-shell">
+  <div class="modal-header"><div><div class="eyebrow">ПРОМХОЛОД · Г-60 · <span id="variantName">Базовая</span></div><h2 id="modalTitle">Характеристики</h2></div><button id="modalClose" class="round" aria-label="Закрыть окно">×</button></div>
+  <nav class="modal-tabs" aria-label="Информация о градирне"><button data-tab="data" class="active">Параметры</button><button data-tab="drawing">Чертёж и схема</button><button data-tab="notes">О модели</button><button data-tab="help">Управление</button></nav>
+  <div class="modal-body">
+   <section data-pane="data"><h3>Градирня Г-60</h3><table><tbody>
+<tr><td>Номинальный диапазон расхода воды</td><td>40–60 м³/ч</td></tr>
+<tr><td>Номинальный тепловой поток</td><td>492 кВт</td></tr>
+<tr><td>Вентилятор</td><td>1 осевой, Ø1000 мм</td></tr>
+<tr><td>Мощность двигателя</td><td>5,5 кВт</td></tr>
+<tr><td>Габариты градирни, Д × Ш × В</td><td>2600 × 1480 × 3394 мм</td></tr>
+<tr><td>Патрубки на входе и выходе</td><td>Ø133 и Ø159 мм</td></tr>
+<tr><td>Корпус</td><td>Ст3, лист 3 мм</td></tr>
+<tr><td>Ороситель и каплеуловитель</td><td>ПНД</td></tr>
+<tr><td>Лопасти</td><td>Армированный полиамид</td></tr>
+<tr><td>Площадь орошения</td><td>3,848 м²</td></tr>
+<tr><td>Напор перед соплами</td><td>4–7 м вод. ст.</td></tr>
+<tr><td>Сухая масса градирни</td><td>940 кг</td></tr>
+<tr><td>Уровень шума на расстоянии 10 м</td><td>До 67 дБА</td></tr>
+</tbody></table>
+
+ <div class="extra"><h3>Обслуживание и управление</h3><table><tbody>
+<tr><td>Оборудование</td><td>Площадка с лестницей и шкаф управления</td></tr>
+<tr><td>Регулирование скорости вентилятора</td><td>Частотное, по температуре воды</td></tr>
+<tr><td>Каркас площадки</td><td>Швеллер 10П, труба 100 × 100 × 4 мм, уголок 50 × 50 × 5 мм</td></tr>
+<tr><td>Настил</td><td>Просечно-вытяжной лист</td></tr>
+</tbody></table>
+</div>
+ <h3>Расчётный пример</h3>
+ <p class="note">В примере расход составляет 80 м³/ч. Он превышает номинальный диапазон 40–60 м³/ч. Для такого режима нужен отдельный тепловой подбор.</p><table><tbody>
+<tr><td>Расход воды в примере</td><td>80 м³/ч</td></tr>
+<tr><td>Температура воды на входе и выходе по заданию</td><td>35 и 30 °C</td></tr>
+<tr><td>Температура мокрого термометра</td><td>21,5 °C</td></tr>
+<tr><td>Расчётная тепловая нагрузка</td><td>463 кВт</td></tr>
+<tr><td>Температуры воды по результату подбора</td><td>34 и 29 °C</td></tr>
+<tr><td>Плотность орошения в подборе</td><td>20,74 м³/(ч·м²)</td></tr>
+</tbody></table>
+</section>
+   <section data-pane="drawing" hidden>
+ <h3>Габаритный чертёж Г-60</h3>
+ <img class="drawing-image" loading="lazy" src="/assets/training/g-60/dimensions.png" width="1446" height="1022" alt="Вид спереди и сбоку. Габариты корпуса 2600 × 1480 × 3394 мм">
+ <h3>Движение воды и воздуха</h3>
+ <img class="principle-image" loading="lazy" src="/assets/training/g-60/flows.svg" alt="Вода стекает от форсунок через ороситель в поддон. Вентилятор нагнетает воздух снизу вверх.">
+ </section>
+   <section data-pane="notes" hidden><h3>Как устроена Г-60</h3>
+<p>Через верхний патрубок вода поступает в коллектор. Форсунки распределяют её по сетчатым трубкам оросителя. Нижний вентилятор нагнетает воздух навстречу стекающей воде. Каплеуловитель задерживает капли, а охлаждённая вода стекает по наклонному поддону к сливу.</p>
+<div class="extra"><h3>Лестница, площадка и шкаф управления</h3><p>Лестница за градирней ведёт на Г-образную площадку шириной 800 мм на отметке +2,15 м. Справа от корпуса показан шкаф размером 600 × 300 × 800 мм. Выберите «Шкаф управления» и нажмите «Открыть шкаф», чтобы рассмотреть преобразователь частоты, автоматы и клеммы.</p></div>
+<h3>Условные детали</h3><p>Для демонстрации показаны шесть сопел на трёх ответвлениях и колесо с двенадцатью лопастями. Профиль лопастей, шаг трубок, крепёж и внутренние опоры показаны схематично.</p>
+   <p class="note">ПРОМХОЛОД · Учебная 3D-модель. Траектории частиц и скорость вращения условные. Для изготовления и монтажа нужна рабочая документация.</p>
+   </section>
+   <section data-pane="help" hidden><div class="help-grid">
+    <div><strong>Конфигурация</strong><p>Сверху выберите «Базовая» или «С лестницей и щитом». Список узлов и общий вид изменятся сразу.</p></div>
+    <div><strong>Осмотр</strong><p>Тяните модель мышью или одним пальцем. Колёсико меняет масштаб, правая кнопка перемещает модель. На сенсорном экране используйте два пальца.</p></div>
+    <div><strong>Узлы</strong><p>Нажмите на деталь или выберите её в списке. В панели свойств можно скрыть узел, сделать его прозрачным или рассмотреть отдельно. На телефоне нажмите «Свойства».</p></div>
+    <div><strong>Экскурсия</strong><p>В базовой конфигурации восемь остановок, в расширенной десять. Переход между узлами можно приостановить.</p></div>
+    <div><strong>Клавиатура</strong><p>0 — общий вид, 1 — корпус, 2 — разрез, 3 — разборка, F — потоки, D — размеры, пробел — пауза, Esc — выход из режима просмотра узла.</p></div>
+    <div><strong>Снимок</strong><p>Кнопка с камерой сохраняет текущий ракурс градирни в формате PNG без панелей управления.</p></div>
+   </div></section>
+  </div>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+<noscript><p>Чтобы рассмотреть градирню в 3D, включите JavaScript в браузере.</p><a href="/engineering/training/">Все модели</a></noscript>
+</body>
+</html>

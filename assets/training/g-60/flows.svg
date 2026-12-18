@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" role="img" aria-labelledby="dt dd">
+<title id="dt">Градирня Г-60. Противоток воды и воздуха</title>
+<desc id="dd">Нагретая вода подаётся справа на форсунки и стекает через ороситель в наклонный поддон. Нижний осевой вентилятор подаёт воздух в корпус. Воздух идёт вверх через ороситель и каплеуловитель.</desc>
+<defs>
+ <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#8ba9ae" stroke-width="1.3"/></pattern>
+ <pattern id="trap" width="18" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L9 6L0 0" fill="none" stroke="#527988" stroke-width="2"/></pattern>
+ <linearGradient id="drop" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d87437"/><stop offset="1" stop-color="#157cc0"/></linearGradient>
+ <marker id="air" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="3" markerHeight="3" orient="auto"><path fill="#008674" d="M0 0L8 4L0 8Z"/></marker>
+ <g id="jet" fill="none" stroke-linecap="round" stroke-width="3">
+   <path d="M0 140V153M-6 153H6" stroke="#294d61" stroke-width="5"/>
+   <path d="M0 159L-30 199M0 159V199M0 159L30 199" stroke="#d87437" stroke-dasharray="3 7"/>
+   <path d="M0 202V406M-22 202V406M22 202V406" stroke="url(#drop)" stroke-dasharray="4 10"/>
+ </g>
+</defs>
+<rect width="720" height="560" rx="14" fill="#f3f8fa"/>
+<g fill="none" stroke="#24485c" stroke-width="4">
+ <path fill="white" d="M218 77V328M218 405V462H494V77"/>
+ <path fill="#fff" d="M219 79H492V456H219Z" stroke="none"/>
+ <rect x="219" y="91" width="274" height="26" fill="url(#trap)" stroke-width="2"/>
+ <rect x="219" y="209" width="274" height="102" fill="url(#grid)" stroke-width="2"/>
+ <path fill="#cae6f4" d="M219 407L493 449V407Z" stroke="none"/>
+ <path d="M219 407L493 449"/>
+ <path d="M269 138H642" stroke="#d87437" stroke-width="9"/>
+ <path fill="#d87437" d="M552 138L575 125V151Z" stroke="none"/>
+ <path d="M493 429H637" stroke="#157cc0" stroke-width="9"/>
+ <path fill="#157cc0" d="M647 429L624 416V442Z" stroke="none"/>
+ <rect x="219" y="329" width="41" height="74" fill="#edf3f6" stroke-width="2"/>
+ <path d="M238 332L246 346L240 365L233 383L238 401M240 366H284" stroke-width="5"/>
+ <rect x="273" y="352" width="49" height="28" fill="#7e98a5" stroke-width="2" rx="4"/>
+ <path d="M286 356V375M294 356V375M302 356V375M310 356V375" stroke-width="2"/>
+</g>
+<use href="#jet" x="268"/><use href="#jet" x="356"/><use href="#jet" x="444"/>
+<g fill="none" stroke="#008674" stroke-width="8" marker-end="url(#air)">
+ <path d="M61 366H207"/>
+ <path d="M327 366Q400 369 400 320"/>
+ <path d="M312 298V225"/><path d="M400 298V225"/>
+ <path d="M312 199V158"/><path d="M400 199V158"/>
+ <path d="M312 85V42"/><path d="M400 85V42"/>
+</g>
+<g fill="none" stroke="#698a99" stroke-width="1.5"><path d="M34 104H220M34 170H160L268 152M34 264H218M34 496H150L252 412M521 359H346L322 366"/></g>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#193949" font-size="16" font-weight="600">
+ <text x="34" y="92">Каплеуловитель</text><text x="34" y="159">Форсунки</text><text x="34" y="252">Ороситель</text><text x="34" y="485">Поддон</text>
+ <text x="526" y="353">Вентилятор</text>
+ <g fill="#006f64"><text x="356" y="25" text-anchor="middle">Влажный воздух</text><text x="34" y="345">Наружный воздух</text></g>
+ <text fill="#aa4a15" x="520" y="114">Нагретая вода</text>
+ <text fill="#136ca4" x="515" y="400">Охлаждённая вода</text>
+</g>
+<path d="M33 516H688" stroke="#c9dce4"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#345467" font-size="14"><text x="34" y="543" font-weight="700" letter-spacing="1.3">ПРОМХОЛОД</text><text x="686" y="543" text-anchor="end">Г-60  /  Движение воды и воздуха</text></g>
+</svg>
