@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; media-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расчёт линии подмеса (байпас) | Cooling Consult</title>
+<meta name="description" content="Рассчитайте расход через байпас, подачу от источника и тепловую нагрузку потребителя. Интерактивная схема подмеса для воды, гликолей и других жидкостей.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.cooling-consalt.ru/kalkulyatory/raschet-linii-podmesa.html">
+<meta property="og:title" content="Расчёт линии подмеса (байпас) | Cooling Consult">
+<meta property="og:description" content="Рассчитайте расход через байпас, подачу от источника и тепловую нагрузку потребителя. Интерактивная схема подмеса для воды, гликолей и других жидкостей.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.cooling-consalt.ru/kalkulyatory/raschet-linii-podmesa.html">
+<meta property="og:image" content="https://www.cooling-consalt.ru/assets/img/cooling-consult-cover-20261116.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Cooling Consult">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F7">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/inter.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261130-policy">
+<script src="/assets/js/page-init.js?v=20261116-security"></script>
+
+<link rel="stylesheet" href="/assets/css/engineering.css?v=20261126">
+<script defer src="/assets/js/engineering.js?v=20261126"></script>
+<link rel="stylesheet" href="/assets/css/bypass.css?v=20261218">
+<script type="module" src="/assets/js/bypass.js?v=20261218"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.cooling-consalt.ru/kalkulyatory/raschet-linii-podmesa.html#page","url":"https://www.cooling-consalt.ru/kalkulyatory/raschet-linii-podmesa.html","name":"Расчёт линии подмеса (байпас)","description":"Рассчитайте расход через байпас, подачу от источника и тепловую нагрузку потребителя. Интерактивная схема подмеса для воды, гликолей и других жидкостей.","inLanguage":"ru","dateModified":"2026-12-18","publisher":{"@type":"Organization","@id":"https://www.cooling-consalt.ru/#org","name":"Cooling Consult","url":"https://www.cooling-consalt.ru/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://www.cooling-consalt.ru/"},{"@type":"ListItem","position":2,"name":"Инженерный центр","item":"https://www.cooling-consalt.ru/inzhenernyy-tsentr.html"},{"@type":"ListItem","position":3,"name":"Калькуляторы","item":"https://www.cooling-consalt.ru/kalkulyatory.html"},{"@type":"ListItem","position":4,"name":"Расчёт линии подмеса (байпас)","item":"https://www.cooling-consalt.ru/kalkulyatory/raschet-linii-podmesa.html"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Cooling Consult — на главную">
+      <img src="/assets/img/mark.svg" width="36" height="36" alt="">
+      <span class="brand__text"><span class="brand__name"><b>Cooling</b> Consult</span><span class="brand__sub">Инженерный консалтинг</span></span>
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="/uslugi.html">Услуги</a>
+      <a href="/proekty.html">Кейсы</a>
+      <a href="/novosti.html">Новости</a>
+      <a href="/#kak-rabotaem">Как работаем</a>
+      <div class="nav__dd">
+        <a href="/equipment.html">Оборудование</a>
+        <div class="nav__sub">
+          <a href="/equipment-teploobmenniki.html">Теплообменники</a>
+          <a href="/equipment-nasosy.html">Насосное оборудование</a>
+          <a href="/equipment-zip.html">ЗИП</a>
+          <a href="/equipment-gradirni.html">Градирни</a>
+          <a href="/equipment-chillery.html">Чиллеры</a>
+          <a href="/equipment-emkosti.html">Емкости</a>
+        </div>
+      </div>
+<details class="eng-menu eng-menu--desk"><summary class="eng-menu__active">Инженерный центр</summary>
+<div class="eng-menu__panel">
+<details name="eng-group-desk"><summary>Принципиальные схемы</summary><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></details>
+<details name="eng-group-desk"><summary>Расчёты онлайн</summary><a href="/kalkulyatory.html" aria-current="page">Калькуляторы</a><a href="/spravochniki.html">Справочники</a></details>
+<details name="eng-group-desk"><summary>Проектирование</summary><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></details>
+<a href="/konstruktor-tz.html">Конструктор технических заданий</a>
+</div></details>
+      <a href="/contacts.html">Контакты</a>
+    </nav>
+    <div class="hdr-actions">
+
+      <a class="btn btn--primary btn--sm" href="/contacts.html">Контакты <span class="arr" aria-hidden="true">→</span></a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Мобильное меню">
+    <a class="mnav__link" href="/uslugi.html">Услуги <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/proekty.html">Кейсы <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/novosti.html">Новости <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/#kak-rabotaem">Как работаем <span aria-hidden="true">→</span></a>
+    <a class="mnav__link" href="/equipment.html">Оборудование <span aria-hidden="true">→</span></a>
+    <div class="mnav__sub">
+      <a class="mnav__sublink" href="/equipment-teploobmenniki.html">Теплообменники</a>
+      <a class="mnav__sublink" href="/equipment-nasosy.html">Насосное оборудование</a>
+      <a class="mnav__sublink" href="/equipment-zip.html">ЗИП</a>
+      <a class="mnav__sublink" href="/equipment-gradirni.html">Градирни</a>
+      <a class="mnav__sublink" href="/equipment-chillery.html">Чиллеры</a>
+      <a class="mnav__sublink" href="/equipment-emkosti.html">Емкости</a>
+    </div>
+<details class="eng-menu eng-menu--mobile"><summary class="eng-menu__active">Инженерный центр</summary>
+<div class="eng-menu__panel">
+<details name="eng-group-mobile"><summary>Принципиальные схемы</summary><a href="/tipovye-skhemy.html">Типовые</a><a href="/konstruktor-skhem.html">Конструктор</a></details>
+<details name="eng-group-mobile"><summary>Расчёты онлайн</summary><a href="/kalkulyatory.html" aria-current="page">Калькуляторы</a><a href="/spravochniki.html">Справочники</a></details>
+<details name="eng-group-mobile"><summary>Проектирование</summary><a href="/engineering/design/">Проектирование ВОЦ/ХЦ</a></details>
+<a href="/konstruktor-tz.html">Конструктор технических заданий</a>
+</div></details>
+    <a class="mnav__link" href="/contacts.html">Контакты <span aria-hidden="true">→</span></a>
+    <div class="mnav__foot">
+      <a class="btn btn--primary btn--block" href="/contacts.html">Контакты <span class="arr" aria-hidden="true">→</span></a>
+
+
+    </div>
+  </nav>
+</header>
+
+<main id="main" class="bp">
+  <section class="bp-head gridbg sec" aria-labelledby="h1">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Хлебные крошки"><ol><li><a href="/">Главная</a></li><li><a href="/inzhenernyy-tsentr.html">Инженерный центр</a></li><li><a href="/kalkulyatory.html">Калькуляторы</a></li><li><span aria-current="page">Тепло и вода</span></li></ol></nav>
+      <div class="bp-title">
+        <h1 id="h1">Расчёт линии подмеса (байпас)</h1>
+        <div class="bp-actions">
+          <button type="button" id="bp-save" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Схема PNG</button>
+          <button type="button" id="bp-print" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17.5 11.6h.5"/></svg>Печать / PDF</button>
+        </div>
+      </div>
+      <p>Узнайте, сколько жидкости вернуть по байпасу, чтобы получить нужную температуру на входе в потребитель.</p>
+      <p id="bp-notice" role="status" hidden></p>
+    </div>
+  </section>
+  <div class="bp-paper">
+    <div class="wrap">
+      <noscript><p>Чтобы пересчитать расходы и увидеть схему, включите JavaScript в браузере.</p></noscript>
+      <div class="bp-stage">
+        <form id="bp-form" autocomplete="off" novalidate>
+          <fieldset disabled>
+            <legend class="sr-only">Параметры расчёта</legend>
+            <div class="bp-row bp-form-title"><h2>Исходные данные</h2>
+              <button type="reset" class="bp-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg>Сбросить</button>
+            </div>
+            <div class="bp-modes" role="group" aria-label="По каким данным считать">
+              <button type="button" data-mode="temps" aria-pressed="true">Температуры</button>
+              <button type="button" data-mode="flows" aria-pressed="false">Расходы</button>
+              <button type="button" data-mode="power" aria-pressed="false">Нагрузка</button>
+            </div>
+            <p class="bp-hint" id="bp-hint">Задайте три температуры и один расход.</p>
+            <div class="bp-medium">
+              <label for="bp-medium">Рабочая среда</label>
+              <select id="bp-medium" name="medium">
+                <option value="water">Вода</option>
+                <option value="eg">Раствор этиленгликоля</option>
+                <option value="pg">Раствор пропиленгликоля</option>
+                <option value="glycerol">Глицерин 50 % по массе</option>
+                <option value="custom">Другая жидкость</option>
+              </select>
+            </div>
+            <div class="bp-field" hidden data-field="concentration">
+              <div class="bp-row"><label for="bp-concentration">Доля гликоля по массе</label>
+                <span class="bp-value"><input id="bp-concentration" name="concentration" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="30" aria-describedby="unit-concentration"><span id="unit-concentration">%</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="60" step="1" value="30" data-link="concentration" aria-label="Доля гликоля по массе, %">
+            </div>
+            <div class="bp-field" hidden data-field="density">
+              <div class="bp-row"><label for="bp-density">Плотность</label>
+                <span class="bp-value"><input id="bp-density" name="density" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="1000" aria-describedby="unit-density"><span id="unit-density">кг/м³</span></span>
+              </div>
+            </div>
+            <div class="bp-field" hidden data-field="cp">
+              <div class="bp-row"><label for="bp-cp">Теплоёмкость</label>
+                <span class="bp-value"><input id="bp-cp" name="cp" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="4,18" aria-describedby="unit-cp"><span id="unit-cp">кДж/(кг·К)</span></span>
+              </div>
+            </div>
+            <div class="bp-field" data-field="source">
+              <div class="bp-row"><label for="bp-source">От источника</label>
+                <span class="bp-value"><input id="bp-source" name="source" type="text" inputmode="text" autocomplete="off" maxlength="14" value="7" aria-describedby="unit-source"><span id="unit-source">°C</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="50" step="0.1" value="7" data-link="source" aria-label="От источника, °C">
+            </div>
+            <div class="bp-field" data-field="inlet">
+              <div class="bp-row"><label for="bp-inlet">Вход в потребитель</label>
+                <span class="bp-value"><input id="bp-inlet" name="inlet" type="text" inputmode="text" autocomplete="off" maxlength="14" value="12" aria-describedby="unit-inlet"><span id="unit-inlet">°C</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="50" step="0.1" value="12" data-link="inlet" aria-label="Вход в потребитель, °C">
+            </div>
+            <div class="bp-field" data-field="outlet">
+              <div class="bp-row"><label for="bp-outlet">Выход из потребителя</label>
+                <span class="bp-value"><input id="bp-outlet" name="outlet" type="text" inputmode="text" autocomplete="off" maxlength="14" value="17" aria-describedby="unit-outlet"><span id="unit-outlet">°C</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="50" step="0.1" value="17" data-link="outlet" aria-label="Выход из потребителя, °C">
+            </div>
+            <div class="bp-process" hidden>
+              <label for="bp-process">Режим без подмеса</label>
+              <select name="process" id="bp-process"><option value="cool">Охлаждение потребителя</option><option value="heat">Нагрев потребителя</option></select>
+            </div>
+            <div class="bp-choice" data-choice="temps">
+              <label for="bp-known">Известный расход</label>
+              <select name="known" id="bp-known"><option value="loop">Через потребителя</option><option value="feed">От источника</option><option value="bypass">Через байпас</option></select>
+            </div>
+            <div class="bp-field" data-field="loop">
+              <div class="bp-row"><label for="bp-loop">Через потребителя</label>
+                <span class="bp-value"><input id="bp-loop" name="loop" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="40" aria-describedby="unit-loop"><span id="unit-loop">м³/ч</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="100" step="0.1" value="40" data-link="loop" aria-label="Через потребителя, м³/ч">
+            </div>
+            <div class="bp-choice" data-choice="flows" hidden>
+              <label for="bp-branch">Второй расход</label>
+              <select name="branch" id="bp-branch"><option value="feed">От источника</option><option value="bypass">Через байпас</option></select>
+            </div>
+            <div class="bp-field" hidden data-field="feed">
+              <div class="bp-row"><label for="bp-feed">От источника</label>
+                <span class="bp-value"><input id="bp-feed" name="feed" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="20" aria-describedby="unit-feed"><span id="unit-feed">м³/ч</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="100" step="0.1" value="20" data-link="feed" aria-label="От источника, м³/ч">
+            </div>
+            <div class="bp-field" hidden data-field="bypass">
+              <div class="bp-row"><label for="bp-bypass">Через байпас</label>
+                <span class="bp-value"><input id="bp-bypass" name="bypass" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="20" aria-describedby="unit-bypass"><span id="unit-bypass">м³/ч</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="100" step="0.1" value="20" data-link="bypass" aria-label="Через байпас, м³/ч">
+            </div>
+            <div class="bp-field" hidden data-field="load">
+              <div class="bp-row"><label for="bp-load">Нагрузка потребителя</label>
+                <span class="bp-value"><input id="bp-load" name="load" type="text" inputmode="decimal" autocomplete="off" maxlength="14" value="232,7" aria-describedby="unit-load"><span id="unit-load">кВт</span></span>
+              </div>
+              <input class="bp-slider" type="range" min="0" max="1000" step="1" value="233" data-link="load" aria-label="Нагрузка потребителя, кВт">
+            </div>
+          </fieldset>
+          <p role="alert" id="bp-error" hidden></p>
+          <p class="bp-props" data-v="props"></p>
+          <a class="bp-jump" href="#bp-results">К результату и схеме ↓</a>
+        </form>
+        <section id="bp-results" class="bp-right" aria-label="Результаты расчёта">
+          <div class="bp-summary" aria-live="polite" aria-atomic="true">
+            <div><h2>Через байпас</h2><p><strong data-v="bypassN">—</strong> м³/ч</p></div>
+            <div><h2>От источника</h2><p><strong data-v="feedN">—</strong> м³/ч</p></div>
+            <div><h2>Тепловая нагрузка</h2><p><strong data-v="loadN">—</strong> кВт</p></div>
+          </div>
+          <div class="bp-split">
+            <div class="bp-bar" aria-hidden="true"><span></span></div>
+            <div class="bp-row"><span>Байпас <b data-v="bypassShare">—</b></span><span>Источник <b data-v="feedShare">—</b></span></div>
+          </div>
+          <div id="bp-plan">
+            <div class="bp-tools">
+              <h2>Схема подмеса</h2>
+              <div class="bp-actions">
+                <button type="button" id="bp-motion" aria-pressed="false" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h17m-4-4 4 4-4 4m7 6H5m4-4-4 4 4 4"/></svg>Потоки</button>
+                <button type="button" id="bp-zoom" aria-expanded="false" aria-label="Увеличить схему" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><span>Увеличить</span></button>
+              </div>
+            </div>
+            <div class="bp-figure" tabindex="0" aria-label="Схема узла подмеса с направлениями потока">
+<svg xmlns="http://www.w3.org/2000/svg" class="bp-drawing bp-wide" viewBox="0 0 840 389" role="img" aria-labelledby="scheme-840" font-family="Inter, Arial, sans-serif">
+  <title id="scheme-840" data-v="description">Схема подмеса перед циркуляционным насосом</title>
+  <rect x="0" y="0" width="840" height="389" fill="white"/>
+  <text x="174" y="19" text-anchor="start" font-size="16" font-weight="550" fill="#45586a">Выход из потребителя</text><text x="174" y="44" text-anchor="start" font-size="21" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="260"></text><text x="174" y="67" text-anchor="start" font-size="18" font-weight="600" fill="#16212c" data-v="loop" data-fit="260"></text>
+  <text x="827" y="19" text-anchor="end" font-size="16" font-weight="550" fill="#45586a">К источнику</text><text x="827" y="44" text-anchor="end" font-size="21" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="230"></text><text x="827" y="67" text-anchor="end" font-size="18" font-weight="600" fill="#16212c" data-v="feed" data-fit="230"></text>
+  <text x="174" y="333" text-anchor="start" font-size="16" font-weight="550" fill="#45586a">Вход в потребитель</text><text x="174" y="358" text-anchor="start" font-size="21" font-weight="700" fill="var(--mixed)" data-v="inlet" data-fit="260"></text><text x="174" y="381" text-anchor="start" font-size="18" font-weight="600" fill="#16212c" data-v="loop" data-fit="260"></text>
+  <text x="827" y="333" text-anchor="end" font-size="16" font-weight="550" fill="#45586a">От источника</text><text x="827" y="358" text-anchor="end" font-size="21" font-weight="700" fill="var(--supply)" data-v="source" data-fit="220"></text><text x="827" y="381" text-anchor="end" font-size="18" font-weight="600" fill="#16212c" data-v="feed" data-fit="220"></text>
+  <rect x="5" y="72" width="153" height="235" rx="5" stroke="#7790a4" stroke-width="1.8" fill="#f3f6f9"/>
+  <path d="M82 169.5V87H158 M158 292H82V209.5" fill="none" stroke="#dae2e9" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M82 169.5V87H158" fill="none" stroke="var(--return)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M158 292H82V209.5" fill="none" stroke="var(--mixed)" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="var(--return)"><path d="M-10 -9 9 0 -10 9Z" transform="translate(82 132.25) rotate(-90)"/></g><g fill="var(--mixed)"><path d="M-10 -9 9 0 -10 9Z" transform="translate(82 246.75) rotate(-90)"/></g>
+  <rect x="6" y="162.5" width="151" height="55" fill="#e4ecf3"/>
+  <text x="82" y="184.5" text-anchor="middle" font-size="18" font-weight="700" fill="#16212c">Потребитель</text>
+  <text x="82" y="205.5" text-anchor="middle" font-size="17" font-weight="600" fill="#34495e" data-v="power" data-fit="145"></text>
+  <g data-pipe="loop" fill="var(--return)"><path stroke="var(--return)" stroke-width="8" fill="none" stroke-linecap="round" d="M158 87H457"/><path class="bp-dashes" d="M158 87H457" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(313.5 87) rotate(0)"/></g>
+  <g data-pipe="feed" fill="var(--return)"><path stroke="var(--return)" stroke-width="8" fill="none" stroke-linecap="round" d="M457 87H827"/><path class="bp-dashes" d="M457 87H827" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(821 87) rotate(0)"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(554 87) rotate(0)"/></g>
+  <g data-pipe="bypass" fill="var(--return)"><path stroke="var(--return)" stroke-width="8" fill="none" stroke-linecap="round" d="M457 87V292"/><path class="bp-dashes" d="M457 87V292" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(457 145) rotate(90)"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(457 253) rotate(90)"/></g>
+  <g data-pipe="feed" fill="var(--supply)"><path stroke="var(--supply)" stroke-width="8" fill="none" stroke-linecap="round" d="M827 292H457"/><path class="bp-dashes" d="M827 292H457" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(548 292) rotate(180)"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(807 292) rotate(180)"/></g>
+  <g data-pipe="loop" fill="var(--mixed)"><path stroke="var(--mixed)" stroke-width="8" fill="none" stroke-linecap="round" d="M457 292H158"/><path class="bp-dashes" d="M457 292H158" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(184 292) rotate(180)"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(408 292) rotate(180)"/></g>
+  <g stroke="#3b5366" stroke-width="2" fill="#fff">
+    <path d="M153 76v22h5v-22z M159 76v22h5v-22z M153 281v22h5v-22z M159 281v22h5v-22z"/>
+  </g>
+  <circle cx="457" cy="87" r="8" fill="var(--return)"/>
+  <circle cx="457" cy="292" r="10" fill="var(--mixed)" stroke="white" stroke-width="2"/>
+  <g transform="translate(457 189.5) rotate(90)" fill="white" stroke="#30455b" stroke-width="2.1" stroke-linejoin="round"><path d="M-14 -14V14L14 0Z M14 -15V15"/></g><g transform="translate(681 87) rotate(0)" fill="white" stroke="#30455b" stroke-width="2.1" stroke-linejoin="round"><path d="M-14 -14V14L14 0Z M14 -15V15"/></g>
+  <text x="613" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#16212c">ОК1</text>
+  <text x="437" y="194.5" text-anchor="end" font-size="15" font-weight="600" fill="#16212c">ОК2</text>
+  <text x="494" y="163" text-anchor="start" font-size="16" font-weight="550" fill="#45586a">Байпас</text><text x="494" y="188" text-anchor="start" font-size="21" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="174"></text><text x="494" y="211" text-anchor="start" font-size="18" font-weight="600" fill="#16212c" data-v="bypass" data-fit="174"></text>
+  <g stroke="#40586d" stroke-width="2" fill="#fff">
+    <path d="M235 292V223 M681 235V292" fill="none"/>
+    <path d="M664 278v28l34 -28v28z" stroke-linejoin="round"/>
+    <path d="M235 223V162H337V118H681V235" fill="none" stroke="#7c8fa2" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <circle cx="343" cy="292" r="25"/>
+  </g>
+  <circle cx="235" cy="223" r="22" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="235" y="227.9" text-anchor="middle" font-size="14" font-weight="650" fill="#16212c">ТТ1</text>
+  <circle cx="337" cy="162" r="24" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="337" y="166.9" text-anchor="middle" font-size="14" font-weight="650" fill="#16212c">TIC1</text>
+  <circle cx="681" cy="235" r="16" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="681" y="240.25" text-anchor="middle" font-size="15" font-weight="650" fill="#16212c">М</text>
+  <text x="706" y="240" text-anchor="start" font-size="15" font-weight="600" fill="#16212c">РК1</text>
+  <path d="M320 292l36 -19v38Z" fill="var(--mixed)"/>
+  <text x="343" y="256" text-anchor="middle" font-size="17" font-weight="650" fill="#16212c">Н1</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="bp-drawing bp-narrow" viewBox="0 0 380 357" role="img" aria-labelledby="scheme-380" font-family="Inter, Arial, sans-serif">
+  <title id="scheme-380" data-v="description">Схема подмеса перед циркуляционным насосом</title>
+  <rect x="0" y="0" width="380" height="357" fill="white"/>
+  <text x="8" y="16" text-anchor="start" font-size="13" font-weight="550" fill="#45586a">От потребителя</text><text x="8" y="37" text-anchor="start" font-size="17" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="173"></text><text x="8" y="57" text-anchor="start" font-size="14" font-weight="600" fill="#16212c" data-v="loop" data-fit="173"></text>
+  <text x="367" y="16" text-anchor="end" font-size="13" font-weight="550" fill="#45586a">К источнику</text><text x="367" y="37" text-anchor="end" font-size="17" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="156"></text><text x="367" y="57" text-anchor="end" font-size="14" font-weight="600" fill="#16212c" data-v="feed" data-fit="156"></text>
+  <text x="8" y="302" text-anchor="start" font-size="13" font-weight="550" fill="#45586a">К потребителю</text><text x="8" y="323" text-anchor="start" font-size="17" font-weight="700" fill="var(--mixed)" data-v="inlet" data-fit="180"></text><text x="8" y="343" text-anchor="start" font-size="14" font-weight="600" fill="#16212c" data-v="loop" data-fit="180"></text>
+  <text x="367" y="302" text-anchor="end" font-size="13" font-weight="550" fill="#45586a">От источника</text><text x="367" y="323" text-anchor="end" font-size="17" font-weight="700" fill="var(--supply)" data-v="source" data-fit="151"></text><text x="367" y="343" text-anchor="end" font-size="14" font-weight="600" fill="#16212c" data-v="feed" data-fit="151"></text>
+  <rect x="5" y="66" width="94" height="221" rx="5" stroke="#7790a4" stroke-width="1.8" fill="#f3f6f9"/>
+  <path d="M52 156.5V81H99 M99 272H52V196.5" fill="none" stroke="#dae2e9" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M52 156.5V81H99" fill="none" stroke="var(--return)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M99 272H52V196.5" fill="none" stroke="var(--mixed)" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="var(--return)"><path d="M-10 -9 9 0 -10 9Z" transform="translate(52 122.75) rotate(-90)"/></g><g fill="var(--mixed)"><path d="M-10 -9 9 0 -10 9Z" transform="translate(52 230.25) rotate(-90)"/></g>
+  <rect x="6" y="149.5" width="92" height="55" fill="#e4ecf3"/>
+  <text x="52" y="171.5" text-anchor="middle" font-size="12" font-weight="700" fill="#16212c">Потребитель</text>
+  <text x="52" y="192.5" text-anchor="middle" font-size="13" font-weight="600" fill="#34495e" data-v="power" data-fit="86"></text>
+  <g data-pipe="loop" fill="var(--return)"><path stroke="var(--return)" stroke-width="6" fill="none" stroke-linecap="round" d="M99 81H218"/><path class="bp-dashes" d="M99 81H218" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(164.5 81) rotate(0)"/></g>
+  <g data-pipe="feed" fill="var(--return)"><path stroke="var(--return)" stroke-width="6" fill="none" stroke-linecap="round" d="M218 81H367"/><path class="bp-dashes" d="M218 81H367" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(361 81) rotate(0)"/></g>
+  <g data-pipe="bypass" fill="var(--return)"><path stroke="var(--return)" stroke-width="6" fill="none" stroke-linecap="round" d="M218 81V272"/><path class="bp-dashes" d="M218 81V272" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(218 126) rotate(90)"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(218 239) rotate(90)"/></g>
+  <g data-pipe="feed" fill="var(--supply)"><path stroke="var(--supply)" stroke-width="6" fill="none" stroke-linecap="round" d="M367 272H218"/><path class="bp-dashes" d="M367 272H218" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(256 272) rotate(180)"/></g>
+  <g data-pipe="loop" fill="var(--mixed)"><path stroke="var(--mixed)" stroke-width="6" fill="none" stroke-linecap="round" d="M218 272H99"/><path class="bp-dashes" d="M218 272H99" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 26" fill="none"/><path d="M-10 -9 9 0 -10 9Z" transform="translate(198 272) rotate(180)"/></g>
+  <g stroke="#3b5366" stroke-width="2" fill="#fff">
+    <path d="M94 70v22h5v-22z M100 70v22h5v-22z M94 261v22h5v-22z M100 261v22h5v-22z"/>
+  </g>
+  <circle cx="218" cy="81" r="6" fill="var(--return)"/>
+  <circle cx="218" cy="272" r="8" fill="var(--mixed)" stroke="white" stroke-width="2"/>
+  <g transform="translate(218 176.5) rotate(90)" fill="white" stroke="#30455b" stroke-width="2.1" stroke-linejoin="round"><path d="M-11 -11V11L11 0Z M11 -12V12"/></g><g transform="translate(313 81) rotate(0)" fill="white" stroke="#30455b" stroke-width="2.1" stroke-linejoin="round"><path d="M-11 -11V11L11 0Z M11 -12V12"/></g>
+  <text x="267" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="#16212c">ОК1</text>
+  <text x="201" y="181.5" text-anchor="end" font-size="12" font-weight="600" fill="#16212c">ОК2</text>
+  <text x="238" y="153" text-anchor="start" font-size="13" font-weight="550" fill="#45586a">Байпас</text><text x="238" y="174" text-anchor="start" font-size="17" font-weight="700" fill="var(--return)" data-v="outlet" data-fit="117"></text><text x="238" y="194" text-anchor="start" font-size="14" font-weight="600" fill="#16212c" data-v="bypass" data-fit="117"></text>
+  <g stroke="#40586d" stroke-width="2" fill="#fff">
+    <path d="M122 272V211 M313 226V272" fill="none"/>
+    <path d="M299 261v22l28 -22v22z" stroke-linejoin="round"/>
+    <path d="M122 211V141H171V109H361V205H313V226" fill="none" stroke="#7c8fa2" stroke-width="1.8" stroke-dasharray="6 5"/>
+    <circle cx="169" cy="272" r="17"/>
+  </g>
+  <circle cx="122" cy="211" r="16" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="122" y="214.85" text-anchor="middle" font-size="11" font-weight="650" fill="#16212c">ТТ1</text>
+  <circle cx="171" cy="141" r="18" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="171" y="144.85" text-anchor="middle" font-size="11" font-weight="650" fill="#16212c">TIC1</text>
+  <circle cx="313" cy="226" r="12" stroke="#415568" stroke-width="1.7" fill="#fff"/><text x="313" y="230.2" text-anchor="middle" font-size="12" font-weight="650" fill="#16212c">М</text>
+  <text x="332" y="231" text-anchor="start" font-size="12" font-weight="600" fill="#16212c">РК1</text>
+  <path d="M154 272l24 -13v26Z" fill="var(--mixed)"/>
+  <text x="169" y="246" text-anchor="middle" font-size="14" font-weight="650" fill="#16212c">Н1</text>
+</svg>
+            </div>
+            <p class="bp-explain" data-v="explain"></p>
+          </div>
+          <p class="bp-print-facts" data-v="printFacts"></p>
+          <p class="bp-print-facts">Н1 — насос, РК1 — регулирующий клапан, ОК1 и ОК2 — обратные клапаны, ТТ1 — датчик температуры, TIC1 — регулятор температуры.</p>
+        </section>
+      </div>
+      <div class="bp-more">
+        <details>
+          <summary>Как работает узел подмеса</summary>
+          <div>
+            <p>Насос Н1 подаёт жидкость в потребитель. На выходе поток разделяется. Одна часть возвращается к источнику, другая проходит через байпас и смешивается со свежей подачей перед насосом.</p>
+            <p>Датчик ТТ1 измеряет температуру после насоса. Регулятор TIC1 управляет клапаном РК1 на линии от источника. Обратные клапаны ОК1 и ОК2 задают направление потока в обратной линии и байпасе.</p>
+            <p>При охлаждении источник холоднее обратного потока, при нагреве — горячее. Температура после подмеса всегда лежит между этими двумя значениями.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Формулы и допущения</summary>
+          <div>
+            <p>Обозначим расход через потребителя как G, температуру от источника как T₁, на входе в потребитель как T₂, а на выходе как T₃. Все расходы указаны в м³/ч.</p>
+            <p class="bp-eq">G<sub>байпас</sub> = G × (T₂ − T₁) / (T₃ − T₁)<br>G<sub>источник</sub> = G − G<sub>байпас</sub><br>Q = ρ × cₚ × G × |T₃ − T₂| / 3600</p>
+            <p data-v="equation"></p>
+            <p>Если известны расходы, T₂ равна средневзвешенной температуре двух потоков. При известной нагрузке Q в кВт перепад на потребителе равен 3600 × Q / (ρ × cₚ × G).</p>
+            <p>В обеих ветвях циркулирует одна жидкость. Для воды и растворов гликолей плотность ρ и удельную теплоёмкость cₚ принимаем при температуре на входе в потребитель и считаем одинаковыми для всех ветвей. Для глицерина 50 % приняты 1 130 кг/м³ и 3,15 кДж/(кг·К). Для другой жидкости укажите паспортные значения и проверьте её рабочий диапазон температур.</p>
+            <p>Расчёт справедлив для установившегося режима без фазового перехода. Нагрев в насосе и теплообмен с окружающей средой не учтены. Доля потока через клапан не определяет процент его открытия. Для подбора клапана нужен перепад давления.</p>
+          </div>
+        </details>
+      </div>
+      <nav class="bp-related" aria-label="Связанные расчёты">
+        <a href="/kalkulyatory.html">Все калькуляторы</a>
+        <a href="/kalkulyatory.html#smeshenie-vody">Смешение потоков воды</a>
+        <a href="/kalkulyatory.html#diametr-truby">Внутренний диаметр трубы</a>
+        <a href="/kalkulyatory.html#poteri-davleniya">Потери давления</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="foot-brand" href="/"><img src="/assets/img/mark.svg" width="32" height="32" alt=""><span><b>Cooling</b> Consult</span></a>
+        <p>Инженерный консалтинг: холодоснабжение и водооборотные циклы. Санкт-Петербург, работаем по всей России.</p>
+      </div>
+      <nav class="foot-col" aria-label="Услуги">
+        <h2>Услуги</h2>
+        <a href="/uslugi-teo.html">ТЭО</a>
+        <a href="/uslugi-obsledovanie.html">Обследование систем</a>
+        <a href="/uslugi-ekspertiza-tkp.html">Анализ предложений</a>
+        <a href="/uslugi-proverka-rd.html">Проверка документации</a>
+        <a href="/uslugi-tendery-otbor.html">Тендеры и квалификация</a>
+        <a href="/uslugi.html">Все услуги</a>
+      <a href="/inzhenernyy-tsentr.html">Инженерный центр</a>
+      </nav>
+      <nav class="foot-col" aria-label="Оборудование">
+        <h2>Оборудование</h2>
+        <a href="/equipment-teploobmenniki.html">Теплообменники</a>
+        <a href="/equipment-nasosy.html">Насосное оборудование</a>
+        <a href="/equipment-zip.html">ЗИП</a>
+        <a href="/equipment-gradirni.html">Градирни</a>
+        <a href="/equipment-chillery.html">Чиллеры</a>
+        <a href="/equipment-emkosti.html">Емкости</a>
+      </nav>
+      <div class="foot-col foot-col--mono">
+        <h2>Контакты</h2>
+        <a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a>
+        <a href="tel:+78126407947">8 812 640 79 47</a>
+        <a href="https://t.me/Cooling_C" target="_blank" rel="noopener">Telegram @Cooling_C</a>
+        <a href="https://t.me/PROM_Holod" target="_blank" rel="noopener">Канал «ПРОМ Холод»</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cooling Consult · ИП Лозинский Р. М.</span>
+      <nav class="foot-legal" aria-label="Документы">
+        <a href="/privacy.html">Политика конфиденциальности</a>
+        <a href="/personal-data.html">Обработка персональных данных</a>
+        <a href="/cookies.html">Файлы cookie</a>
+        <a href="/terms.html">Пользовательское соглашение</a>
+      </nav>
+    </div>
+    <p class="foot-disclaimer">Информация на сайте носит справочный характер, может меняться и не является публичной офертой (ст. 437 ГК РФ). Точные характеристики, сроки и цены — по запросу в компании.</p>
+    <p class="foot-owner">Владелец сайта — ИП Лозинский Роман Михайлович, ИНН 781103395000, ОГРНИП 325784700156934, г. Санкт-Петербург. Обращения правообладателей — <a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a>.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js?v=20261116-contact-only" defer></script>
+<aside class="cookie" id="cookie-notice" aria-label="Информация о файлах cookie">
+  <p>Сайт не использует cookies для аналитики и рекламы. Браузер запоминает закрытие этого уведомления до конца сессии вкладки. <a href="/cookies.html">О файлах cookie</a></p>
+  <div class="acts"><button class="btn btn--primary" type="button">Понятно</button></div>
+</aside>
+<script src="/assets/js/cookie-notice.js?v=20261130" defer></script>
+</body>
+</html>
