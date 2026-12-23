@@ -1,7 +1,7 @@
 /* Каталог и карточки услуг Cooling Consult */
-.cc-prices [hidden]{display:none!important}
-.cc-prices .wrap{padding-top:32px;padding-bottom:56px}
-.cc-prices .crumbs{margin-bottom:20px}
+.cc-services [hidden]{display:none!important}
+.cc-services .wrap{padding-top:32px;padding-bottom:56px}
+.cc-services .crumbs{margin-bottom:20px}
 .cc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
 .cc-head h1{font-size:clamp(38px,4.2vw,58px);letter-spacing:-.04em;line-height:1.08}
 .cc-intro{font-size:17px;color:var(--ink-2);line-height:1.55;max-width:730px;margin-top:12px}
@@ -21,12 +21,10 @@
 .cc-icon{color:var(--blueprint);width:38px;flex-shrink:0}
 .cc-col__title{font-size:clamp(18px,1.58vw,22px);font-weight:700;letter-spacing:-.025em;line-height:1.21;overflow-wrap:anywhere;text-wrap:balance}
 .cc-description{color:var(--ink-2);font-size:15px;padding:0 20px 20px;line-height:1.5}
-.cc-link{display:flex;flex-direction:column;justify-content:space-between;gap:7px;position:relative;padding:16px 46px 16px 20px;min-height:108px;line-height:1.4;transition:background .16s,color .16s;scroll-margin-top:calc(var(--hdr-h) + 108px)}
+.cc-link{display:flex;flex-direction:column;justify-content:center;position:relative;padding:16px 46px 16px 20px;min-height:78px;line-height:1.4;transition:background .16s,color .16s;scroll-margin-top:calc(var(--hdr-h) + 108px)}
 .cc-link::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:var(--line)}
 li:last-child>.cc-link::after{display:none}
 .cc-link__name{font-size:16px;font-weight:600;letter-spacing:-.012em;overflow-wrap:anywhere;text-wrap:pretty}
-.cc-cost{display:flex;gap:2px 6px;flex-wrap:wrap;font-size:14px;color:var(--muted);align-items:baseline}
-.cc-cost strong{font-size:15px;line-height:1.35;color:var(--blueprint);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .cc-go{position:absolute;width:18px;height:18px;top:19px;right:18px;color:var(--muted)}
 .cc-link:hover,.cc-link:focus-visible,.cc-all:hover,.cc-all:focus-visible{background:var(--blueprint-mist);color:var(--blueprint)}
 .cc-link:focus-visible,.cc-all:focus-visible{outline-offset:-3px}
@@ -51,9 +49,15 @@ li:last-child>.cc-link::after{display:none}
 .cc-summary .page-hero__main .eyebrow{margin-top:0}
 .cc-service .cc-summary h1{font-size:clamp(32px,3.55vw,52px);line-height:1.1;letter-spacing:-.037em;overflow-wrap:anywhere;text-wrap:pretty}
 .cc-summary .lead{font-size:18px;max-width:730px}
+.cc-overview{display:grid;gap:14px;min-width:0}
+.cc-example{background:var(--surface);border:1px solid var(--line-strong);padding:19px 22px}
+.cc-example h2{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:-.015em}
+.cc-example h2 svg{color:var(--blueprint);flex:none}
+.cc-example__files:empty{display:none}
+.cc-example__files:not(:empty){border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;gap:10px}
+.cc-example__files a{color:var(--blueprint);overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 .cc-summary .params{align-self:start;border:1px solid var(--line-strong);border-top:3px solid var(--blueprint);max-width:100%;min-width:0}
 .cc-summary .params__row{padding:18px 22px;gap:7px}
-.cc-summary .cc-cost strong{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.04em}
 .cc-summary .params__v--sm{font-size:16px}
 .cc-summary .params__m{font-size:15px}
 .cc-service .sec-body{gap:32px}
@@ -92,13 +96,12 @@ li:last-child>.cc-link::after{display:none}
 }
 @media(min-width:740px) and (max-width:1050px){
   .cc-link{flex-direction:row;align-items:center;gap:20px;padding:19px 48px 19px 18px}
-  .cc-cost{flex-shrink:0}
   .cc-go{top:calc(50% - 9px)}
 }
 @media(max-width:767px){
-  .cc-prices .wrap,.cc-service .page-hero .wrap{padding-top:20px;padding-bottom:32px}
+  .cc-services .wrap,.cc-service .page-hero .wrap{padding-top:20px;padding-bottom:32px}
   .cc-home .wrap{padding-top:42px}
-  .cc-prices .crumbs,.cc-service .crumbs{margin-bottom:18px}
+  .cc-services .crumbs,.cc-service .crumbs{margin-bottom:18px}
   .cc-head h1{font-size:34px}
   .cc-intro{font-size:15px;margin-top:8px}
   .cc-link{padding:14px 38px 14px 16px}
@@ -110,7 +113,7 @@ li:last-child>.cc-link::after{display:none}
   .cc-summary .page-hero__main{gap:14px}
   .cc-summary .lead{font-size:16px}
   .cc-service .cc-summary h1{font-size:clamp(24px,7vw,32px)}
-  .cc-summary .params__row{padding:15px 16px}
+  .cc-summary .params__row,.cc-example{padding:15px 16px}
   .cc-contact{flex-direction:column;align-items:stretch;padding:18px;font-size:15px}
   .cc-service .sec:not(.page-hero)>.wrap{padding-top:30px;padding-bottom:30px}
   .cc-service .sec-body{gap:20px}
@@ -124,9 +127,8 @@ li:last-child>.cc-link::after{display:none}
 .cc-service .split__side .h3,.cc-service .split__side .link-arrow{overflow-wrap:anywhere;white-space:normal}
 .cc-service .split__side .link-arrow{max-width:100%}
 .cc-catalog li[id]{scroll-margin-top:calc(var(--hdr-h) + 108px)}
-.cc-prices .cc-link{justify-content:center}
-.cc-home .cc-link{min-height:100px}
-.cc-prices .cc-go{top:calc(50% - 9px)}
+.cc-home .cc-link{min-height:78px}
+.cc-go{top:calc(50% - 9px)}
 .cc-col:target{outline:0}
 .cc-col:target .cc-col__head{background:var(--blueprint-mist)}
 @media(min-width:1024px) and (max-width:1260px){
