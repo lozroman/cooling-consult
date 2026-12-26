@@ -791,10 +791,35 @@ function towerInfo(k){
  return top+mainhtml(intro+`<div class="cc-info"><div class="cc-sketch">${photo(views.length&&I[cut]?cut:cover,nameT+(views.length&&I[cut]?' в разрезе':''))}</div><div class="cc-copy">${eyebrow(tCategory(k))}<h2>Особенности конструкции</h2><p>${safe(P[48].all61[k].caption)}</p><ul>${join(f.slice(0,3),t=>`<li>${safe(t)}</li>`)}</ul><p>${safe(f[3])}</p><div class="ctas">${goLink(48,'Все типы','ghost')}${goLink(73,'Подобрать способ охлаждения','btn')}</div></div></div><div class="related">${towerFacts61(k)}${head('Инструменты проектирования')}${linkList([...(id?[id]:[]),72,47])}${calcLink(k>=8?0:6)}</div>`);
 }
 function factoryBlock(i){
- const groups=i===9?[['hybrid-tower','Гибридная',11],['axial-end','Торцевой вентилятор',19],['cooling-tower','Компактная',27],['direct-tower','Верхний вентилятор',35]]:[['plastic-tank','Вертикальная пластиковая',21],['steel-tank','Горизонтальная металлическая',24]];
- return `<div id="models" class="cc-equipment">${head(i===9?'Градирни в 3D':'Ёмкости в 3D')}`+
- originalRow(groups,i===9?'Конструкции градирен':'Модели ёмкостей',i===9?'cc-factory':'')+
- `<div class="cc-texts">${join(groups,([id,title,n],j)=>`<div data-text="${id}" ${j?'hidden':''}><h3>${safe(P[i].b[n][1])}</h3><p>${safe(P[i].b[n+1][1])}</p>`+(i===9?`<ul>${join(P[i].b.slice(n+3,n+6),b=>`<li>${safe(b[1])}</li>`)}</ul>`:'')+`</div>`)}<p>${safe(P[i].b[i===9?41:27][1])}</p></div></div>`
+ const tower=i===9;
+ const existing=(id,label,n)=>[id,label,P[i].b[n][1].replace('емкость','ёмкость'),P[i].b[n+1][1],
+   tower?P[i].b.slice(n+3,n+6).map(b=>b[1]):[]];
+ const groups=tower?[
+   existing('hybrid-tower','Гибридная',11),
+   existing('axial-end','Торцевой вентилятор',19),
+   existing('cooling-tower','Компактная',27),
+   existing('direct-tower','Верхний вентилятор',35),
+   ['closed-tower','Закрытая градирня','Закрытая градирня',
+    'Технологическая жидкость движется внутри змеевика. Насос подаёт воду из поддона на наружную поверхность труб. Часть воды испаряется, охлаждая жидкость в замкнутом контуре.',
+    ['Змеевик и коллекторы','Насос орошения и форсунки','Вентиляторный блок и каплеуловитель']],
+   ['crossflow','Поперечноточная градирня','Поперечноточная градирня',
+    'Вода из двух верхних ванн стекает по оросителю. Воздух проходит через него с боков поперёк потока воды. Вентилятор вытягивает влажный воздух вверх через центральную камеру.',
+    ['Водораспределительные ванны','Два блока плёночного оросителя','Осевой вентилятор с прямым приводом']],
+   ['centrifugal-tower','Центробежный вентилятор','Градирня с центробежным вентилятором',
+    'Два рабочих колеса на общем валу нагнетают воздух под ороситель. Воздух поднимается навстречу воде, которую распределяют форсунки. В разрезе видны спиральные корпуса и ременная передача.',
+    ['Радиальные рабочие колёса','Электродвигатель и ременная передача','Ороситель и каплеуловитель']]
+ ]:[
+   existing('plastic-tank','Вертикальная пластиковая',21),
+   existing('steel-tank','Горизонтальная металлическая',24)
+ ];
+ const note=tower?'В разрезе видны внутренние узлы градирни. Компоновку и исполнение подбираем под условия вашего объекта.':
+    'В разрезе видны внутреннее устройство и уровень воды. В настройках можно изменить габариты ёмкости и посмотреть, как изменится её объём.';
+ return `<div id="models" class="cc-equipment">${head(tower?'Градирни в 3D':'Ёмкости в 3D')}`+
+ originalRow(groups,tower?'Конструкции градирен':'Модели ёмкостей',tower?'cc-factory cc-towers':'cc-factory cc-tanks')+
+ `<div class="cc-texts">${join(groups,([id,label,title,description,parts],j)=>
+   `<div data-text="${id}"${j?' hidden':''}><h3>${safe(title)}</h3><p>${safe(description)}</p>`+
+   (parts.length?`<ul>${join(parts,part=>`<li>${safe(part)}</li>`)}</ul>`:'')+'</div>')}`+
+ `<p>${safe(note)}</p></div></div>`
 }
 function layoutView(){
  const article=P[53];
@@ -819,7 +844,8 @@ async function setNative(root,id){
  leaveNative();
  if(root.classList.contains('cc-max'))document.body.classList.add('cc-lock');
  const token=ccVersion;
- let short=['hybrid-tower','axial-end','cooling-tower','direct-tower'].includes(id);
+ const catalog=!!root.closest('.cc-equipment');
+ let short=catalog||['hybrid-tower','axial-end','cooling-tower','direct-tower'].includes(id);
  root.dataset.source=id;root.classList.toggle('cc-factory',short);
  if(root.classList.contains('m6-types')){
    const bench=['natural-tower','axial-tower','centrifugal-tower','open-tower','closed-tower','field-tower','drycooler'].includes(id);
@@ -832,7 +858,7 @@ async function setNative(root,id){
  const currentFrame=$('.cc-frame',root),frame=currentFrame.cloneNode(false);
  frame.removeAttribute('src');frame.style.removeProperty('height');
  const chosen=$(`[data-choose="${id}"]`,root);
- if(chosen)frame.title=chosen.textContent;
+ if(chosen)frame.title=$('[data-text="'+id+'"] h3')?.textContent||chosen.textContent;
  currentFrame.replaceWith(frame);
  const status=$('.cc-loading',root);
  status.classList.remove('failed');const label=$('span',status)||status;
@@ -843,7 +869,8 @@ async function setNative(root,id){
  try{
   let src;
   if(currentMode()){
-    src=(document.body.dataset.prefix||'')+'assets/interactive/'+id+'.html'
+    src=(document.body.dataset.prefix||'')+'assets/interactive/'+
+      (catalog?'catalog.html?model='+encodeURIComponent(id):id+'.html')
   }else{
     const pack=await waitForFile6(id);
     if(token!==ccVersion||!root.isConnected)return;
@@ -1131,7 +1158,7 @@ function process61(i){
  return `<section class="related split step61"><div><h2>${safe(title)}</h2><p class="sub">${safe(p)}</p></div><div>${join(items,(s,j)=>`<div class="rowlink"><span>0${j+1}</span> ${safe(s)}</div>`)}<p>${safe(notes)}</p></div></section>`
 }
 function spares(){
- return mainhtml(pagetop(P[8].title61,P[8].explainer[0]+' '+P[8].aside61,[5],'Запасные части')+`<div class="grid two library-grid">${join([94,95,96,97],i=>`<a class="model" href="${path(i)}">${thumb('zpic'+i+'_0',name(i))}<h3>${name(i)}</h3><p>${safe(P[i].card61)}</p><dl class="zfact61">${join(P[i].spec61||[],([a,b])=>`<div><dt>${safe(a)}</dt><dd>${safe(b)}</dd></div>`)}</dl></a>`)}</div>`+process61(8)+`<div class="related">${head('О подборе запчастей',4,'Все статьи')}${linkList(range(67,71))}</div>`)
+ return mainhtml(pagetop(name(8),P[8].explainer[0]+' '+P[8].aside61,[5])+`<div class="grid two library-grid">${join([94,95,96,97],i=>`<a class="model" href="${path(i)}">${thumb('zpic'+i+'_0',name(i))}<h3>${name(i)}</h3><p>${safe(P[i].card61)}</p><dl class="zfact61">${join(P[i].spec61||[],([a,b])=>`<div><dt>${safe(a)}</dt><dd>${safe(b)}</dd></div>`)}</dl></a>`)}</div>`+process61(8)+`<div class="related">${head('О подборе запчастей',4,'Все статьи')}${linkList(range(67,71))}</div>`)
 }
 function spare61(i){
  const p=P[i];

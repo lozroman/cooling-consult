@@ -76,6 +76,24 @@
   #loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0d1114;
     z-index:20;font-size:13px;color:var(--txt2)}
   @media (max-width:900px){#ui{width:296px}#tgl{left:306px}#legend{display:none}#hdr h1 span{display:none}}
+  @media(max-width:900px){
+    #ui{width:min(300px,calc(100vw - 56px));z-index:8}
+    #tgl{left:min(310px,calc(100vw - 46px));z-index:9;width:36px;height:36px}
+    #hdr h1 span,#legend{display:none}
+    #hdr h1{font-size:14px;line-height:1.2}
+    #hdr{padding-inline:12px}
+    #views{top:64px;left:54px;right:9px;justify-content:flex-end;flex-flow:row wrap;gap:4px}
+    #views .btn,#views .btn.cut{margin:0;min-width:0;font-size:11px;padding:7px}
+    #ui:not(.hidden)~#views{visibility:hidden}
+    #hud{font-size:10px;bottom:6px;max-width:95%}
+  }
+  #hdr{background:#142538}
+  #hdr h1 span{color:#c5d4e5}
+  #hdr .mark{background:#599afe}
+  #views #cutbtn{background:#142538;color:white;border:1px solid #639df3}
+  #views #cutbtn.on{background:#1252cc;color:white}
+  #app canvas{touch-action:none}
+  @media(max-width:450px){#hdr h1{white-space:normal}}
 </style>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head>
 <body>
@@ -124,7 +142,6 @@
   <div class="row"><label>Патрубки и фланцы</label><input type="color" id="c_pipe"></div>
   <div class="row"><label>Кожух изоляции</label><input type="color" id="c_mesh"></div>
   <div class="row"><label>Вода</label><input type="color" id="c_water"></div>
-  <div class="row"><label>Шильд Wheil PRO</label><input type="color" id="c_plate"></div>
   <div class="row"><label>Фон сцены</label><input type="color" id="c_bg"></div>
   <div class="row"><label>Металличность</label><input type="range" id="metal" min="0" max="100" step="1"><span class="num" id="metal_v"></span></div>
   <div class="row"><label>Матовость</label><input type="range" id="rough" min="0" max="100" step="1"><span class="num" id="rough_v"></span></div>
@@ -135,7 +152,6 @@
   <div class="chk"><input type="checkbox" id="EDG" checked><label for="EDG">Рёбра (технический контур)</label></div>
   <div class="chk"><input type="checkbox" id="DIM"><label for="DIM">Габаритные размеры</label></div>
   <div class="chk"><input type="checkbox" id="GRD" checked><label for="GRD">Сетка и тень</label></div>
-  <div class="chk"><input type="checkbox" id="PLATE" checked><label for="PLATE">Шильд Wheil PRO</label></div>
 </div></details>
 
 <details class="grp" open><summary>Паспорт (по чертежу)</summary><div class="body">
@@ -149,7 +165,7 @@
 <div class="note" id="note"></div>
 </div>
 
-<button id="tgl" title="Панель">≡</button>
+<button id="tgl" title="Параметры ёмкости" aria-label="Параметры ёмкости" aria-controls="ui" aria-expanded="true">≡</button>
 
 <div id="views">
   <button class="btn" id="cutbtn">РАЗРЕЗ</button>
@@ -200,23 +216,23 @@ var DEF={LEN:D.L,RAD:D.R,TS:D.TS,TD:D.TD,FILL:85,INS:D.INS};
    2. ЦВЕТОВЫЕ СХЕМЫ
    ===================================================================== */
 var PRESETS=[
- {n:'Грунт ГФ-21',   c:{panel:'#b9b2a0',frame:'#a49b87',base:'#5a5f55',beam:'#6c757b',pipe:'#3c464d',mesh:'#c3ccd2',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:38,r:62},
- {n:'Оцинковка',     c:{panel:'#c3ccd2',frame:'#aab4ba',base:'#4a555d',beam:'#5c6b45',pipe:'#3c464d',mesh:'#d5dde2',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:62,r:42},
- {n:'RAL 7035',      c:{panel:'#d3d5d1',frame:'#c2c5c1',base:'#7f8683',beam:'#6a716c',pipe:'#55595a',mesh:'#dcdedb',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:30,r:62},
- {n:'Wheil зелёный', c:{panel:'#cdd8c4',frame:'#b6c4aa',base:'#4c6b25',beam:'#5c8a25',pipe:'#3a443c',mesh:'#d7e0cd',water:'#2a86c4',plate:'#ffffff',bg:'#0e1310'},m:40,r:52},
- {n:'Нержавейка',    c:{panel:'#cdd5da',frame:'#b8c1c7',base:'#8c979d',beam:'#77828a',pipe:'#8a949a',mesh:'#dfe5e9',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:90,r:22},
- {n:'RAL 5015 синий',c:{panel:'#2b6ca3',frame:'#22598a',base:'#17415f',beam:'#143a52',pipe:'#3c464d',mesh:'#c3ccd2',water:'#39b0e0',plate:'#ffffff',bg:'#0b1016'},m:45,r:48},
- {n:'Графит',        c:{panel:'#4e565b',frame:'#434a4f',base:'#2b3135',beam:'#343b3f',pipe:'#262c2f',mesh:'#8e979c',water:'#2a86c4',plate:'#ffffff',bg:'#0a0d10'},m:62,r:44},
- {n:'RAL 9003 белый',c:{panel:'#f1f3f2',frame:'#e2e5e4',base:'#9aa2a4',beam:'#848c8e',pipe:'#6a7274',mesh:'#f6f8f7',water:'#2a86c4',plate:'#ffffff',bg:'#101519'},m:22,r:58}
+ {n:'Грунт ГФ-21',   c:{panel:'#b9b2a0',frame:'#a49b87',base:'#5a5f55',beam:'#6c757b',pipe:'#3c464d',mesh:'#c3ccd2',water:'#2a86c4',bg:'#0d1114'},m:38,r:62},
+ {n:'Оцинковка',     c:{panel:'#c3ccd2',frame:'#aab4ba',base:'#4a555d',beam:'#5c6b45',pipe:'#3c464d',mesh:'#d5dde2',water:'#2a86c4',bg:'#0d1114'},m:62,r:42},
+ {n:'RAL 7035',      c:{panel:'#d3d5d1',frame:'#c2c5c1',base:'#7f8683',beam:'#6a716c',pipe:'#55595a',mesh:'#dcdedb',water:'#2a86c4',bg:'#0d1114'},m:30,r:62},
+ {n:'Зелёный', c:{panel:'#cdd8c4',frame:'#b6c4aa',base:'#4c6b25',beam:'#5c8a25',pipe:'#3a443c',mesh:'#d7e0cd',water:'#2a86c4',bg:'#0e1310'},m:40,r:52},
+ {n:'Нержавейка',    c:{panel:'#cdd5da',frame:'#b8c1c7',base:'#8c979d',beam:'#77828a',pipe:'#8a949a',mesh:'#dfe5e9',water:'#2a86c4',bg:'#0d1114'},m:90,r:22},
+ {n:'RAL 5015 синий',c:{panel:'#2b6ca3',frame:'#22598a',base:'#17415f',beam:'#143a52',pipe:'#3c464d',mesh:'#c3ccd2',water:'#39b0e0',bg:'#0b1016'},m:45,r:48},
+ {n:'Графит',        c:{panel:'#4e565b',frame:'#434a4f',base:'#2b3135',beam:'#343b3f',pipe:'#262c2f',mesh:'#8e979c',water:'#2a86c4',bg:'#0a0d10'},m:62,r:44},
+ {n:'RAL 9003 белый',c:{panel:'#f1f3f2',frame:'#e2e5e4',base:'#9aa2a4',beam:'#848c8e',pipe:'#6a7274',mesh:'#f6f8f7',water:'#2a86c4',bg:'#101519'},m:22,r:58}
 ];
 var GK=['panel','frame','base','beam','pipe','mesh'];
-var CC=GK.concat(['water','plate','bg']);
-var CK=['CUT','WATER','PART','RING','INSUL','PLAT','NOZ','SUP','ROT','EDG','DIM','GRD','PLATE'];
+var CC=GK.concat(['water','bg']);
+var CK=['CUT','WATER','PART','RING','INSUL','PLAT','NOZ','SUP','ROT','EDG','DIM','GRD'];
 var FK=['LEN','RAD','TS','TD','FILL','INS'];
 
 var P={preset:0,c:Object.assign({},PRESETS[0].c),metal:PRESETS[0].m,rough:PRESETS[0].r,
        CUT:false,WATER:true,PART:true,RING:true,INSUL:false,PLAT:true,NOZ:true,SUP:true,
-       ROT:true,EDG:true,DIM:false,GRD:true,PLATE:true};
+       ROT:true,EDG:true,DIM:false,GRD:true};
 FK.forEach(function(k){P[k]=DEF[k];});
 
 /* =====================================================================
@@ -275,27 +291,9 @@ cv.addEventListener('touchend',function(){pinch=0;});
 /* =====================================================================
    4. МАТЕРИАЛЫ
    ===================================================================== */
-function plateTex(){
-  var c=document.createElement('canvas');c.width=1024;c.height=310;var g=c.getContext('2d');
-  g.fillStyle='#111619';g.fillRect(0,0,1024,310);
-  g.strokeStyle='#8DC63F';g.lineWidth=12;g.strokeRect(6,6,1012,298);
-  g.fillStyle='#8DC63F';
-  for(var r=0;r<3;r++)for(var q=0;q<3;q++){var cx=96+q*54,cy=92+r*62;
-    g.beginPath();g.moveTo(cx,cy-25);g.bezierCurveTo(cx+20,cy-2,cx+18,cy+23,cx,cy+23);
-    g.bezierCurveTo(cx-18,cy+23,cx-20,cy-2,cx,cy-25);g.fill();}
-  var f1='700 146px "Segoe UI", Arial, sans-serif', f2='700 94px "Segoe UI", Arial, sans-serif';
-  g.font=f1;var w1=g.measureText('Wheil').width; g.font=f2;var w2=g.measureText('PRO').width;
-  var gap=28,x0=282+(1024-282-40-(w1+gap+w2))/2;
-  g.textBaseline='middle';
-  g.font=f1;g.fillStyle='#ffffff';g.fillText('Wheil',x0,156);
-  g.font=f2;g.fillStyle='#8DC63F';g.fillText('PRO',x0+w1+gap,166);
-  var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
-}
-var PLATE_TEX=plateTex();
 function M(){return new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.5,side:THREE.DoubleSide});}
 var MAT={
   dark:new THREE.MeshStandardMaterial({color:0x0d1013,metalness:.2,roughness:.9}),
-  plate:new THREE.MeshStandardMaterial({map:PLATE_TEX,metalness:.35,roughness:.5,side:THREE.DoubleSide}),
   water:new THREE.MeshStandardMaterial({color:0x2a86c4,metalness:.15,roughness:.18,transparent:true,
         opacity:.55,side:THREE.DoubleSide,depthWrite:false}),
   insul:new THREE.MeshStandardMaterial({color:0xc3ccd2,metalness:.5,roughness:.5,transparent:true,
@@ -310,7 +308,6 @@ function applyColors(){
   MAT.pipe.metalness=Math.min(1,m+.25);
   MAT.insul.color.set(P.c.mesh);
   MAT.water.color.set(P.c.water);
-  MAT.plate.color.set(P.c.plate);
   scene.background.set(P.c.bg); scene.fog.color.set(P.c.bg);
 }
 
@@ -609,18 +606,6 @@ function buildInsul(){
   });
 }
 
-function buildPlate(){
-  if(P.CUT) return;
-  var w=Math.min(G.L*0.16,1900), h=w*0.30, fi=0.38;
-  [1,-1].forEach(function(s){
-    var g=new THREE.Group(); g.rotation.y=(s>0?0:Math.PI);
-    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),MAT.plate);
-    m.position.set(-G.L*0.20*s,0,(G.R+10)*Math.cos(fi));
-    m.rotation.x=-fi;
-    m.position.y=(G.R+10)*Math.sin(fi);
-    g.add(m); g.position.y=G.axis; gS.add(g);
-  });
-}
 function build(){
   if(gS){root.remove(gS);root.remove(gE);root.remove(gD);}
   gS=new THREE.Group();gE=new THREE.Group();gD=new THREE.Group();
@@ -631,7 +616,6 @@ function build(){
   if(P.PLAT) buildPlatforms();
   if(P.NOZ)  buildNozzles();
   if(P.INSUL)buildInsul();
-  if(P.PLATE)buildPlate();
   var sc=key.shadow.camera;
   sc.left=-G.L; sc.right=G.L; sc.top=G.H*1.5; sc.bottom=-G.H*0.6; sc.near=100; sc.far=60000;
   sc.updateProjectionMatrix();
@@ -818,7 +802,7 @@ document.getElementById('reset').addEventListener('click',function(){
   P.preset=0;P.c=Object.assign({},PRESETS[0].c);P.metal=PRESETS[0].m;P.rough=PRESETS[0].r;
   FK.forEach(function(k){P[k]=DEF[k];});
   P.CUT=false;P.WATER=true;P.PART=true;P.RING=true;P.INSUL=false;P.PLAT=true;P.NOZ=true;P.SUP=true;
-  P.ROT=true;P.EDG=true;P.DIM=false;P.GRD=true;P.PLATE=true;
+  P.ROT=true;P.EDG=true;P.DIM=false;P.GRD=true;
   CK.forEach(function(k){var el=document.getElementById(k); if(el)el.checked=P[k];});
   syncColors();syncFans();markPreset();syncCut();build();setView('iso');
   auto=true;document.getElementById('ROT').checked=true;P.ROT=true;});
@@ -827,7 +811,7 @@ document.getElementById('png').addEventListener('click',function(){
   var a=document.createElement('a');a.download='RGSN-45_3D.png';
   a.href=renderer.domElement.toDataURL('image/png');a.click();});
 document.getElementById('tgl').addEventListener('click',function(){
-  document.getElementById('ui').classList.toggle('hidden');onResize();});
+  var hidden=document.getElementById('ui').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!hidden));document.getElementById('ui').inert=hidden;onResize();});
 
 function setFov(f){camera.fov=f;camera.updateProjectionMatrix();}
 function setView(v){
@@ -847,8 +831,13 @@ window.__cam=function(th,ph,r,tx,ty,tz,fov){
   if(fov)setFov(fov); sph.th=th;sph.ph=ph;sph.r=r;tgt.set(tx,ty,tz);updCam();};
 window.__cut=function(v){P.CUT=!!v;syncCut();build();};
 
-function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);}
+function onResize(){
+  var ui=document.getElementById('ui');
+  var inset=innerWidth>900&&!ui.classList.contains('hidden')?ui.offsetWidth:0;
+  document.getElementById('app').style.left=inset+'px';
+  camera.aspect=(innerWidth-inset)/innerHeight;
+  camera.zoom=Math.min(1,camera.aspect*.73);camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth-inset,innerHeight);}
 addEventListener('resize',onResize);
 
 document.getElementById('note').innerHTML=
@@ -865,6 +854,7 @@ function loop(){
   if(auto){sph.th+=dt*0.18;updCam();}
   renderer.render(scene,camera);
 }
+if(innerWidth<=900)document.getElementById('tgl').click();
 syncColors();syncFans();markPreset();syncCut();build();onResize();setView('iso');
 auto=true;document.getElementById('ROT').checked=true;P.ROT=true;
 document.getElementById('loader').style.display='none';

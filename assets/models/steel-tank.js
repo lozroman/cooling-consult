@@ -1,6 +1,6 @@
 /* Anonymous equipment geometry adapted from the supplied model. */
 window.CCEquipmentFactories=window.CCEquipmentFactories||{};
-window.CCEquipmentFactories.steelTank=function(THREE){
+window.CCEquipmentFactories.steelTank=function(THREE,section){
 'use strict';
 var D={
   L:10400, R:1200, TS:6, TD:8,          /* габарит, радиус, толщины */
@@ -20,10 +20,10 @@ var D={
   INS:200, CLAD:0.7,                    /* изоляция + окожухивание */
   RHO:7850, RHO_W:1000, RHO_INS:100
 };
-var DEF={LEN:D.L,RAD:D.R,TS:D.TS,TD:D.TD,FILL:85,INS:D.INS};
+var DEF={LEN:D.L,RAD:D.R,TS:D.TS,TD:D.TD,FILL:40,INS:D.INS};
 var GK=['panel','frame','base','beam','pipe','mesh'];
 var P={c:{panel:'#b8c2ca',frame:'#aab4ba',base:'#4a555d',beam:'#66737d',pipe:'#3c464d',mesh:'#d5dde2',water:'#2a86c4'},metal:35,rough:55,
-CUT:false,WATER:false,PART:true,RING:true,INSUL:false,PLAT:true,NOZ:true,SUP:true,EDG:false,DIM:false};
+CUT:!!section,WATER:!!section,PART:true,RING:true,INSUL:false,PLAT:true,NOZ:true,SUP:true,EDG:false,DIM:false};
 Object.keys(DEF).forEach(function(k){P[k]=DEF[k];});
 function M(){return new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.5,side:THREE.DoubleSide});}
 var MAT={
@@ -60,17 +60,17 @@ function tube(r1,r2,len,mat,cx,cy,cz,ax,seg){
   if(ax==='X')m.rotation.z=Math.PI/2; else if(ax==='Z')m.rotation.x=Math.PI/2;
   m.position.set(cx,cy,cz);return add(m,false,34);
 }
-/* полуцилиндр/цилиндр вдоль X, открытый; half=true -> оставляем z<=0 */
+/* полуцилиндр/цилиндр вдоль X, открытый; half=true -> оставляем z>=0 */
 function shellMesh(r,len,mat,half,yc,cast){
-  var g=new THREE.CylinderGeometry(r,r,len,96,1,true,half?Math.PI/2:0,half?Math.PI:Math.PI*2);
+  var g=new THREE.CylinderGeometry(r,r,len,96,1,true,half?-Math.PI/2:0,half?Math.PI:Math.PI*2);
   g.rotateZ(Math.PI/2);
   var m=new THREE.Mesh(g,mat);m.position.y=yc;m.castShadow=cast!==false;m.receiveShadow=true;gS.add(m);
   return m;
 }
-/* диск (днище/перегородка) в плоскости YZ на координате x; half -> z<=0 */
+/* диск (днище/перегородка) в плоскости YZ на координате x; half -> z>=0 */
 function disc(r,x,yc,mat,half){
   var g=new THREE.CircleGeometry(r,96,half?-Math.PI/2:0,half?Math.PI:Math.PI*2);
-  g.rotateY(Math.PI/2);
+  g.rotateY(half?-Math.PI/2:Math.PI/2);
   var m=new THREE.Mesh(g,mat);m.position.set(x,yc,0);m.castShadow=true;m.receiveShadow=true;gS.add(m);return m;
 }
 /* плоская пластина-«срез» в плоскости z=0 */
@@ -205,7 +205,7 @@ function buildTank(){
     for(var i=0;i<nr;i++){
       var x=-L/2+L*(i+1)/(nr+1);
       if(P.PART&&Math.abs(x-G.partX)<L*0.04) continue;
-      var g=new THREE.CylinderGeometry(Ri,Ri,90,64,1,true,cut?Math.PI/2:0,cut?Math.PI:Math.PI*2);
+      var g=new THREE.CylinderGeometry(Ri,Ri,90,64,1,true,cut?-Math.PI/2:0,cut?Math.PI:Math.PI*2);
       g.rotateZ(Math.PI/2);
       var m=new THREE.Mesh(g,MAT.frame); m.position.set(x,y,0); m.scale.set(1,0.955,0.955);
       m.receiveShadow=true; gS.add(m);
@@ -213,10 +213,10 @@ function buildTank(){
   }
   /* --- подсветка внутреннего объёма --- */
   if(cut){
-    var pl=new THREE.PointLight(0xdfeaf2,0.55,L*1.5,1.4);
-    pl.position.set(-L*0.22,y+R*0.45,-R*0.3); gS.add(pl);
-    var pl2=new THREE.PointLight(0xdfeaf2,0.55,L*1.5,1.4);
-    pl2.position.set(L*0.22,y+R*0.45,-R*0.3); gS.add(pl2);
+    var pl=new THREE.PointLight(0xdfeaf2,0.37,L*1.5,1.4);
+    pl.position.set(-L*0.22,y+R*0.45,R*0.3); gS.add(pl);
+    var pl2=new THREE.PointLight(0xdfeaf2,0.37,L*1.5,1.4);
+    pl2.position.set(L*0.22,y+R*0.45,R*0.3); gS.add(pl2);
   }
   /* --- вода --- */
   if(P.WATER&&cut&&G.hw>20) waterMesh();
@@ -232,7 +232,7 @@ function waterMesh(){
     sh.moveTo(0,-Ri); sh.absarc(0,0,Ri,-Math.PI/2,fw,false); sh.lineTo(0,yw); sh.lineTo(0,-Ri);
   }
   var g=new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:false,curveSegments:72});
-  g.rotateY(Math.PI/2); g.translate(-L/2,0,0);
+  g.rotateY(-Math.PI/2); g.translate(L/2,0,0);
   var m=new THREE.Mesh(g,MAT.water); m.position.y=G.axis; m.renderOrder=2; gS.add(m);
 }
 function buildSupports(){
@@ -323,7 +323,7 @@ function buildNozzles(){
 
 function buildInsul(){
   var R=G.R+G.ins, L=G.L+2*G.ins, cut=P.CUT;
-  var g=new THREE.CylinderGeometry(R,R,L-2*G.ins,72,1,true,cut?Math.PI/2:0,cut?Math.PI:Math.PI*2);
+  var g=new THREE.CylinderGeometry(R,R,L-2*G.ins,72,1,true,cut?-Math.PI/2:0,cut?Math.PI:Math.PI*2);
   g.rotateZ(Math.PI/2);
   var m=new THREE.Mesh(g,MAT.insul); m.position.y=G.axis; gS.add(m);
   [-1,1].forEach(function(s){

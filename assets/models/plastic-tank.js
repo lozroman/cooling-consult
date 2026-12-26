@@ -1,8 +1,8 @@
 /* Anonymous equipment geometry adapted from the supplied model. */
 window.CCEquipmentFactories=window.CCEquipmentFactories||{};
-window.CCEquipmentFactories.plasticTank=function(THREE){
+window.CCEquipmentFactories.plasticTank=function(THREE,section){
 'use strict';
-var BASE={D:1026,H:1476,SW:8,INS:30,LVL:85,
+var BASE={D:1026,H:1476,SW:8,INS:30,LVL:58,
           NU:2,DU:7,ZU:1376,AU:90,
           NL:2,DL:7,ZL:138,AL:90,
           HD:600,NT:2,DT:1,EXT:150};
@@ -15,7 +15,7 @@ var DNT=[{dn:15,od:20,fd:95,nb:4},{dn:20,od:25,fd:105,nb:4},{dn:25,od:32,fd:115,
 var GK=['body','base','pipe','hatch','insul','cut','water'];
 var Y0=-30;
 var P={c:{body:'#33383b',base:'#22282b',pipe:'#2b3134',hatch:'#3d4348',insul:'#d8d2c4',cut:'#c3ccd2',water:'#2f8fd0'},metal:10,rough:66,
-SEC:false,WAT:false,INSU:false,RIB:true,LUG:true,LG:true,BOLT:true,EDG:false,DIM:false};
+SEC:!!section,WAT:!!section,INSU:false,RIB:true,LUG:true,LG:true,BOLT:true,EDG:false,DIM:false};
 Object.keys(BASE).forEach(function(k){P[k]=BASE[k];});
 function M(){return new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.5,side:THREE.DoubleSide});}
 var MAT={glass:new THREE.MeshStandardMaterial({color:0xbfe6f5,metalness:.1,roughness:.15,
