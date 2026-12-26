@@ -9,7 +9,10 @@ const safe=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i), join=(arr,fn)=>arr.map(fn).join('');
 const norm=x=>String(x||'').toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
 const num=(n,d=1)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d});
-const art=P[4].articles,services=P[2].groups61.flatMap(g=>g[3]),equipment=[9,10,6,7,11,8],models=[74,110,75,263,264,76,77,78,79,80,81,82,265,83,109],refs=range(100,107);
+const btpId=P.length;
+P.push({"url":"https://www.cooling-consalt.ru/engineering/training/btp/","title":"Блочный тепловой пункт (БТП)","b":[["P","Интерактивная 3D-модель блочного теплового пункта. Разнесите узлы, выберите одну из 1 430 деталей и посмотрите сечения по трём осям."]],"intro":"В модели 14 групп и 1 430 деталей. Рассмотрите в сечении пластинчатый теплообменник, насосы и регулирующий клапан.","search":"БТП теплообменник насосы Т1 Т2 тепловые пункты насосно-теплообменный модуль","model61":"btp"});
+I['model-btp']=(document.body.dataset.prefix||'')+'assets/img/model-btp.webp';
+const art=P[4].articles,services=P[2].groups61.flatMap(g=>g[3]),equipment=[9,10,6,7,11,8],models=[btpId,74,110,75,263,264,76,77,78,79,80,81,82,265,83,109],refs=range(100,107);
 const tasks=[14,12,17,15,16,13,18,19],calcs=P[14].calcs, cases=P[3].projects;
 const names={0:'Главная',2:'Инженерные услуги',3:'Кейсы',4:'Новости и статьи',5:'Оборудование',6:'Теплообменники',7:'Насосы',8:'Запасные части',9:'Градирни',10:'Чиллеры',11:'Ёмкости',12:'Типовые схемы',13:'Конструктор схем',14:'Калькуляторы',15:'Справочники',16:'Проектирование блоков оборотного водоснабжения',17:'Разборные 3D-модели',18:'Конструктор ТЗ',19:'Шаблоны документов',20:'Контакты',34:'Инженерный центр',48:'Типы градирен',73:'Выбор способа охлаждения',84:'Подбор теплообменника',98:'Температура мокрого термометра',99:'Испарение, продувка и подпитка'};
 function name(i){return names[i]||P[i]?.title||''}
@@ -450,11 +453,11 @@ const towerTypes=[
 
 
 const modelPhoto6=i=>P[i]?.model61?'model-'+P[i].model61:'train'+(i-74);
-const modelGroups6={265:'Чиллеры',74:'Насосы',80:'Драйкулеры',82:'Чиллеры',83:'Компрессоры',109:'Компрессоры',110:'Насосы'};
+const modelGroups6={[btpId]:'Тепловые пункты',265:'Чиллеры',74:'Насосы',80:'Драйкулеры',82:'Чиллеры',83:'Компрессоры',109:'Компрессоры',110:'Насосы'};
 function modelList(){
  const heading='Разборные 3D-модели для обучения';
  return `<div class="wrap flow m6-index">${crumb(heading,[34])}<div class="m6-lead"><h1>${heading}</h1><p>${safe(P[17].lead61)}</p></div>
- ${filters('Все модели',['Градирни','Чиллеры','Насосы','Драйкулеры','Компрессоры'])}
+ ${filters('Все модели',['Градирни','Чиллеры','Насосы','Драйкулеры','Компрессоры','Тепловые пункты'])}
  <div class="m6-grid">${join(models,i=>`<a class="model m6-tile" ${filterAttr(modelGroups6[i]||'Градирни',name(i))} href="${path(i)}">
  <div class="m6-thumb">${imgs(modelPhoto6(i),name(i))}</div><div class="m6-caption"><div><h3>${safe(name(i))}</h3><p class="train61">${safe(P[i].intro)}</p></div>${ic('right')}</div></a>`)}</div></div>`
 }
@@ -468,7 +471,7 @@ function modelToolbar6(i){
  <button class="cc-wide" type="button" data-maximize aria-pressed="false" aria-label="На весь экран"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6V1h5M10 1h5v5M1 10v5h5m4 0h5v-5"/></svg><span>На весь экран</span></button></div>`
 }
 function modelDetail(i){
- const x=P[i],id=x.model61||originalIds[i],full=[82,109,110,263,264,265].includes(i),title=safe(x.title);
+ const x=P[i],id=x.model61||originalIds[i],full=[82,109,110,263,264,265,btpId].includes(i),title=safe(x.title);
  return `<div class="m6-page">
  <section class="cc-deck m6-view ${full?'m6-fit':'m6-flex'}" data-source="${id}" aria-label="Разборная модель. ${title}">
  ${modelToolbar6(i)}
@@ -476,7 +479,7 @@ function modelDetail(i){
  <iframe title="3D-модель. ${title}" class="cc-frame" allowfullscreen allow="fullscreen; autoplay" referrerpolicy="no-referrer"></iframe></div>
  </section>
  <div class="m6-notes wrap flow"><div class="m6-sub"><p>${safe(x.intro)}</p>${btn(path(17),ic('grid')+'Все модели','small-link')}</div>
- ${full?`<div class="related">${head('Расчёты и материалы')}${linkList(i===110?[7,66,14]:i===263||i===264?[9,48,72]:i===265?[10,194,14]:i===82?[10,39,14]:[10,43,14])}</div>`:`<div class="ctas cc-back">${goLink(14,'Инженерные калькуляторы','ghost')}${goLink(34,'Инженерный центр','ghost')}</div>`}</div></div>`
+ ${full?`<div class="related">${head('Расчёты и материалы')}${linkList(i===btpId?[6,7,14]:i===110?[7,66,14]:i===263||i===264?[9,48,72]:i===265?[10,194,14]:i===82?[10,39,14]:[10,43,14])}</div>`:`<div class="ctas cc-back">${goLink(14,'Инженерные калькуляторы','ghost')}${goLink(34,'Инженерный центр','ghost')}</div>`}</div></div>`
 }
 function waitForFile6(id){
  const get=()=>document.getElementById('cc-file-'+id);
@@ -887,7 +890,7 @@ if(!pack)throw Error('missing data');
     ccRelease=()=>URL.revokeObjectURL(src)
   }
   frame.onload=()=>{
-   if(id==='vertical-pump'||id==='screw-compressor'){
+   if(id==='vertical-pump'||id==='screw-compressor'||id==='btp'){
     const doc=frame.contentDocument;
     if(doc)doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('cc-max')&&!doc.querySelector('dialog[open]')&&!doc.fullscreenElement)setExpanded(root,false)},true)
    }

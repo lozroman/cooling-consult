@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>Насосно-теплообменный модуль • 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{--ink:#172a38;--muted:#607586;--accent:#00786e;--line:#dce4e9;--pale:#e2f4f1;--shadow:0 3px 12px #16334809,0 1px 3px #1a2e3a06;font:14px/1.35 system-ui,sans-serif;color:var(--ink);background:#f5f7f9;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;min-width:30px;border-radius:7px;white-space:nowrap;transition:background .12s}button:hover{background:#edf3f6}button.active,button[aria-pressed=true]{color:var(--accent);background:var(--pale)}button:focus-visible,input:focus-visible{outline:2px solid #129b90;outline-offset:1px}button:disabled{opacity:.42;pointer-events:none}
+svg{display:block;flex-shrink:0}svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#icons{display:none}
+header{height:64px;display:flex;flex:none;align-items:center;gap:14px;border-bottom:1px solid var(--line);background:white;padding:0 19px;z-index:6}
+h1{font-size:clamp(15px,1.42vw,20px);margin:0;font-weight:650;letter-spacing:-.55px;line-height:1.12}
+header .sep{height:24px;margin:0 1px}header .i{width:20px!important;height:20px!important}.grow{flex:1}
+header button{height:36px;width:36px}.primary{background:#163749;color:white;font-weight:550;padding:0 13px;width:auto}button.primary:hover{background:#21485b}
+.tools,.row,.switch{display:flex;align-items:center;gap:4px}.sep{width:1px;background:var(--line);height:21px;margin:0 5px}
+main{flex:1;min-height:0;display:flex;position:relative}
+aside{background:white;border-right:1px solid var(--line);width:312px;flex-shrink:0;display:flex;flex-direction:column;z-index:5}
+aside.off{display:none}.sidehead{display:flex;align-items:center;justify-content:space-between;margin:15px 14px 12px 19px}.sidehead strong{font-size:15px;font-weight:650}
+#restore{color:var(--accent);font-size:12px;padding:0 7px;font-weight:600}.lookup{display:flex;align-items:center;margin:0 15px 13px;border:1px solid #d5dfe6;background:#f8fafb;border-radius:8px;padding:0 10px;color:var(--muted);gap:8px}.lookup input{width:100%;height:36px;font-size:13px;border:none;outline:0;background:transparent;min-width:0}.lookup:focus-within{border-color:var(--accent)}.lookup .i{height:16px}
+#tree{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:0 9px 5px;user-select:none;scrollbar-color:#dbe3e7 transparent}
+.branch{display:flex;align-items:center;min-height:39px;border-radius:7px;padding:1px 2px 1px 0;gap:1px;margin-bottom:1px}.branch:hover{background:#f4f7f9}.branch.focused{background:var(--pale);color:var(--accent)}.branch.off .name{opacity:.38}.branch.off .eye{color:#8e9da8}.branch.ghost .name{color:#478d90;font-style:italic}.branch .toggle{min-width:22px;width:22px;color:#81919e}.toggle .i{width:14px;height:14px}.expanded .toggle .i{transform:rotate(90deg)}
+.branch .name{flex:1;justify-content:flex-start;min-width:0;white-space:normal;line-height:1.28;text-align:left;padding:5px 1px 5px 1px;font-size:13.1px;font-weight:515;gap:9px}.name:hover{background:none}.name .swatch{flex:none;width:9px;height:9px;border-radius:3px}.branch .eye{color:#5d7180;width:29px;min-width:29px}.eye .i{width:16px;height:16px}.branch.l1{margin-left:17px;border-left:1px solid var(--line);border-radius:0 6px 6px 0}.l1 .name,.l2 .name{font-size:12px;font-weight:450}.l2{margin-left:34px;padding-left:13px;border-left:1px solid var(--line);border-radius:0 6px 6px 0}.l2 .name:before{content:'';border:1px solid #78909c;width:5px;height:5px;flex:none;border-radius:1px}
+aside footer{padding:15px 19px 16px;border-top:1px solid var(--line);color:var(--muted);display:flex;flex-direction:column;gap:6px;font-size:12px}aside footer b{font-weight:560;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}#shown{color:#446176}#empty{padding:14px;color:var(--muted)}
+#stage{min-width:0;min-height:0;flex:1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#fff 0%,#f5f8fa 46%,#e6ecf1 100%);user-select:none}
+#scene{display:block;touch-action:none;width:100%;height:100%;cursor:grab}#scene.moving{cursor:grabbing}
+.flt{background:#fffffff5;border:1px solid #d8e1e7;border-radius:11px;box-shadow:var(--shadow);padding:4px}
+#views{position:absolute;top:17px;left:18px;display:flex;align-items:center;gap:2px}
+#views button,.switch button{padding:0 12px;font-size:12.5px;font-weight:550}#views button:not(.active){color:#475e70}#views button svg{width:16px}
+#axis{position:absolute;right:17px;top:10px;width:92px;height:92px;pointer-events:none}
+#rack{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;gap:2px;flex-direction:column}#rack button{width:34px;height:34px}
+#rack hr{border:0;width:22px;height:1px;background:var(--line);margin:3px auto}
+#lower{position:absolute;bottom:18px;left:0;right:0;display:flex;align-items:center;gap:8px;flex-direction:column;pointer-events:none}#lower>*{pointer-events:all}
+#control{display:flex;gap:8px;align-items:center;padding:6px 8px;max-width:96%;font-weight:520;font-size:13px;color:#263e50}#control button{padding:0 9px}
+input[type=range]{appearance:none;accent-color:var(--accent);width:126px;height:22px;margin:0;background:none;min-width:35px;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,#118879 0 var(--p,0%),#dce4e8 var(--p,0%) 100%);height:4px;border-radius:5px}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 3px #004d4632}
+output{min-width:41px;font-size:12px;color:#3e6074;font-variant-numeric:tabular-nums;text-align:center}
+#cutbox{display:flex;align-items:center;gap:7px;max-width:98%;padding:5px 7px}#cutbox button{font-weight:550;font-size:13px}#cutbox output{min-width:51px}
+#info{display:flex;align-items:center;gap:8px;max-width:96%;padding:8px 10px 8px 14px;box-shadow:0 5px 19px #092b3512}
+#crumb{display:flex;flex-direction:column;gap:1px;max-width:230px;min-width:120px}#crumb button{justify-content:flex-start;min-height:18px;height:auto;display:inline-block;text-align:left;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--accent);background:none}#crumb strong{font-weight:600;font-size:13px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#info .tools button{padding:0 8px;font-size:12px}#info .tools button .i{width:16px}
+#loading,#fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;flex-direction:column;background:#eef3f6;z-index:4;font-size:14px;color:#344f60}#fallback img{max-width:95%;max-height:80%;object-fit:contain}#fallback div{text-align:center;padding:0 10px}#loading i{width:30px;height:30px;border:3px solid #d9e3e7;border-top:3px solid #107e75;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+dialog{border:none;border-radius:16px;padding:24px;min-width:280px;max-width:min(420px,95vw);background:white;color:var(--ink);box-shadow:0 7px 40px #10283830}dialog::backdrop{background:#1023385c}dialog h2{margin:0;font-size:18px}dialog dl{display:grid;grid-template-columns:1fr 1.15fr;gap:13px;font-size:13px}dialog dt{font-weight:600}dialog dd{margin:0;color:#446170}dialog p{font-size:12px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:14px;margin-bottom:0}
+[hidden]{display:none!important}.compact{display:none}
+@media(min-height:950px){.branch{min-height:44px}}
+@media(max-height:820px){header{height:54px}.branch{min-height:34px;margin-bottom:0}.sidehead{margin-top:8px;margin-bottom:6px}aside footer{padding:10px 19px}.lookup{margin-bottom:8px}}
+@media(max-width:1110px){aside{width:280px}.branch .name{font-size:12.5px}#views button{padding:0 8px}#info .tools button span{display:none}#axis{width:75px;height:75px}}
+@media(max-width:900px){aside{position:absolute;left:0;top:0;bottom:0;box-shadow:5px 0 25px #0e2e4610;width:min(330px,90%)}#shade{position:absolute;inset:0;background:#09223536;z-index:3}.compact{display:inline-flex}.wide{display:none}header{padding:0 9px;gap:8px;height:55px}#views{top:12px;left:12px}#axis{right:7px}#rack{right:10px}#lower{bottom:12px}.branch .name{font-size:13px}}
+@media(max-width:615px){#axis{width:61px;height:61px;right:7px;top:52px}header .sep{display:none}h1{font-size:14px;max-width:240px;letter-spacing:-.28px}header button{width:31px;min-width:29px}header .tools{gap:0}#reset{padding:0 6px}#views{right:10px;justify-content:space-between;padding:3px;left:10px;gap:0}#views button{padding:0 6px;min-width:0;font-size:11.6px;flex:1}#views button svg,.smHide{display:none}#rack{right:7px;top:30%;padding:2px}#rack button{width:29px;height:29px;min-height:29px}#rack svg.i{width:16px}#control{padding:5px;gap:5px}#control button{font-size:12px;padding:0 4px;gap:5px}input[type=range]{width:21vw}#control .sep{margin:0 1px}#cutbox{gap:4px}#cutbox button{min-width:26px}#info{padding:6px 7px;gap:3px}#info .tools{gap:1px}#info .tools button{min-width:28px;padding:0 4px}#crumb{max-width:34vw;min-width:65px}#crumb strong{font-size:12px}#info .sep{margin:0 1px}#crumb button{font-size:10px}}
+@media(max-height:505px){#axis{display:none}#lower{bottom:5px}#views{top:5px}header{height:41px}#rack{top:50%}#info{padding:3px 6px}#control,#cutbox{padding:2px 6px}}
+#fallback img{min-height:0}#fallback div{max-width:48em;padding-bottom:8px}
+@media(max-width:615px){#views button{flex:1 0 auto;min-width:0;padding-inline:3px}}
+@media(max-width:615px) and (min-height:506px){#rack{top:max(186px,31%)}}
+@media(max-width:415px){header h1{font-size:13px}header{gap:4px}#views button{padding-inline:3px}#control{max-width:98%}}
+@media(max-width:355px){header h1{font-size:12px}#views button{font-size:10px}#control button{font-size:11px}#control button svg{display:none}#control{gap:3px}#control output{min-width:31px}}
+</style></head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg"></svg>
+<header>
+<button id="panel" title="Состав модели" data-icon="panel"></button><span class="sep"></span>
+<h1>Насосно-теплообменный модуль</h1><span class="grow"></span>
+<div class="tools"><button id="help" title="Управление" data-icon="help"></button><button id="picture" title="Сохранить текущий ракурс" data-icon="pic" class="smHide"></button><button id="full" title="На весь экран" data-icon="full"></button><span class="sep"></span><button class="primary" id="reset" data-icon="reset" title="Сбросить вид и настройки"><span class="wide">Сбросить</span></button></div>
+</header>
+<main>
+<div id="shade" hidden></div>
+<aside id="side">
+<div class="sidehead"><strong>Состав модели</strong><button id="restore">Показать всё</button><button class="compact" id="closemenu" data-icon="x" title="Свернуть"></button></div>
+<label class="lookup"><span data-icon="search"></span><input id="search" type="search" placeholder="Найти узел или деталь" autocomplete="off"></label>
+<div id="tree"></div>
+<footer><span id="shown"></span><b>2 766 × 996 × 1 996 мм</b></footer>
+</aside>
+<section id="stage">
+<canvas id="scene" aria-label="Трёхмерная сборка"></canvas>
+<div id="views" class="flt"><button data-v="iso" data-icon="cube" class="active">Общий вид</button><button data-v="front">Спереди</button><button data-v="right">Справа</button><button data-v="top">Сверху</button><button data-v="back">Сзади</button></div>
+<svg id="axis" viewBox="-51 -51 102 102"></svg>
+<div id="rack" class="flt">
+<button id="fit" title="Вписать в окно" data-icon="fit"></button><button id="plus" data-icon="plus" title="Увеличить"></button><button id="minus" data-icon="minus" title="Уменьшить"></button><hr><button id="spin" data-icon="spin" title="Автовращение"></button></div>
+<div id="lower">
+<div id="info" class="flt" hidden><div id="crumb"><button id="up" title="Перейти на уровень выше"></button><strong id="selection"></strong></div><div class="sep"></div>
+<div class="tools"><button id="focus" data-icon="focus" title="Приблизить"></button><button id="only" data-icon="cube" title="Показать отдельно"><span>Отдельно</span></button><button id="ghost" data-icon="glass" title="Прозрачность"><span>Прозрачно</span></button><button id="hide" data-icon="off" title="Скрыть"><span>Скрыть</span></button><button id="cancel" data-icon="x" title="Снять выделение"></button></div>
+</div>
+<div class="flt" id="cutbox" hidden><button data-dir="0" class="active">X</button><button data-dir="1">Y</button><button data-dir="2">Z</button><input id="cut" type="range" min="0" max="1000" value="500" aria-label="Положение сечения"><output id="mm"></output><button id="invert" data-icon="flip" title="Обратить сечение"></button><button id="nocut" title="Выключить сечение" data-icon="x"></button></div>
+<div class="flt" id="control"><button id="explode" data-icon="split" title="Разнести или собрать узлы">Разнесение</button><input type="range" id="amount" min="0" max="100" step="1" value="0" aria-label="Разнесение узлов"><output id="pct">0 %</output><span class="sep"></span><button id="section" data-icon="cut">Сечение</button></div>
+</div>
+<div id="loading"><i></i><div id="status">Загрузка геометрии…</div></div>
+<div id="fallback" hidden><img alt="Общий вид модуля"><div id="message"></div></div>
+</section>
+</main>
+<dialog id="guide">
+<div class="row"><h2>Управление моделью</h2><span class="grow"></span><button data-icon="x" id="closehelp" title="Закрыть"></button></div>
+<dl>
+<dt>Вращение</dt><dd>Перетаскивание мышью или одним пальцем</dd>
+<dt>Масштаб</dt><dd>Колесо или щипок</dd>
+<dt>Перемещение</dt><dd>Правая кнопка мыши или два пальца</dd>
+<dt>Выбор детали</dt><dd>Щелчок по модели</dd>
+<dt>Приближение</dt><dd>Двойной щелчок или F</dd>
+<dt>Скрыть выбранное</dt><dd>H</dd>
+<dt>Вернуть всё</dt><dd>Alt + H</dd>
+<dt>Сбросить вид</dt><dd>R</dd>
+</dl><p>Для выбора узла откройте дерево слева. Щелчок по названию над выбранной деталью переводит к её узлу. Размеры указаны в миллиметрах. Показания приборов и форма гофр пластин условны.</p>
+</dialog>
+<script src="btp.js"></script>
+</body></html>
