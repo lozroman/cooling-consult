@@ -56,11 +56,14 @@ const mainhtml=s=>`<div class="wrap flow">${s}</div>`;
 const call=(to=20,label='Обсудить задачу',second='')=>`<div class="ctas">${goLink(to,label,'btn')}${second}</div>`;
 const linkList=(arr,show)=>`<div class="lines">${join(arr,(i,j)=>`<a href="${path(i)}" class="rowlink"><span>${safe(name(i))}${show?`<small>${safe(show(i,j))}</small>`:''}</span>${plus}</a>`)}</div>`;
 const drop=(i,arr,label)=>`<div data-branch="${i}">${goLink(i,label)}<button type="button" data-action="drop" aria-label="${label}, подразделы" aria-expanded="false">${ic('down')}</button><div class="drop">${goLink(i,i===5?'Каталог оборудования':'Все инструменты')}${join(arr,x=>goLink(x))}</div></div>`;
-const topnav=[[2,'Услуги'],[5,'Оборудование'],[34,'Инженерный центр'],[3,'Кейсы'],[4,'Статьи'],[20,'Контакты']];
+// The blog is authored directly in blog-promholod.html, including future posts.
+const blogId=P.length;
+P.push({url:P[0].url+'blog-promholod.html',title:'Блог ПРОМХОЛОД',b:[],search:'Роман Лозинский промышленный холод пром холод Telegram MAX Телеграм Макс'});
+const topnav=[[2,'Услуги'],[5,'Оборудование'],[34,'Инженерный центр'],[3,'Кейсы'],[4,'Статьи'],[blogId,name(blogId)],[20,'Контакты']];
 $('header').innerHTML=`<div class="wrap bar">${logo}<nav class="nav" aria-label="Основное меню">${join(topnav,([i,t])=>i===5||i===34?drop(i,i===5?equipment:tasks,t):goLink(i,t))}</nav><div class="bar-end">${action('search','Поиск по сайту','search')}<a class="phone" href="tel:+78126407947">+7 812 640-79-47</a><button class="btn" data-request="Задача по охлаждению">Оставить заявку</button>${action('menu','Меню','menu','tap mobile-toggle')}</div></div>`;
 $('.mobile').innerHTML=join(topnav,([i,t])=>goLink(i,t))+goLink(14)+goLink(17)+btn('#/?at=process','Как работаем','')+`<div class="ctas">${btn('tel:+78126407947','+7 812 640-79-47')}</div>`;
 const endbar=`<section class="big-contact"><div class="wrap"><div><h2>Обсудим вашу задачу</h2><p>${safe(P[2].cta61)}</p></div>${goLink(20,'Связаться с инженером','btn')}</div></section>`;
-$('footer').innerHTML=`<div class="wrap"><div class="foot"><div>${logo}<p>Инженерный консалтинг в области промышленного холода.</p><p>Санкт-Петербург<br>Работаем по всей России</p></div><div><b>Компания</b>${join([2,3,4],i=>goLink(i))}<a href="#/?at=process">Как работаем</a>${goLink(20)}</div><div><b>Инженеру</b>${join([5,34,14,17,15,12],i=>goLink(i))}</div><div><b>Контакты</b><a href="tel:+78126407947">+7 812 640-79-47</a><a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a><a href="https://t.me/Cooling_C" target="_blank" rel="noopener">Telegram @Cooling_C</a><a href="https://t.me/PROM_Holod" target="_blank" rel="noopener">Канал «ПРОМ Холод»</a></div></div><div class="terms"><span>© 2026 Cooling Consult · ИП Лозинский Р. М.</span>${goLink(35)}${goLink(36,'Обработка персональных данных')}${goLink(37)}${goLink(38)}</div><p class="footer-note">Информация носит справочный характер и не является публичной офертой. Точные характеристики, сроки и цены уточняйте при обращении.</p></div>`;
+$('footer').innerHTML=`<div class="wrap"><div class="foot"><div>${logo}<p>Инженерный консалтинг в области промышленного холода.</p><p>Санкт-Петербург<br>Работаем по всей России</p></div><div><b>Компания</b>${join([2,3,4,blogId],i=>goLink(i))}<a href="#/?at=process">Как работаем</a>${goLink(20)}</div><div><b>Инженеру</b>${join([5,34,14,17,15,12],i=>goLink(i))}</div><div><b>Контакты</b><a href="tel:+78126407947">+7 812 640-79-47</a><a href="mailto:info@cooling-consalt.ru">info@cooling-consalt.ru</a><a href="https://t.me/Cooling_C" target="_blank" rel="noopener">Telegram @Cooling_C</a><a href="https://t.me/PROM_Holod" target="_blank" rel="noopener">Канал «ПРОМ Холод»</a></div></div><div class="terms"><span>© 2026 Cooling Consult · ИП Лозинский Р. М.</span>${goLink(35)}${goLink(36,'Обработка персональных данных')}${goLink(37)}${goLink(38)}</div><p class="footer-note">Информация носит справочный характер и не является публичной офертой. Точные характеристики, сроки и цены уточняйте при обращении.</p></div>`;
 const slides=[
  ['hallStill','Промышленное','холодоснабжение и водооборотные системы',P[0].intro,'Хладоцентр',27,'Инженерный консалтинг · Опыт 5+ лет'],
  ['plant','Холодоснабжение','предприятий','Сравним чиллеры по мощности, энергопотреблению и стоимости эксплуатации. Проверим, как оборудование впишется в ваш хладоцентр.','Чиллеры',10,'Подбор оборудования'],
@@ -231,7 +234,7 @@ const benefits=P[0].steps;
 const flowWork=()=>`<section id="process" class="area soft"><div class="wrap split"><div>${eyebrow('Порядок работы')}<h2>Как проходит работа</h2><p class="sub" style="margin-top:18px">${safe(P[0].process)}</p></div><div class="lines">${join(benefits,([s,t],j)=>`<details ${j===0?'open':''}><summary>${s}${ic('plus')}</summary><p>${t}</p></details>`)}</div></div></section>`;
 function home(){
  return hero()+timings61()+auditPreview()+customerServices()+`<section class="wrap area">${head('Оборудование',5,'Весь каталог')}${products(equipment)}</section>`
-+engineering()+`<section class="area wrap">${head('Кейсы',3,'Все кейсы')}<div class="grid two">${caseCard(4)}${caseCard(6)}</div></section>`+flowWork()+`<section class="wrap area">${head('Новости и статьи',4,'Все материалы','list')}<div class="grid limited">${join([47,188,60],i=>articleCard(i))}</div></section>`
++engineering()+`<section class="area wrap">${head('Кейсы',3,'Все кейсы')}<div class="grid two">${caseCard(4)}${caseCard(6)}</div></section>`+flowWork()+`<section class="wrap area">${head('Новости и статьи',4,'Все материалы','list')}<div class="grid limited">${join([47,188,60],i=>articleCard(i))}</div><a class="prom-teaser" href="#/blog-promholod"><img alt="" width="1320" height="660" loading="lazy" decoding="async" src="assets/img/promholod-phone.webp"><div><h3>Блог ПРОМХОЛОД</h3><p>Заметки для проектировщиков и инженеров по эксплуатации. Роман Лозинский разбирает схемы охлаждения и показывает оборудование в 3D.</p></div><span class="small-link">Перейти в блог<svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></a></section>`
 }
 
 const thumb=(k,a='')=>`<div class="thumb">${imgs(k,a)}</div>`;
@@ -985,7 +988,7 @@ function dialog(title,body,wide=false){
 function ask(t){
  dialog('Обращение к инженеру',`<form class="dialog-body" id="requestForm"><label>Тема<input name="subject" required value="${safe(t)}"></label><label style="margin-top:16px">Задача<textarea name="question" placeholder="Например, укажите город, нагрузку, температурный режим и срок."></textarea></label><p class="muted" style="margin-top:18px">Откроется черновик письма на ${email}. Прикрепите файлы и отправьте письмо в почтовой программе.</p><div class="ctas"><button class="btn">Открыть почту</button><button type="button" class="ghost" data-action="saveRequest">Скачать TXT</button></div></form>`);
 }
-const srcOf=(id)=>models.includes(id)?34:services.includes(id)?2:art.includes(id)?4:equipment.includes(id)||id>=84&&id<=97||id>=108?5:id>=35&&id<=38?20:tasks.includes(id)||id===48||id>=72&&id<=83||id>=98&&id<=107?34:id;
+const srcOf=(id)=>id===blogId?blogId:models.includes(id)?34:services.includes(id)?2:art.includes(id)?4:equipment.includes(id)||id>=84&&id<=97||id>=108?5:id>=35&&id<=38?20:tasks.includes(id)||id===48||id>=72&&id<=83||id>=98&&id<=107?34:id;
 const idx=P.flatMap((v,i)=>!v||!i?[]:[{t:name(i),c:srcOf(i)===i?'Раздел':name(srcOf(i)),href:path(i),tags:[v.title,v.short,v.intro,v.group,v.search,v.sub,(v.b.find(z=>z[0]==='P')||[])[1],...v.b.filter(b=>b[0]==='H2').map(b=>b[1])].join(' ')}]).concat(cases.map((v,j)=>({t:v.title,c:'Кейс',href:path(3)+'?case='+j,tags:[v.tag,v.intro,...v.detail.flat(2),...v.pics.flat()].join(' ')})),calcs.flatMap(([t],i)=>i===6||i===7?[]:[{t,c:'Расчёт',href:cURL(i),tags:calcGroup(i)}]),towerTypes.map(([t,desc],k)=>({t,c:'Типы градирен',href:tURL(k),tags:desc})));
 function searchResults(q){
  let val=norm(q),words=val.split(' ').filter(Boolean);
@@ -5130,6 +5133,10 @@ function showPage(i){
 function routeRead(request){
  let [key,params]=request.split('?');
  query=new URLSearchParams(params||'');
+ if(key===path(blogId)){
+  current=blogId;
+  return {html:null,title:document.title,j:-1,k:-1};
+ }
  const audit=auditByRoute6(key)||(key===path(24)&&audits6.find(a=>a.key===query.get('stage')));
  if(audit){current=24;return {html:auditPage6(audit)+endbar,title:audit.title+' | Cooling Consult',j:-1,k:-1}}
  let j=calcIndex(key),k=slugT.findIndex((t,i)=>tURL(i)===key);
@@ -5198,11 +5205,14 @@ function route(){
  if(currentMode()&&location.hash==='#process')key='#/?at=process';
  let {html,title}=routeRead(key);
  const inside=$('main'),first=document.body.dataset.initial;
- if(!first||first!==key)inside.innerHTML=html;
+ if(html!==null&&(!first||first!==key))inside.innerHTML=html;
  delete document.body.dataset.initial;
  paint(inside);
  document.documentElement.classList.remove('opening-route');
  let active=srcOf(current);
+ if(current===blogId)for(const link of $$('.nav>a,.mobile>a,.foot a')){
+  if((link.dataset.key||link.getAttribute('href'))===path(blogId))link.setAttribute('aria-current','page');
+ }
  for(const arr of $$('.nav>a,.nav>div')){let a=arr.tagName==='A'?arr:$('a',arr);arr.classList.toggle('active',(a.dataset.key||a.getAttribute('href'))===path(active))}
  for(let a of $$('.drop a')){
   let raw=a.dataset.key||a.getAttribute('href'),parent=current;
