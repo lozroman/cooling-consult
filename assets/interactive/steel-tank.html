@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РГСН-45 — параметрическая 3D-модель бака</title>
+<style>
+  :root{--green:#8DC63F;--green-d:#6FA32C;--line:#2e373d;--txt:#e8edf0;--txt2:#9aa7b0;--blue:#3aa6d8}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1114;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt)}
+  #app{position:fixed;inset:0}canvas{display:block}
+  #hdr{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;
+    padding:0 18px;background:linear-gradient(180deg,rgba(13,17,20,.92),rgba(13,17,20,0));
+    pointer-events:none;z-index:5}
+  #hdr .mark{width:8px;height:26px;background:var(--green);border-radius:2px}
+  #hdr h1{font-size:16px;font-weight:600;margin:0;letter-spacing:.3px;white-space:nowrap}
+  #hdr h1 span{color:var(--txt2);font-weight:400;font-size:13px;margin-left:8px}
+  #ui{position:absolute;top:56px;left:0;bottom:0;width:340px;background:rgba(20,25,29,.94);
+    border-right:1px solid var(--line);overflow-y:auto;z-index:6;backdrop-filter:blur(6px);
+    transition:transform .25s ease}
+  #ui.hidden{transform:translateX(-100%)}
+  #ui::-webkit-scrollbar{width:8px}#ui::-webkit-scrollbar-thumb{background:#39444c;border-radius:4px}
+  .grp{border-bottom:1px solid var(--line)}
+  .grp>summary{cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.4px;
+    text-transform:uppercase;color:var(--txt2);list-style:none;display:flex;align-items:center;
+    justify-content:space-between;user-select:none}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary:hover{color:var(--txt);background:rgba(141,198,63,.06)}
+  .grp>summary::after{content:"+";font-size:15px;color:var(--green)}
+  .grp[open]>summary::after{content:"–"}
+  .grp .body{padding:4px 14px 14px}
+  .row{display:flex;align-items:center;gap:9px;margin:8px 0}
+  .row label{flex:1;font-size:12.5px;color:var(--txt2);line-height:1.25}
+  .row input[type=color]{width:56px;height:26px;padding:0;background:none;border:1px solid var(--line);
+    border-radius:5px;cursor:pointer}
+  .row input[type=range]{flex:1.35;accent-color:var(--green);height:3px;min-width:80px}
+  .row .num{width:58px;text-align:right;font-size:11.5px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .row input.nbox{width:74px;background:#1b2126;border:1px solid var(--line);border-radius:4px;color:var(--txt);
+    font-size:12px;padding:4px 6px;text-align:right;font-variant-numeric:tabular-nums}
+  .row input.nbox:focus{outline:none;border-color:var(--green)}
+  .chk{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:12.5px;color:var(--txt2);cursor:pointer}
+  .chk input{accent-color:var(--green);width:15px;height:15px}
+  .pres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .pres button{display:flex;align-items:center;gap:7px;padding:7px 8px;font-size:11.5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);border-radius:5px;color:var(--txt);text-align:left}
+  .pres button:hover{border-color:var(--green);background:#2b343b}
+  .pres button.on{border-color:var(--green);background:rgba(141,198,63,.14)}
+  .sw{width:14px;height:14px;border-radius:3px;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+  .btn{flex:1 1 auto;min-width:66px;padding:7px 8px;font-size:12px;border-radius:5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);color:var(--txt);transition:.15s}
+  .btn:hover{background:var(--green);border-color:var(--green);color:#0d1114}
+  .btn.acc{background:var(--green);border-color:var(--green);color:#0d1114;font-weight:600}
+  table.spec{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.spec td{padding:3.5px 0;border-bottom:1px solid rgba(46,55,61,.6);color:var(--txt2)}
+  table.spec td:last-child{text-align:right;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.spec tr.tot td{color:var(--green);font-weight:600;border-top:1px solid var(--green);border-bottom:none;padding-top:6px}
+  table.spec tr.sub td{color:#7f8a92;font-size:11px}
+  .note{font-size:11px;color:#69757d;line-height:1.5;padding:0 14px 14px}
+  #tgl{position:absolute;top:66px;left:350px;z-index:7;background:rgba(20,25,29,.94);border:1px solid var(--line);
+    color:var(--txt);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:15px;transition:left .25s}
+  #ui.hidden ~ #tgl{left:10px}
+  #tgl:hover{background:var(--green);color:#0d1114;border-color:var(--green)}
+  #views{position:absolute;right:14px;top:66px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  #views .btn{min-width:118px}
+  #cutbtn{font-weight:700;letter-spacing:.5px;background:#232b31;border:1px solid var(--green);color:var(--green)}
+  #cutbtn.on{background:var(--green);color:#0d1114}
+  #hud{position:absolute;right:14px;bottom:14px;z-index:5;text-align:right;font-size:11px;color:#69757d;
+    line-height:1.7;pointer-events:none}
+  #hud b{color:var(--green)}
+  #legend{position:absolute;left:354px;bottom:14px;z-index:5;font-size:11px;color:#8b979f;
+    background:rgba(20,25,29,.8);border:1px solid var(--line);border-radius:6px;padding:8px 11px;transition:left .25s}
+  #ui.hidden ~ #legend{left:14px}
+  #legend b{color:var(--green)}
+  #loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0d1114;
+    z-index:20;font-size:13px;color:var(--txt2)}
+  @media (max-width:900px){#ui{width:296px}#tgl{left:306px}#legend{display:none}#hdr h1 span{display:none}}
+</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head>
+<body>
+<div id="app"></div>
+<div id="loader">Загрузка 3D-сцены…</div>
+
+<div id="hdr"><div class="mark"></div>
+  <h1>РГСН-45 · двухсекционный бак для воды<span>ОП АО «ОЗНХ» г. Благовещенск · №775-ЭХ-ПР1 · параметрическая 3D-модель</span></h1>
+</div>
+
+<div id="ui">
+
+<details class="grp" open><summary>Габариты (параметрика)</summary><div class="body">
+  <div class="row"><label>Длина габаритная, мм</label><input type="range" id="LEN" min="3000" max="18000" step="50"><input class="nbox" type="number" id="LEN_n" min="3000" max="18000" step="10"></div>
+  <div class="row"><label>Радиус обечайки, мм</label><input type="range" id="RAD" min="500" max="2200" step="10"><input class="nbox" type="number" id="RAD_n" min="500" max="2200" step="5"></div>
+  <div class="row"><label>Толщина обечайки, мм</label><input type="range" id="TS" min="3" max="16" step="1"><span class="num" id="TS_v"></span></div>
+  <div class="row"><label>Толщина днищ / перегородки, мм</label><input type="range" id="TD" min="3" max="20" step="1"><span class="num" id="TD_v"></span></div>
+  <div class="row"><label>Уровень воды, % высоты</label><input type="range" id="FILL" min="0" max="100" step="1"><span class="num" id="FILL_v"></span></div>
+  <div class="row"><label>Изоляция, мм</label><input type="range" id="INS" min="0" max="300" step="10"><span class="num" id="INS_v"></span></div>
+</div></details>
+
+<details class="grp" open><summary>Масса (пересчёт автоматический)</summary><div class="body">
+  <table class="spec" id="mass"></table>
+</div></details>
+
+<details class="grp" open><summary>Разрез и состав</summary><div class="body">
+  <div class="chk"><input type="checkbox" id="CUT"><label for="CUT">Разрез по длинной стороне (вода + перегородка)</label></div>
+  <div class="chk"><input type="checkbox" id="WATER" checked><label for="WATER">Показывать воду</label></div>
+  <div class="chk"><input type="checkbox" id="PART" checked><label for="PART">Перегородка по центру</label></div>
+  <div class="chk"><input type="checkbox" id="RING" checked><label for="RING">Кольца жёсткости (допущение)</label></div>
+  <div class="chk"><input type="checkbox" id="INSUL"><label for="INSUL">Теплоизоляция в кожухе</label></div>
+  <div class="chk"><input type="checkbox" id="PLAT" checked><label for="PLAT">Площадки, ограждения, лестницы</label></div>
+  <div class="chk"><input type="checkbox" id="NOZ" checked><label for="NOZ">Патрубки, люки, ТЭН, уровнемеры</label></div>
+  <div class="chk"><input type="checkbox" id="SUP" checked><label for="SUP">Опоры седловые</label></div>
+</div></details>
+
+<details class="grp"><summary>Цветовые схемы</summary><div class="body">
+  <div class="pres" id="presets"></div>
+</div></details>
+
+<details class="grp"><summary>Цвета элементов</summary><div class="body">
+  <div class="row"><label>Обечайка</label><input type="color" id="c_panel"></div>
+  <div class="row"><label>Днища и перегородка</label><input type="color" id="c_frame"></div>
+  <div class="row"><label>Опоры</label><input type="color" id="c_base"></div>
+  <div class="row"><label>Площадки и лестницы</label><input type="color" id="c_beam"></div>
+  <div class="row"><label>Патрубки и фланцы</label><input type="color" id="c_pipe"></div>
+  <div class="row"><label>Кожух изоляции</label><input type="color" id="c_mesh"></div>
+  <div class="row"><label>Вода</label><input type="color" id="c_water"></div>
+  <div class="row"><label>Шильд Wheil PRO</label><input type="color" id="c_plate"></div>
+  <div class="row"><label>Фон сцены</label><input type="color" id="c_bg"></div>
+  <div class="row"><label>Металличность</label><input type="range" id="metal" min="0" max="100" step="1"><span class="num" id="metal_v"></span></div>
+  <div class="row"><label>Матовость</label><input type="range" id="rough" min="0" max="100" step="1"><span class="num" id="rough_v"></span></div>
+</div></details>
+
+<details class="grp"><summary>Отображение</summary><div class="body">
+  <div class="chk"><input type="checkbox" id="ROT" checked><label for="ROT">Автовращение</label></div>
+  <div class="chk"><input type="checkbox" id="EDG" checked><label for="EDG">Рёбра (технический контур)</label></div>
+  <div class="chk"><input type="checkbox" id="DIM"><label for="DIM">Габаритные размеры</label></div>
+  <div class="chk"><input type="checkbox" id="GRD" checked><label for="GRD">Сетка и тень</label></div>
+  <div class="chk"><input type="checkbox" id="PLATE" checked><label for="PLATE">Шильд Wheil PRO</label></div>
+</div></details>
+
+<details class="grp" open><summary>Паспорт (по чертежу)</summary><div class="body">
+  <table class="spec" id="pass"></table>
+</div></details>
+
+<div class="btns">
+  <button class="btn acc" id="reset">Сброс к чертежу</button>
+  <button class="btn" id="png">Снимок PNG</button>
+</div>
+<div class="note" id="note"></div>
+</div>
+
+<button id="tgl" title="Панель">≡</button>
+
+<div id="views">
+  <button class="btn" id="cutbtn">РАЗРЕЗ</button>
+  <button class="btn" data-v="iso">Изометрия</button>
+  <button class="btn" data-v="front">Спереди</button>
+  <button class="btn" data-v="side">Сбоку (торец)</button>
+  <button class="btn" data-v="top">Сверху</button>
+</div>
+<div id="legend"><b>ЛКМ</b> — вращение &nbsp;·&nbsp; <b>ПКМ</b> — панорама &nbsp;·&nbsp; <b>Колесо</b> — зум</div>
+<div id="hud"></div>
+
+
+
+
+<script src="../../assets/vendor/three-r128.min.js"></script><script>
+(function(){
+"use strict";
+if(!window.THREE){document.getElementById('loader').textContent='three.js не загружен.';return;}
+
+/* =====================================================================
+   1. СПЕЦИФИКАЦИЯ — снято с чертежа №775-ЭХ-ПР1 (задание на двухсекционный
+      бак для воды, ОП АО «ОЗНХ» в г. Благовещенске, 11.24).
+      Оцифровка векторного PDF, калибровка по отметкам +0.000 / +2.540
+      (144.00 pt = 2540 мм → 17.6389 мм/pt). Единицы — мм.
+      Оси сцены: X — длина, Y — высота, Z — поперёк.
+   ===================================================================== */
+var D={
+  L:10400, R:1200, TS:6, TD:8,          /* габарит, радиус, толщины */
+  HSUP:470,                             /* низ обечайки над полом: 170 подушка + 300 седло */
+  PAD:170, SADDLE_TOP:750,              /* отметка верха седла */
+  NSUP:5, SUP_W:600,                    /* 5 опор, ширина 600 (по Виду А) */
+  SUP_X:[700,2850,5000,7150,9300],      /* центры опор от левого торца обечайки */
+  PART_X:5200,                          /* перегородка — 5200 от торца */
+  PLAT_DY:90,                           /* пол площадки выше верха обечайки */
+  RAIL:1250,                            /* высота ограждения */
+  PL:[{x0:0,len:1500,hatch:710},        /* левая площадка 1500×2000, люк 710 */
+      {x0:7570,len:2430,hatch:8370}],   /* правая площадка 2400×2000, люк 8370 */
+  PLW:2020,                             /* ширина площадки: от Z=-1200 (борт бака) до Z=+820 */
+  LAD:[{x:715,w:557},{x:9181,w:556}],   /* наружные лестницы: прижаты к боковине, Z -1200..-1300 */
+  HATCH:800,                            /* люк Ду800 */
+  TOPN:[{x:9100,dn:150},{x:9400,dn:50},{x:9700,dn:50}],  /* патрубки сверху */
+  INS:200, CLAD:0.7,                    /* изоляция + окожухивание */
+  RHO:7850, RHO_W:1000, RHO_INS:100
+};
+var DEF={LEN:D.L,RAD:D.R,TS:D.TS,TD:D.TD,FILL:85,INS:D.INS};
+
+/* =====================================================================
+   2. ЦВЕТОВЫЕ СХЕМЫ
+   ===================================================================== */
+var PRESETS=[
+ {n:'Грунт ГФ-21',   c:{panel:'#b9b2a0',frame:'#a49b87',base:'#5a5f55',beam:'#6c757b',pipe:'#3c464d',mesh:'#c3ccd2',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:38,r:62},
+ {n:'Оцинковка',     c:{panel:'#c3ccd2',frame:'#aab4ba',base:'#4a555d',beam:'#5c6b45',pipe:'#3c464d',mesh:'#d5dde2',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:62,r:42},
+ {n:'RAL 7035',      c:{panel:'#d3d5d1',frame:'#c2c5c1',base:'#7f8683',beam:'#6a716c',pipe:'#55595a',mesh:'#dcdedb',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:30,r:62},
+ {n:'Wheil зелёный', c:{panel:'#cdd8c4',frame:'#b6c4aa',base:'#4c6b25',beam:'#5c8a25',pipe:'#3a443c',mesh:'#d7e0cd',water:'#2a86c4',plate:'#ffffff',bg:'#0e1310'},m:40,r:52},
+ {n:'Нержавейка',    c:{panel:'#cdd5da',frame:'#b8c1c7',base:'#8c979d',beam:'#77828a',pipe:'#8a949a',mesh:'#dfe5e9',water:'#2a86c4',plate:'#ffffff',bg:'#0d1114'},m:90,r:22},
+ {n:'RAL 5015 синий',c:{panel:'#2b6ca3',frame:'#22598a',base:'#17415f',beam:'#143a52',pipe:'#3c464d',mesh:'#c3ccd2',water:'#39b0e0',plate:'#ffffff',bg:'#0b1016'},m:45,r:48},
+ {n:'Графит',        c:{panel:'#4e565b',frame:'#434a4f',base:'#2b3135',beam:'#343b3f',pipe:'#262c2f',mesh:'#8e979c',water:'#2a86c4',plate:'#ffffff',bg:'#0a0d10'},m:62,r:44},
+ {n:'RAL 9003 белый',c:{panel:'#f1f3f2',frame:'#e2e5e4',base:'#9aa2a4',beam:'#848c8e',pipe:'#6a7274',mesh:'#f6f8f7',water:'#2a86c4',plate:'#ffffff',bg:'#101519'},m:22,r:58}
+];
+var GK=['panel','frame','base','beam','pipe','mesh'];
+var CC=GK.concat(['water','plate','bg']);
+var CK=['CUT','WATER','PART','RING','INSUL','PLAT','NOZ','SUP','ROT','EDG','DIM','GRD','PLATE'];
+var FK=['LEN','RAD','TS','TD','FILL','INS'];
+
+var P={preset:0,c:Object.assign({},PRESETS[0].c),metal:PRESETS[0].m,rough:PRESETS[0].r,
+       CUT:false,WATER:true,PART:true,RING:true,INSUL:false,PLAT:true,NOZ:true,SUP:true,
+       ROT:true,EDG:true,DIM:false,GRD:true,PLATE:true};
+FK.forEach(function(k){P[k]=DEF[k];});
+
+/* =====================================================================
+   3. СЦЕНА
+   ===================================================================== */
+var app=document.getElementById('app');
+var scene=new THREE.Scene(); scene.background=new THREE.Color(P.c.bg);
+scene.fog=new THREE.Fog(P.c.bg,12000,40000);
+var camera=new THREE.PerspectiveCamera(38,1,20,200000);
+var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+if(THREE.sRGBEncoding) renderer.outputEncoding=THREE.sRGBEncoding;
+app.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xdcecf8,0x1b2228,0.85));
+var key=new THREE.DirectionalLight(0xffffff,0.95);
+key.position.set(7000,9500,8000); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+key.shadow.bias=-0.0009; if('normalBias' in key.shadow) key.shadow.normalBias=12;
+scene.add(key);
+var fill=new THREE.DirectionalLight(0x9fc4e0,0.42); fill.position.set(-7000,4000,-6000); scene.add(fill);
+var rimL=new THREE.DirectionalLight(0x8DC63F,0.16); rimL.position.set(-2500,1500,7000); scene.add(rimL);
+
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(120000,120000),new THREE.ShadowMaterial({opacity:0.32}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-1; ground.receiveShadow=true; scene.add(ground);
+var grid=new THREE.GridHelper(60000,60,0x2b353c,0x1b2227);
+grid.position.y=-1; grid.material.opacity=.55; grid.material.transparent=true; scene.add(grid);
+
+var tgt=new THREE.Vector3(0,1600,0),
+    sph={r:26000,th:Math.PI*0.24,ph:Math.PI*0.40},drag=null,lx=0,ly=0,auto=true;
+function updCam(){var s=Math.sin(sph.ph),c=Math.cos(sph.ph);
+  camera.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*c,tgt.z+sph.r*s*Math.cos(sph.th));
+  camera.lookAt(tgt);
+  scene.fog.near=sph.r*0.85; scene.fog.far=sph.r*3.2;
+}
+var cv=renderer.domElement;
+cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+cv.addEventListener('pointerdown',function(e){drag=(e.button===2||e.shiftKey)?'pan':'rot';
+  lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerup',function(e){drag=null;try{cv.releasePointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!drag)return;
+  var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  if(drag==='rot'){sph.th-=dx*0.006;sph.ph=Math.max(0.06,Math.min(Math.PI-0.06,sph.ph-dy*0.006));
+    auto=false;document.getElementById('ROT').checked=false;P.ROT=false;}
+  else{var k=sph.r*0.0011;var right=new THREE.Vector3(Math.cos(sph.th),0,-Math.sin(sph.th));
+    tgt.addScaledVector(right,-dx*k);tgt.y+=dy*k;}
+  updCam();});
+cv.addEventListener('wheel',function(e){e.preventDefault();
+  sph.r=Math.max(800,Math.min(180000,sph.r*(1+Math.sign(e.deltaY)*0.11)));updCam();},{passive:false});
+var pinch=0;
+cv.addEventListener('touchmove',function(e){if(e.touches.length===2){
+  var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinch){sph.r=Math.max(800,Math.min(180000,sph.r*pinch/d));updCam();} pinch=d; e.preventDefault();}},{passive:false});
+cv.addEventListener('touchend',function(){pinch=0;});
+
+/* =====================================================================
+   4. МАТЕРИАЛЫ
+   ===================================================================== */
+function plateTex(){
+  var c=document.createElement('canvas');c.width=1024;c.height=310;var g=c.getContext('2d');
+  g.fillStyle='#111619';g.fillRect(0,0,1024,310);
+  g.strokeStyle='#8DC63F';g.lineWidth=12;g.strokeRect(6,6,1012,298);
+  g.fillStyle='#8DC63F';
+  for(var r=0;r<3;r++)for(var q=0;q<3;q++){var cx=96+q*54,cy=92+r*62;
+    g.beginPath();g.moveTo(cx,cy-25);g.bezierCurveTo(cx+20,cy-2,cx+18,cy+23,cx,cy+23);
+    g.bezierCurveTo(cx-18,cy+23,cx-20,cy-2,cx,cy-25);g.fill();}
+  var f1='700 146px "Segoe UI", Arial, sans-serif', f2='700 94px "Segoe UI", Arial, sans-serif';
+  g.font=f1;var w1=g.measureText('Wheil').width; g.font=f2;var w2=g.measureText('PRO').width;
+  var gap=28,x0=282+(1024-282-40-(w1+gap+w2))/2;
+  g.textBaseline='middle';
+  g.font=f1;g.fillStyle='#ffffff';g.fillText('Wheil',x0,156);
+  g.font=f2;g.fillStyle='#8DC63F';g.fillText('PRO',x0+w1+gap,166);
+  var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+}
+var PLATE_TEX=plateTex();
+function M(){return new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.5,side:THREE.DoubleSide});}
+var MAT={
+  dark:new THREE.MeshStandardMaterial({color:0x0d1013,metalness:.2,roughness:.9}),
+  plate:new THREE.MeshStandardMaterial({map:PLATE_TEX,metalness:.35,roughness:.5,side:THREE.DoubleSide}),
+  water:new THREE.MeshStandardMaterial({color:0x2a86c4,metalness:.15,roughness:.18,transparent:true,
+        opacity:.55,side:THREE.DoubleSide,depthWrite:false}),
+  insul:new THREE.MeshStandardMaterial({color:0xc3ccd2,metalness:.5,roughness:.5,transparent:true,
+        opacity:.42,side:THREE.DoubleSide})
+};
+GK.forEach(function(k){MAT[k]=M();});
+var EDGE_MAT=new THREE.LineBasicMaterial({color:0x161c21,transparent:true,opacity:.85});
+
+function applyColors(){
+  var m=P.metal/100, r=Math.max(.08,P.rough/100);
+  GK.forEach(function(k){MAT[k].color.set(P.c[k]);MAT[k].metalness=m;MAT[k].roughness=r;});
+  MAT.pipe.metalness=Math.min(1,m+.25);
+  MAT.insul.color.set(P.c.mesh);
+  MAT.water.color.set(P.c.water);
+  MAT.plate.color.set(P.c.plate);
+  scene.background.set(P.c.bg); scene.fog.color.set(P.c.bg);
+}
+
+/* =====================================================================
+   5. ПРИМИТИВЫ
+   ===================================================================== */
+var root=new THREE.Group(); scene.add(root);
+var gS,gE,gD;
+
+function add(m,noEdge,ang){
+  m.castShadow=true;m.receiveShadow=true;gS.add(m);
+  if(!noEdge){var e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,ang||28),EDGE_MAT);
+    e.position.copy(m.position);e.rotation.copy(m.rotation);e.scale.copy(m.scale);gE.add(e);}
+  return m;
+}
+function box(w,h,d,mat,cx,cy,cz,noEdge){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(w,.5),Math.max(h,.5),Math.max(d,.5)),mat);
+  m.position.set(cx,cy,cz);return add(m,noEdge);
+}
+/* труба вдоль произвольной оси: ax='X'|'Y'|'Z' */
+function tube(r1,r2,len,mat,cx,cy,cz,ax,seg){
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,seg||28,1,false),mat);
+  if(ax==='X')m.rotation.z=Math.PI/2; else if(ax==='Z')m.rotation.x=Math.PI/2;
+  m.position.set(cx,cy,cz);return add(m,false,34);
+}
+/* полуцилиндр/цилиндр вдоль X, открытый; half=true -> оставляем z<=0 */
+function shellMesh(r,len,mat,half,yc,cast){
+  var g=new THREE.CylinderGeometry(r,r,len,96,1,true,half?Math.PI/2:0,half?Math.PI:Math.PI*2);
+  g.rotateZ(Math.PI/2);
+  var m=new THREE.Mesh(g,mat);m.position.y=yc;m.castShadow=cast!==false;m.receiveShadow=true;gS.add(m);
+  return m;
+}
+/* диск (днище/перегородка) в плоскости YZ на координате x; half -> z<=0 */
+function disc(r,x,yc,mat,half){
+  var g=new THREE.CircleGeometry(r,96,half?-Math.PI/2:0,half?Math.PI:Math.PI*2);
+  g.rotateY(Math.PI/2);
+  var m=new THREE.Mesh(g,mat);m.position.set(x,yc,0);m.castShadow=true;m.receiveShadow=true;gS.add(m);return m;
+}
+/* плоская пластина-«срез» в плоскости z=0 */
+function face(lx,ly,cx,cy,mat){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(lx,1),Math.max(ly,1),4),mat);
+  m.position.set(cx,cy,-2);m.castShadow=false;m.receiveShadow=true;gS.add(m);return m;
+}
+/* окружность-контур в плоскости YZ */
+function rim(r,x,yc,half){
+  var pts=[],n=96,a0=half?-Math.PI/2:0,a1=half?Math.PI/2:Math.PI*2;
+  for(var i=0;i<=n;i++){var a=a0+(a1-a0)*i/n;pts.push(new THREE.Vector3(x,yc+r*Math.sin(a),r*Math.cos(a)));}
+  gE.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),EDGE_MAT));
+}
+/* лестница вертикальная, прижатая к боковине: плоскость XY, ширина вдоль X */
+function ladder(xc,z,y0,y1,w,mat){
+  var h=y1-y0, hw=w/2;
+  box(60,h,60,mat,xc-hw,y0+h/2,z);                       /* тетивы */
+  box(60,h,60,mat,xc+hw,y0+h/2,z);
+  var n=Math.max(3,Math.round(h/300));
+  for(var i=1;i<=n;i++) box(w-60,26,40,mat,xc,y0+i*h/(n+1),z,true);   /* ступени */
+  /* ограждение лестницы: наружные прутки и дуги */
+  var zc=z-95;
+  box(45,h*0.82,45,mat,xc-hw,y0+h*0.41,zc,true);
+  box(45,h*0.82,45,mat,xc+hw,y0+h*0.41,zc,true);
+  var m=Math.max(2,Math.round(h/1200));
+  for(var j=1;j<=m;j++){var yy=y0+h*0.18+j*(h*0.78)/(m+1);
+    box(w,40,40,mat,xc,yy,zc,true);
+    box(40,40,95,mat,xc-hw,yy,z-47,true);
+    box(40,40,95,mat,xc+hw,yy,z-47,true);}
+}
+/* ограждение по периметру площадки; gap=[x0,x1] — проём на борту z0 (выход с лестницы) */
+function railing(x0,x1,z0,z1,y,h,mat,gap){
+  var pts=[[x0,z0],[x1,z0],[x1,z1],[x0,z1]], st=[y+h*0.42,y+h];
+  function bar(ax,az,bx,bz,yy){
+    var len=Math.hypot(bx-ax,bz-az); if(len<40)return;
+    if(Math.abs(bx-ax)>1) box(len,50,45,mat,(ax+bx)/2,yy,az,true);
+    else                  box(45,50,len,mat,ax,yy,(az+bz)/2,true);
+  }
+  for(var i=0;i<4;i++){
+    var a=pts[i],b=pts[(i+1)%4];
+    var len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    var n=Math.max(2,Math.round(len/1100));
+    for(var k=0;k<=n;k++){
+      var t=k/n, px=a[0]+(b[0]-a[0])*t, pz=a[1]+(b[1]-a[1])*t;
+      if(i===0&&gap&&px>gap[0]-120&&px<gap[1]+120) continue;
+      box(60,h,60,mat,px,y+h/2,pz,true);
+    }
+    for(var sI=0;sI<2;sI++){
+      if(i===0&&gap){ bar(a[0],a[1],gap[0],a[1],st[sI]); bar(gap[1],b[1],b[0],b[1],st[sI]); }
+      else            bar(a[0],a[1],b[0],b[1],st[sI]);
+    }
+  }
+}
+/* патрубок с фланцем; dir: 'X+','X-','Y+','Y-','Z+','Z-' */
+function nozzle(dn,len,bx,by,bz,dir){
+  var pr=dn/2+6, fr=dn*0.82, ax=dir[0], s=(dir[1]==='+')?1:-1;
+  if(ax==='X'){ tube(pr,pr,len,MAT.pipe,bx+s*len/2,by,bz,'X',24);
+                tube(fr,fr,26,MAT.pipe,bx+s*(len-13),by,bz,'X',32); }
+  else if(ax==='Z'){ tube(pr,pr,len,MAT.pipe,bx,by,bz+s*len/2,'Z',24);
+                tube(fr,fr,26,MAT.pipe,bx,by,bz+s*(len-13),'Z',32); }
+  else        { tube(pr,pr,len,MAT.pipe,bx,by+s*len/2,bz,'Y',24);
+                tube(fr,fr,26,MAT.pipe,bx,by+s*(len-13),bz,'Y',32); }
+}
+
+/* =====================================================================
+   6. ГЕОМЕТРИЯ
+   ===================================================================== */
+var G={};   /* производные величины — считаются в geom() */
+function geom(){
+  var L=P.LEN,R=P.RAD,ts=P.TS,td=P.TD;
+  var k=L/D.L, kr=R/D.R;                 /* коэффициенты подобия по длине и радиусу */
+  G.L=L; G.R=R; G.Ri=R-ts;
+  G.y0=D.HSUP*Math.max(0.45,kr);         /* низ обечайки над полом */
+  G.pad=D.PAD*Math.max(0.45,kr);
+  G.axis=G.y0+R;                         /* отметка оси */
+  G.top=G.y0+2*R;                        /* верх обечайки */
+  G.platY=G.top+D.PLAT_DY;               /* пол площадки */
+  G.H=G.platY+D.RAIL;                    /* полная высота */
+  G.saddleTop=G.y0+2*R*0.117;            /* верх седла (по чертежу 750 при y0=470,R=1200) */
+  G.supX=D.SUP_X.map(function(x){return (x-D.L/2)*k;});
+  G.supW=D.SUP_W*Math.max(0.5,k);
+  G.supD=1.8*R;
+  G.partX=(D.PART_X-D.L/2)*k;
+  G.plat=D.PL.map(function(p){return {x0:(p.x0-D.L/2)*k,x1:(p.x0+p.len-D.L/2)*k,
+                                      hx:(p.hatch-D.L/2)*k};});
+  G.platW=Math.min(D.PLW*kr,1.85*R);
+  G.platZ0=-R; G.platZ1=-R+G.platW;                    /* борт площадки заподлицо с боковиной */
+  G.lad=D.LAD.map(function(l){return {x:(l.x-D.L/2)*k, w:l.w*Math.max(0.5,k)};});
+  G.ladZ=-(R+70);
+  G.hatch=Math.min(D.HATCH*kr,1.1*R);
+  G.topn=D.TOPN.map(function(n){return {x:(n.x-D.L/2)*k,dn:n.dn*kr};});
+  G.ins=P.INS;
+  /* уровень воды */
+  G.hw=2*G.Ri*P.FILL/100;                /* высота столба от нижней образующей */
+  G.yw=G.axis-G.Ri+G.hw;                 /* мировая отметка зеркала */
+  G.Lin=L-2*td;
+  /* объёмы, м3 */
+  var Ri=G.Ri/1000, hw=G.hw/1000, Lin=G.Lin/1000;
+  G.Vfull=Math.PI*Ri*Ri*Lin;
+  var a;
+  if(hw<=0) a=0; else if(hw>=2*Ri) a=Math.PI*Ri*Ri;
+  else a=Ri*Ri*Math.acos((Ri-hw)/Ri)-(Ri-hw)*Math.sqrt(Math.max(0,2*Ri*hw-hw*hw));
+  G.Vw=a*Lin;
+}
+
+function buildTank(){
+  var R=G.R,Ri=G.Ri,L=G.L,td=P.TD,ts=P.TS,cut=P.CUT,y=G.axis,Ls=L-2*td;
+  /* --- обечайка --- */
+  shellMesh(R,Ls,MAT.panel,cut,y);
+  if(cut){
+    shellMesh(Ri,Ls,MAT.panel,true,y,false);
+    face(Ls,ts,0,y+R-ts/2,MAT.frame);
+    face(Ls,ts,0,y-R+ts/2,MAT.frame);
+  }
+  /* --- днища плоские --- */
+  [-1,1].forEach(function(s){
+    var xo=s*(L/2-td/2);
+    disc(R,xo,y,MAT.frame,cut);
+    if(cut){ disc(Ri,xo-s*td/2,y,MAT.frame,true);
+             face(td,2*R,xo,y,MAT.frame); }
+    if(P.EDG) rim(R,s*(L/2-td),y,cut);
+  });
+  /* --- перегородка по центру (двухсекционный бак) --- */
+  if(P.PART){
+    disc(Ri,G.partX,y,MAT.frame,cut);
+    if(cut) face(td,2*Ri,G.partX,y,MAT.frame);
+    if(P.EDG) rim(Ri,G.partX,y,cut);
+  }
+  /* --- кольца жёсткости (внутренние, видны только в разрезе) --- */
+  if(P.RING&&cut){
+    var nr=4;
+    for(var i=0;i<nr;i++){
+      var x=-L/2+L*(i+1)/(nr+1);
+      if(P.PART&&Math.abs(x-G.partX)<L*0.04) continue;
+      var g=new THREE.CylinderGeometry(Ri,Ri,90,64,1,true,cut?Math.PI/2:0,cut?Math.PI:Math.PI*2);
+      g.rotateZ(Math.PI/2);
+      var m=new THREE.Mesh(g,MAT.frame); m.position.set(x,y,0); m.scale.set(1,0.955,0.955);
+      m.receiveShadow=true; gS.add(m);
+    }
+  }
+  /* --- подсветка внутреннего объёма --- */
+  if(cut){
+    var pl=new THREE.PointLight(0xdfeaf2,0.55,L*1.5,1.4);
+    pl.position.set(-L*0.22,y+R*0.45,-R*0.3); gS.add(pl);
+    var pl2=new THREE.PointLight(0xdfeaf2,0.55,L*1.5,1.4);
+    pl2.position.set(L*0.22,y+R*0.45,-R*0.3); gS.add(pl2);
+  }
+  /* --- вода --- */
+  if(P.WATER&&cut&&G.hw>20) waterMesh();
+}
+function waterMesh(){
+  var Ri=G.Ri, yw=G.yw-G.axis, L=G.Lin;
+  if(yw<=-Ri+2) return;
+  var sh=new THREE.Shape();
+  if(yw>=Ri-2){
+    sh.moveTo(0,-Ri); sh.absarc(0,0,Ri,-Math.PI/2,Math.PI/2,false); sh.lineTo(0,-Ri);
+  }else{
+    var xw=Math.sqrt(Math.max(1,Ri*Ri-yw*yw)), fw=Math.atan2(yw,xw);
+    sh.moveTo(0,-Ri); sh.absarc(0,0,Ri,-Math.PI/2,fw,false); sh.lineTo(0,yw); sh.lineTo(0,-Ri);
+  }
+  var g=new THREE.ExtrudeGeometry(sh,{depth:L,bevelEnabled:false,curveSegments:72});
+  g.rotateY(Math.PI/2); g.translate(-L/2,0,0);
+  var m=new THREE.Mesh(g,MAT.water); m.position.y=G.axis; m.renderOrder=2; gS.add(m);
+}
+function buildSupports(){
+  var y0=G.y0,R=G.R;
+  G.supX.forEach(function(x){
+    box(G.supW*1.25,G.pad,G.supD*1.02,MAT.base,x,G.pad/2,0);          /* фундаментная подушка */
+    box(G.supW,y0-G.pad,G.supD,MAT.base,x,G.pad+(y0-G.pad)/2,0);      /* тело опоры */
+    /* седло — обхват обечайки */
+    var wrap=Math.acos(Math.max(-1,Math.min(1,(G.axis-G.saddleTop)/R)));
+    var g=new THREE.CylinderGeometry(R+18,R+18,G.supW,64,1,true,Math.PI/2-wrap,2*wrap);
+    g.rotateZ(Math.PI/2);
+    var m=new THREE.Mesh(g,MAT.base); m.position.set(x,G.axis,0);
+    m.castShadow=true;m.receiveShadow=true;gS.add(m);
+    box(G.supW,40,G.supD,MAT.base,x,y0-20,0,true);
+  });
+}
+
+function buildPlatforms(){
+  var y=G.platY, z0=G.platZ0, z1=G.platZ1, w=G.platW;
+  G.plat.forEach(function(p,i){
+    var lad=G.lad[i]||G.lad[0];
+    box(p.x1-p.x0,50,w,MAT.beam,(p.x0+p.x1)/2,y-25,(z0+z1)/2);            /* настил */
+    box(p.x1-p.x0,120,80,MAT.beam,(p.x0+p.x1)/2,y-110,z0+50,true);        /* продольные балки */
+    box(p.x1-p.x0,120,80,MAT.beam,(p.x0+p.x1)/2,y-110,z1-50,true);
+    /* стойки настила от обечайки */
+    [p.x0+320,(p.x0+p.x1)/2,p.x1-320].forEach(function(px){
+      [z0+140,z1-140].forEach(function(pz){
+        var yt=G.axis+Math.sqrt(Math.max(0,G.R*G.R-pz*pz));
+        var hh=y-140-yt; if(hh<50) return;
+        box(80,hh,80,MAT.beam,px,yt+hh/2,pz,true);
+      });
+    });
+    /* подкос от боковины к вылету настила */
+    [p.x0+320,p.x1-320].forEach(function(px){
+      box(70,90,Math.abs(z0)*0.5,MAT.beam,px,y-190,z0+Math.abs(z0)*0.22,true);
+    });
+    railing(p.x0,p.x1,z0,z1,y,D.RAIL,MAT.beam,[lad.x-lad.w/2,lad.x+lad.w/2]);
+    ladder(lad.x,G.ladZ,0,y+900,lad.w,MAT.beam);                          /* наружная лестница */
+  });
+}
+function buildNozzles(){
+  var R=G.R,L=G.L,y=G.axis,td=P.TD;
+  /* люки Ду800 с горловиной и крышкой */
+  G.plat.forEach(function(p){
+    var hr=G.hatch/2, yt=y+R;
+    tube(hr,hr,320,MAT.pipe,p.hx,yt+120,0,'Y',48);
+    tube(hr*1.16,hr*1.16,40,MAT.pipe,p.hx,yt+280,0,'Y',48);
+    tube(hr*1.16,hr*1.16,26,MAT.pipe,p.hx,yt+310,0,'Y',48);
+    for(var a=0;a<12;a++){var an=a/12*Math.PI*2;
+      tube(16,16,60,MAT.pipe,p.hx+Math.sin(an)*hr*1.06,yt+300,Math.cos(an)*hr*1.06,'Y',8);}
+  });
+  /* патрубки сверху (Ду150 / Ду50 / Ду50) */
+  G.topn.forEach(function(n){
+    nozzle(n.dn,n.dn>100?340:150,n.x,y+R-20,0,'Y+');
+  });
+  /* левое днище: Ду150 вверху + 2×Ду125 внизу */
+  var xL=-L/2, xR=L/2, kr=G.R/D.R;
+  nozzle(150*kr,220,xL,G.y0+2*G.R*0.955,0,'X-');
+  [-300*kr,300*kr].forEach(function(z){ nozzle(125*kr,200,xL,G.y0+2*G.R*0.173,z,'X-'); });
+  /* правое днище: Ду150 + Ду125 + Ду50 */
+  nozzle(150*kr,220,xR,G.y0+2*G.R*0.173,0,'X+');
+  nozzle(125*kr,200,xR,G.y0+2*G.R*0.42,300*kr,'X+');
+  nozzle(50*kr,180,xR,G.y0+2*G.R*0.08,-300*kr,'X+');
+  /* нижний слив Ду50 */
+  nozzle(50*kr,220,L*0.42,G.y0+10,0,'Y-');
+  /* ТЭН 10 кВт — 2 шт, по одному на секцию, врезка в обечайку сбоку внизу */
+  [-1,1].forEach(function(s){
+    var x=s*L*0.30, zc=-Math.sqrt(Math.max(0,G.R*G.R-Math.pow(G.R*0.62,2)));
+    nozzle(200*kr,180,x,y-G.R*0.62,zc,'Z-');
+    var rl=G.R*1.15;
+    var m=new THREE.Mesh(new THREE.CylinderGeometry(26,26,rl,12),MAT.pipe);
+    m.rotation.x=Math.PI/2; m.position.set(x,y-G.R*0.62,zc+rl/2); m.castShadow=true; gS.add(m);
+    var m2=new THREE.Mesh(new THREE.CylinderGeometry(26,26,rl*0.9,12),MAT.pipe);
+    m2.rotation.x=Math.PI/2; m2.position.set(x+140,y-G.R*0.68,zc+rl*0.45); gS.add(m2);
+  });
+  /* уровнемеры — 2 шт сверху */
+  [-1,1].forEach(function(s){
+    var x=s*L*0.20;
+    nozzle(80*kr,120,x,y+G.R-20,0,'Y+');
+    var m=new THREE.Mesh(new THREE.BoxGeometry(180,260,180),MAT.pipe);
+    m.position.set(x,y+G.R+230,0); m.castShadow=true; gS.add(m);
+  });
+  /* внутренние лестницы под люками */
+  if(P.CUT) G.plat.forEach(function(p){
+    ladder(p.hx,-G.R*0.72,G.axis-G.R+90,G.axis+G.R-70,460,MAT.beam);
+  });
+}
+
+function buildInsul(){
+  var R=G.R+G.ins, L=G.L+2*G.ins, cut=P.CUT;
+  var g=new THREE.CylinderGeometry(R,R,L-2*G.ins,72,1,true,cut?Math.PI/2:0,cut?Math.PI:Math.PI*2);
+  g.rotateZ(Math.PI/2);
+  var m=new THREE.Mesh(g,MAT.insul); m.position.y=G.axis; gS.add(m);
+  [-1,1].forEach(function(s){
+    var d=new THREE.CircleGeometry(R,72,cut?-Math.PI/2:0,cut?Math.PI:Math.PI*2);
+    d.rotateY(Math.PI/2); d.translate(s*(L/2-G.ins),0,0);
+    var mm=new THREE.Mesh(d,MAT.insul); mm.position.y=G.axis; gS.add(mm);
+  });
+}
+
+function buildPlate(){
+  if(P.CUT) return;
+  var w=Math.min(G.L*0.16,1900), h=w*0.30, fi=0.38;
+  [1,-1].forEach(function(s){
+    var g=new THREE.Group(); g.rotation.y=(s>0?0:Math.PI);
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),MAT.plate);
+    m.position.set(-G.L*0.20*s,0,(G.R+10)*Math.cos(fi));
+    m.rotation.x=-fi;
+    m.position.y=(G.R+10)*Math.sin(fi);
+    g.add(m); g.position.y=G.axis; gS.add(g);
+  });
+}
+function build(){
+  if(gS){root.remove(gS);root.remove(gE);root.remove(gD);}
+  gS=new THREE.Group();gE=new THREE.Group();gD=new THREE.Group();
+  root.add(gS);root.add(gE);root.add(gD);
+  geom(); applyColors();
+  buildTank();
+  if(P.SUP)  buildSupports();
+  if(P.PLAT) buildPlatforms();
+  if(P.NOZ)  buildNozzles();
+  if(P.INSUL)buildInsul();
+  if(P.PLATE)buildPlate();
+  var sc=key.shadow.camera;
+  sc.left=-G.L; sc.right=G.L; sc.top=G.H*1.5; sc.bottom=-G.H*0.6; sc.near=100; sc.far=60000;
+  sc.updateProjectionMatrix();
+  buildDim();
+  gE.visible=P.EDG; gD.visible=P.DIM; grid.visible=P.GRD; ground.visible=P.GRD;
+  mass(); hud();
+}
+
+/* =====================================================================
+   7. ГАБАРИТНЫЕ РАЗМЕРЫ
+   ===================================================================== */
+function label(txt){
+  var c=document.createElement('canvas'),g=c.getContext('2d');
+  g.font='600 44px Segoe UI, Arial'; var w=Math.ceil(g.measureText(txt).width)+34;
+  c.width=w;c.height=76;g=c.getContext('2d');g.font='600 44px Segoe UI, Arial';
+  g.fillStyle='rgba(13,17,20,.86)';g.strokeStyle='#8DC63F';g.lineWidth=3;
+  g.beginPath();g.rect(2,2,w-4,72);g.fill();g.stroke();
+  g.fillStyle='#e8edf0';g.textBaseline='middle';g.fillText(txt,17,40);
+  var t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  var k=Math.max(G.L,G.H)/1700;
+  s.scale.set(c.width*k,c.height*k,1);return s;
+}
+function dline(a,b,txt){
+  gD.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),
+    new THREE.LineBasicMaterial({color:0x8DC63F})));
+  var s=label(txt); s.position.set((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2); gD.add(s);
+}
+function buildDim(){
+  var e=Math.max(G.L,G.H)*0.09, hx=G.L/2, hz=G.R+G.ins*(P.INSUL?1:0);
+  dline(new THREE.Vector3(-hx,-e,hz+e),new THREE.Vector3(hx,-e,hz+e),Math.round(G.L)+' мм');
+  dline(new THREE.Vector3(hx+e,-e,-hz),new THREE.Vector3(hx+e,-e,hz),Math.round(2*hz)+' мм');
+  dline(new THREE.Vector3(hx+e,0,hz+e),new THREE.Vector3(hx+e,G.H,hz+e),Math.round(G.H)+' мм');
+  dline(new THREE.Vector3(-hx-e,G.y0,0),new THREE.Vector3(-hx-e,G.top,0),'Ø'+Math.round(2*G.R)+' мм');
+}
+
+/* =====================================================================
+   8. МАССА — пересчитывается при любом изменении параметров
+   ===================================================================== */
+function t3(v){return (v/1000).toFixed(v<1000?3:(v<10000?2:2));}
+function kg(v){return Math.round(v).toLocaleString('ru-RU')+' кг';}
+function mass(){
+  var R=G.R/1000, Ri=G.Ri/1000, L=G.L/1000, ts=P.TS/1000, td=P.TD/1000, rho=D.RHO;
+  var Lsh=L-2*td;
+  var m={};
+  m.shell = Math.PI*(R*R-(R-ts)*(R-ts))*Lsh*rho;
+  m.heads = 2*Math.PI*R*R*td*rho;
+  m.part  = P.PART? Math.PI*Ri*Ri*td*rho : 0;
+  var nr=P.RING?4:0, hr=0.08;
+  m.rings = nr*Math.PI*(Ri*Ri-(Ri-hr)*(Ri-hr))*0.010*rho;
+  /* опоры: 2 ребра + опорная плита на каждую */
+  var Hs=G.y0/1000, Ws=G.supW/1000, Ds=G.supD/1000;
+  m.sup   = P.SUP? D.NSUP*((2*Hs*Ws*0.010)+(Ws*Ds*0.012)+(Ws*Ds*0.006))*rho : 0;
+  /* площадки: настил 4 мм + каркас 60 % + ограждение 12 кг/м */
+  var A=0,Per=0;
+  G.plat.forEach(function(p){var a=(p.x1-p.x0)/1000*G.platW/1000; A+=a;
+    Per+=2*((p.x1-p.x0)/1000+G.platW/1000);});
+  m.plat  = P.PLAT? (A*0.004*rho*1.6 + Per*12 + 2*(G.platY/1000+0.9)*22 + 2*(2*G.R/1000)*12) : 0;
+  /* патрубки, фланцы, люки */
+  var kr=G.R/D.R;
+  m.noz   = P.NOZ? (2*115*kr*kr + 11*9*kr + 180*kr) : 0;
+  m.ins   = 0; m.clad=0;
+  if(P.INSUL&&G.ins>0){
+    var Ro=R+G.ins/1000;
+    m.ins  = (Math.PI*(Ro*Ro-R*R)*L + 2*Math.PI*Ro*Ro*G.ins/1000)*D.RHO_INS;
+    m.clad = (2*Math.PI*Ro*L + 2*Math.PI*Ro*Ro)*(D.CLAD/1000)*rho;
+  }
+  var dry=m.shell+m.heads+m.part+m.rings+m.sup+m.plat+m.noz+m.ins+m.clad;
+  var w=G.Vw*D.RHO_W;
+  var rows=[
+    ['Обечайка Ø'+Math.round(2*G.R)+'×'+P.TS+' мм',kg(m.shell)],
+    ['Днища плоские, 2 шт ×'+P.TD+' мм',kg(m.heads)],
+    ['Перегородка центральная',kg(m.part)],
+    ['Кольца жёсткости, 4 шт',kg(m.rings)],
+    ['Опоры седловые, '+D.NSUP+' шт',kg(m.sup)],
+    ['Площадки, ограждения, лестницы',kg(m.plat)],
+    ['Патрубки, фланцы, люки Ду800',kg(m.noz)]
+  ];
+  if(P.INSUL&&G.ins>0){rows.push(['Теплоизоляция '+G.ins+' мм',kg(m.ins)]);
+                       rows.push(['Кожух оцинковка '+D.CLAD+' мм',kg(m.clad)]);}
+  var h='';
+  rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';});
+  h+='<tr class="tot"><td>Масса сухая</td><td>'+t3(dry)+' т</td></tr>';
+  h+='<tr><td>Объём геометрический</td><td>'+G.Vfull.toFixed(2)+' м³</td></tr>';
+  h+='<tr><td>Вода при '+P.FILL+' % ('+G.Vw.toFixed(2)+' м³)</td><td>'+kg(w)+'</td></tr>';
+  h+='<tr class="tot"><td>Масса в рабочем состоянии</td><td>'+t3(dry+w)+' т</td></tr>';
+  h+='<tr class="sub"><td>Нагрузка на одну опору</td><td>'+kg((dry+w)/Math.max(1,D.NSUP))+'</td></tr>';
+  document.getElementById('mass').innerHTML=h;
+
+  var pass=[
+    ['Тип','РГСН, горизонтальный наземный'],
+    ['Секций','2 (перегородка по центру)'],
+    ['Габарит Д×Ø',Math.round(G.L)+' × '+Math.round(2*G.R)],
+    ['Полная высота',Math.round(G.H)+' мм'],
+    ['Отметка низа обечайки','+'+(G.y0/1000).toFixed(3)],
+    ['Отметка оси','+'+(G.axis/1000).toFixed(3)],
+    ['Материал','Сталь 09Г2С'],
+    ['Расчётное давление','0,5 бар изб.'],
+    ['Покрытие','ГФ-21 / ГФ-21 + БЭП-М'],
+    ['Изоляция','KNAUF Aquastatik '+D.INS+' мм + кожух '+D.CLAD+' мм'],
+    ['Люки','Ду800 — 2 шт'],
+    ['ТЭН','10 кВт — 2 шт'],
+    ['Уровнемеры','2 шт'],
+    ['Патрубки','Ду150, Ду125, Ду50, фланцы PN10 ГОСТ 33259-2015']
+  ];
+  var ph='';
+  pass.forEach(function(r){ph+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';});
+  document.getElementById('pass').innerHTML=ph;
+}
+function hud(){
+  document.getElementById('hud').innerHTML=
+    'габарит <b>'+Math.round(G.L)+' × Ø'+Math.round(2*G.R)+'</b> мм<br>'+
+    'объём <b>'+G.Vfull.toFixed(2)+'</b> м³ &nbsp;·&nbsp; вода <b>'+G.Vw.toFixed(2)+'</b> м³'+
+    (P.CUT?'<br><span style="color:#8DC63F">РАЗРЕЗ ПО ОСИ — видны вода и перегородка</span>':'');
+}
+
+/* =====================================================================
+   9. ИНТЕРФЕЙС
+   ===================================================================== */
+var presWrap=document.getElementById('presets');
+PRESETS.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.innerHTML='<span class="sw" style="background:'+p.c.panel+'"></span>'+p.n;
+  b.addEventListener('click',function(){
+    P.preset=i;P.c=Object.assign({},p.c);P.metal=p.m;P.rough=p.r;
+    syncColors();applyColors();markPreset();});
+  presWrap.appendChild(b);
+});
+function markPreset(){[].forEach.call(presWrap.children,function(b,i){b.className=i===P.preset?'on':'';});}
+function syncColors(){
+  CC.forEach(function(k){var el=document.getElementById('c_'+k); if(el)el.value=P.c[k];});
+  document.getElementById('metal').value=P.metal;
+  document.getElementById('rough').value=P.rough;
+  document.getElementById('metal_v').textContent=P.metal+'%';
+  document.getElementById('rough_v').textContent=P.rough+'%';
+}
+var UNIT={LEN:' мм',RAD:' мм',TS:' мм',TD:' мм',FILL:' %',INS:' мм'};
+function syncFans(){FK.forEach(function(k){
+  var el=document.getElementById(k); if(el)el.value=P[k];
+  var nb=document.getElementById(k+'_n'); if(nb)nb.value=P[k];
+  var v=document.getElementById(k+'_v'); if(v)v.textContent=P[k]+UNIT[k];});}
+CC.forEach(function(k){
+  var el=document.getElementById('c_'+k); if(!el)return;
+  el.addEventListener('input',function(e){P.c[k]=e.target.value;P.preset=-1;markPreset();applyColors();});
+});
+['metal','rough'].forEach(function(k){
+  document.getElementById(k).addEventListener('input',function(e){
+    P[k]=+e.target.value;document.getElementById(k+'_v').textContent=P[k]+'%';
+    P.preset=-1;markPreset();applyColors();});
+});
+FK.forEach(function(k){
+  var sl=document.getElementById(k), nb=document.getElementById(k+'_n');
+  function set(v){
+    v=+v; if(isNaN(v))return;
+    v=Math.max(+sl.min,Math.min(+sl.max,v));
+    P[k]=v; if(sl)sl.value=v; if(nb&&document.activeElement!==nb)nb.value=v;
+    var lab=document.getElementById(k+'_v'); if(lab)lab.textContent=v+UNIT[k];
+    build();
+  }
+  if(sl)sl.addEventListener('input',function(e){set(e.target.value);});
+  if(nb)nb.addEventListener('change',function(e){set(e.target.value);});
+});
+CK.forEach(function(k){
+  var el=document.getElementById(k); if(!el)return;
+  el.addEventListener('change',function(e){
+    P[k]=e.target.checked;
+    if(k==='ROT'){auto=P[k];}
+    else if(k==='EDG'){gE.visible=P[k];}
+    else if(k==='DIM'){gD.visible=P[k];}
+    else if(k==='GRD'){grid.visible=P[k];ground.visible=P[k];}
+    else { build(); if(k==='CUT') syncCut(); }
+  });
+});
+function syncCut(){
+  document.getElementById('cutbtn').className='btn'+(P.CUT?' on':'');
+  document.getElementById('CUT').checked=P.CUT;
+}
+document.getElementById('cutbtn').addEventListener('click',function(){
+  P.CUT=!P.CUT; syncCut(); build();
+  if(P.CUT){auto=false;document.getElementById('ROT').checked=false;P.ROT=false;
+    setView('cut');}
+});
+document.getElementById('reset').addEventListener('click',function(){
+  P.preset=0;P.c=Object.assign({},PRESETS[0].c);P.metal=PRESETS[0].m;P.rough=PRESETS[0].r;
+  FK.forEach(function(k){P[k]=DEF[k];});
+  P.CUT=false;P.WATER=true;P.PART=true;P.RING=true;P.INSUL=false;P.PLAT=true;P.NOZ=true;P.SUP=true;
+  P.ROT=true;P.EDG=true;P.DIM=false;P.GRD=true;P.PLATE=true;
+  CK.forEach(function(k){var el=document.getElementById(k); if(el)el.checked=P[k];});
+  syncColors();syncFans();markPreset();syncCut();build();setView('iso');
+  auto=true;document.getElementById('ROT').checked=true;P.ROT=true;});
+document.getElementById('png').addEventListener('click',function(){
+  renderer.render(scene,camera);
+  var a=document.createElement('a');a.download='RGSN-45_3D.png';
+  a.href=renderer.domElement.toDataURL('image/png');a.click();});
+document.getElementById('tgl').addEventListener('click',function(){
+  document.getElementById('ui').classList.toggle('hidden');onResize();});
+
+function setFov(f){camera.fov=f;camera.updateProjectionMatrix();}
+function setView(v){
+  if(v!=='cut'){auto=false;document.getElementById('ROT').checked=false;P.ROT=false;}
+  var Rr=Math.max(G.L,2*G.R,G.H)*1.05;
+  if(v==='iso'){setFov(36);tgt.set(0,G.H*0.42,0);sph.th=Math.PI*0.24;sph.ph=Math.PI*0.40;sph.r=Rr*1.35;}
+  else if(v==='cut'){setFov(34);tgt.set(0,G.axis*0.95,0);sph.th=Math.PI*0.17;sph.ph=Math.PI*0.44;sph.r=Rr*1.45;}
+  else if(v==='top'){setFov(10);tgt.set(0,G.axis,0);sph.th=0;sph.ph=0.02;sph.r=Rr*6.4;}
+  else{setFov(10);tgt.set(0,G.H*0.45,0);sph.ph=Math.PI/2;sph.r=Rr*6.4;
+    sph.th=v==='front'?0:Math.PI/2;}
+  updCam();
+}
+[].forEach.call(document.querySelectorAll('#views .btn[data-v]'),function(b){
+  b.addEventListener('click',function(){setView(b.dataset.v);});});
+window.__cam=function(th,ph,r,tx,ty,tz,fov){
+  auto=false;document.getElementById('ROT').checked=false;P.ROT=false;
+  if(fov)setFov(fov); sph.th=th;sph.ph=ph;sph.r=r;tgt.set(tx,ty,tz);updCam();};
+window.__cut=function(v){P.CUT=!!v;syncCut();build();};
+
+function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);}
+addEventListener('resize',onResize);
+
+document.getElementById('note').innerHTML=
+  'Геометрия снята с чертежа №775-ЭХ-ПР1 «Задание на двухсекционный бак для воды» '+
+  '(ОП АО «ОЗНХ» в г. Благовещенске, разраб. Степанов, 11.24) автоматической оцифровкой '+
+  'вектора PDF с калибровкой по отметкам +0.000 / +2.540; погрешность ≤ ±15 мм. '+
+  'Допущения: толщины металла на чертеже не заданы — приняты 6 мм обечайка и 8 мм днища; '+
+  'кольца жёсткости и массы металлоконструкций — оценочные.';
+
+var clock=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  var dt=clock.getDelta();
+  if(auto){sph.th+=dt*0.18;updCam();}
+  renderer.render(scene,camera);
+}
+syncColors();syncFans();markPreset();syncCut();build();onResize();setView('iso');
+auto=true;document.getElementById('ROT').checked=true;P.ROT=true;
+document.getElementById('loader').style.display='none';
+loop();
+})();
+</script><script>(function(){
+  'use strict';
+  function tell(payload){ if(parent!==self) parent.postMessage(Object.assign({ccViewer:true},payload),'*'); }
+  document.addEventListener('keydown', function(ev){
+    if(ev.key==='Escape'&&!document.querySelector('dialog[open]')&&!document.fullscreenElement)tell({close:true});
+  },true);
+  document.addEventListener('click',function(e){
+    const link=e.target.closest('a[data-go],a[data-part-link]');
+    if(!link)return;
+    e.preventDefault();
+    tell({path:link.dataset.go||link.getAttribute("href")})
+  });
+  const scene=document.querySelector('main.training,main.ct-app');
+  if (scene){
+    let last=0;
+    function fit(){
+      const height=Math.ceil(scene.getBoundingClientRect().height)+2;
+      if(height!==last&&height>240){last=height;tell({height})}
+    }
+    new ResizeObserver(fit).observe(scene);
+    window.addEventListener('load',fit);fit();
+  }
+})();</script></body>
+</html>

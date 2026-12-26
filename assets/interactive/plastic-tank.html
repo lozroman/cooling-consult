@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ёмкость ПНД ЕЦВН — параметрическая 3D-модель Wheil PRO</title>
+<style>
+  :root{--green:#8DC63F;--green-d:#6FA32C;--line:#2e373d;--txt:#e8edf0;--txt2:#9aa7b0}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1114;
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt)}
+  #app{position:fixed;inset:0}canvas{display:block}
+  #hdr{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:14px;
+    padding:0 18px;background:linear-gradient(180deg,rgba(20,25,29,.95),rgba(20,25,29,.55) 70%,rgba(20,25,29,0));
+    pointer-events:none;z-index:5}
+  #hdr .mark{width:8px;height:26px;background:var(--green);border-radius:2px}
+  #hdr h1{font-size:16px;font-weight:600;margin:0;letter-spacing:.3px}
+  #hdr h1 span{color:var(--txt2);font-weight:400;font-size:13px;margin-left:8px}
+  #ui{position:absolute;top:56px;left:0;bottom:0;width:340px;background:rgba(20,25,29,.94);
+    border-right:1px solid var(--line);overflow-y:auto;z-index:6;backdrop-filter:blur(6px);
+    transition:transform .25s ease}
+  #ui.hidden{transform:translateX(-100%)}
+  #ui::-webkit-scrollbar{width:8px}#ui::-webkit-scrollbar-thumb{background:#39444c;border-radius:4px}
+  .grp{border-bottom:1px solid var(--line)}
+  .grp>summary{cursor:pointer;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.4px;
+    text-transform:uppercase;color:var(--txt2);list-style:none;display:flex;align-items:center;
+    justify-content:space-between;user-select:none}
+  .grp>summary::-webkit-details-marker{display:none}
+  .grp>summary:hover{color:var(--txt);background:rgba(141,198,63,.06)}
+  .grp>summary::after{content:"+";font-size:15px;color:var(--green)}
+  .grp[open]>summary::after{content:"–"}
+  .grp .body{padding:4px 14px 14px}
+  .row{display:flex;align-items:center;gap:9px;margin:8px 0}
+  .row label{flex:1;font-size:12.5px;color:var(--txt2);line-height:1.25}
+  .row input[type=color]{width:56px;height:26px;padding:0;background:none;border:1px solid var(--line);
+    border-radius:5px;cursor:pointer}
+  .row input[type=range]{flex:1.25;accent-color:var(--green);height:3px}
+  .row select{flex:1.25;background:#232b31;color:var(--txt);border:1px solid var(--line);
+    border-radius:5px;padding:4px 6px;font-size:12px}
+  .row .num{width:62px;text-align:right;font-size:11.5px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .chk{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:12.5px;color:var(--txt2);cursor:pointer}
+  .chk input{accent-color:var(--green);width:15px;height:15px}
+  .pres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+  .pres button{display:flex;align-items:center;gap:7px;padding:7px 8px;font-size:11.5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);border-radius:5px;color:var(--txt);text-align:left}
+  .pres button:hover{border-color:var(--green);background:#2b343b}
+  .pres button.on{border-color:var(--green);background:rgba(141,198,63,.14)}
+  .sw{width:14px;height:14px;border-radius:3px;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}
+  .ser{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:6px 0 2px}
+  .ser button{padding:7px 2px;font-size:11.5px;cursor:pointer;background:#232b31;border:1px solid var(--line);
+    border-radius:5px;color:var(--txt)}
+  .ser button:hover{border-color:var(--green);background:#2b343b}
+  .ser button.on{border-color:var(--green);background:rgba(141,198,63,.16);font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+  .btn{flex:1 1 auto;min-width:66px;padding:7px 8px;font-size:12px;border-radius:5px;cursor:pointer;
+    background:#232b31;border:1px solid var(--line);color:var(--txt);transition:.15s}
+  .btn:hover{background:var(--green);border-color:var(--green);color:#0d1114}
+  .btn.acc{background:var(--green);border-color:var(--green);color:#0d1114;font-weight:600}
+  .btn.on{background:var(--green);border-color:var(--green);color:#0d1114;font-weight:600}
+  table.spec{width:100%;border-collapse:collapse;font-size:11.5px}
+  table.spec td{padding:3px 0;border-bottom:1px solid rgba(46,55,61,.6);color:var(--txt2)}
+  table.spec td:last-child{text-align:right;color:var(--txt);font-variant-numeric:tabular-nums}
+  table.spec tr.hi td{color:var(--green);font-weight:600;font-size:12.5px}
+  .note{font-size:11px;color:#69757d;line-height:1.5;padding:0 14px 14px}
+  #tgl{position:absolute;top:66px;left:350px;z-index:7;background:rgba(20,25,29,.94);border:1px solid var(--line);
+    color:var(--txt);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:15px;transition:left .25s}
+  #ui.hidden ~ #tgl{left:10px}
+  #tgl:hover{background:var(--green);color:#0d1114;border-color:var(--green)}
+  #views{position:absolute;right:14px;top:66px;z-index:6;display:flex;flex-direction:column;gap:6px}
+  #views .btn{min-width:112px}
+  #views .btn.cut{margin-top:8px;background:#2b343b;border-color:var(--green-d)}
+  #hud{position:absolute;right:14px;bottom:14px;z-index:5;text-align:right;font-size:11.5px;color:#5b666c;
+    line-height:1.7;pointer-events:none;background:rgba(255,255,255,.82);border-radius:6px;padding:8px 11px}
+  #hud b{color:var(--green-d);font-size:13px}
+  #legend{position:absolute;left:354px;bottom:14px;z-index:5;font-size:11px;color:#8b979f;
+    background:rgba(20,25,29,.8);border:1px solid var(--line);border-radius:6px;padding:8px 11px;transition:left .25s}
+  #ui.hidden ~ #legend{left:14px}
+  #legend b{color:var(--green)}
+  #loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f4f6f7;color:#5b666c;
+    z-index:20;font-size:13px;color:var(--txt2)}
+  @media (max-width:900px){#ui{width:300px}#tgl{left:310px}#legend{display:none}}
+</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head>
+<body>
+<div id="app"></div>
+<div id="loader">Загрузка 3D-сцены…</div>
+
+<div id="hdr"><div class="mark"></div>
+  <h1>Ёмкость цилиндрическая вертикальная наземная ПНД<span>ЕЦВН · МНТК.307132.011ВО · Wheil PRO · параметрическая 3D-модель</span></h1>
+</div>
+
+<div id="ui">
+
+<details class="grp" open><summary>Габариты корпуса</summary><div class="body">
+  <div class="ser" id="series"></div>
+  <div class="row"><label>Ø обечайки, наружн.</label><input type="range" id="D" min="600" max="3000" step="10"><span class="num" id="D_v"></span></div>
+  <div class="row"><label>Высота обечайки</label><input type="range" id="H" min="500" max="4000" step="10"><span class="num" id="H_v"></span></div>
+  <div class="row"><label>Толщина стенки s</label><input type="range" id="SW" min="4" max="20" step="1"><span class="num" id="SW_v"></span></div>
+  <div class="row"><label>Утеплитель ППУ</label><input type="range" id="INS" min="0" max="100" step="5"><span class="num" id="INS_v"></span></div>
+  <div class="row"><label>Уровень жидкости</label><input type="range" id="LVL" min="0" max="100" step="1"><span class="num" id="LVL_v"></span></div>
+</div></details>
+
+<details class="grp" open><summary>Патрубки — верхний пояс</summary><div class="body">
+  <div class="row"><label>Количество</label><input type="range" id="NU" min="0" max="12" step="1"><span class="num" id="NU_v"></span></div>
+  <div class="row"><label>Условный проход</label><select id="DU"></select></div>
+  <div class="row"><label>Отметка оси</label><input type="range" id="ZU" min="50" max="4000" step="1"><span class="num" id="ZU_v"></span></div>
+  <div class="row"><label>Разворот пояса</label><input type="range" id="AU" min="0" max="180" step="5"><span class="num" id="AU_v"></span></div>
+</div></details>
+
+<details class="grp" open><summary>Патрубки — нижний пояс</summary><div class="body">
+  <div class="row"><label>Количество</label><input type="range" id="NL" min="0" max="12" step="1"><span class="num" id="NL_v"></span></div>
+  <div class="row"><label>Условный проход</label><select id="DL"></select></div>
+  <div class="row"><label>Отметка оси</label><input type="range" id="ZL" min="50" max="4000" step="1"><span class="num" id="ZL_v"></span></div>
+  <div class="row"><label>Разворот пояса</label><input type="range" id="AL" min="0" max="180" step="5"><span class="num" id="AL_v"></span></div>
+</div></details>
+
+<details class="grp"><summary>Крышка и арматура</summary><div class="body">
+  <div class="row"><label>Люк технолог., Ø вн.</label><input type="range" id="HD" min="300" max="900" step="10"><span class="num" id="HD_v"></span></div>
+  <div class="row"><label>Патрубки на крышке</label><input type="range" id="NT" min="0" max="6" step="1"><span class="num" id="NT_v"></span></div>
+  <div class="row"><label>Их условный проход</label><select id="DT"></select></div>
+  <div class="row"><label>Вылет патрубков</label><input type="range" id="EXT" min="80" max="400" step="10"><span class="num" id="EXT_v"></span></div>
+</div></details>
+
+<details class="grp"><summary>Состав модели</summary><div class="body">
+  <div class="chk"><input type="checkbox" id="SEC"><label for="SEC">Разрез (половина корпуса снята)</label></div>
+  <div class="chk"><input type="checkbox" id="WAT" checked><label for="WAT">Жидкость в разрезе</label></div>
+  <div class="chk"><input type="checkbox" id="INSU"><label for="INSU">Утеплитель ППУ (поз. 7)</label></div>
+  <div class="chk"><input type="checkbox" id="RIB" checked><label for="RIB">Рёбра жёсткости и опорное кольцо</label></div>
+  <div class="chk"><input type="checkbox" id="LUG" checked><label for="LUG">Проушины 4 шт. L=220</label></div>
+  <div class="chk"><input type="checkbox" id="LG" checked><label for="LG">Уровнемер (поз. 6)</label></div>
+  <div class="chk"><input type="checkbox" id="BOLT" checked><label for="BOLT">Болты фланцевых соединений</label></div>
+  <div class="chk"><input type="checkbox" id="PLATE" checked><label for="PLATE">Шильд Wheil PRO</label></div>
+</div></details>
+
+<details class="grp"><summary>Цветовые схемы</summary><div class="body">
+  <div class="pres" id="presets"></div>
+</div></details>
+
+<details class="grp"><summary>Цвета элементов</summary><div class="body">
+  <div class="row"><label>Корпус ПНД</label><input type="color" id="c_body"></div>
+  <div class="row"><label>Основание и рёбра</label><input type="color" id="c_base"></div>
+  <div class="row"><label>Патрубки и фланцы</label><input type="color" id="c_pipe"></div>
+  <div class="row"><label>Люк и арматура</label><input type="color" id="c_hatch"></div>
+  <div class="row"><label>Утеплитель ППУ</label><input type="color" id="c_insul"></div>
+  <div class="row"><label>Плоскость разреза</label><input type="color" id="c_cut"></div>
+  <div class="row"><label>Жидкость</label><input type="color" id="c_water"></div>
+  <div class="row"><label>Шильд Wheil PRO</label><input type="color" id="c_plate"></div>
+  <div class="row"><label>Фон сцены</label><input type="color" id="c_bg"></div>
+  <div class="row"><label>Металличность</label><input type="range" id="metal" min="0" max="100" step="1"><span class="num" id="metal_v"></span></div>
+  <div class="row"><label>Матовость</label><input type="range" id="rough" min="0" max="100" step="1"><span class="num" id="rough_v"></span></div>
+</div></details>
+
+<details class="grp"><summary>Отображение</summary><div class="body">
+  <div class="chk"><input type="checkbox" id="ROT" checked><label for="ROT">Автовращение</label></div>
+  <div class="chk"><input type="checkbox" id="EDG" checked><label for="EDG">Рёбра (технический контур)</label></div>
+  <div class="chk"><input type="checkbox" id="DIM"><label for="DIM">Габаритные размеры</label></div>
+  <div class="chk"><input type="checkbox" id="GRD" checked><label for="GRD">Сетка и тень</label></div>
+</div></details>
+
+<details class="grp" open><summary>Паспорт (пересчёт по габаритам)</summary><div class="body">
+  <table class="spec" id="spec"></table>
+</div></details>
+
+<div class="btns">
+  <button class="btn acc" id="reset">Сброс к чертежу</button>
+  <button class="btn" id="png">Снимок PNG</button>
+</div>
+<div class="note">Базовая геометрия снята с габаритного чертежа МНТК.307132.011ВО ЕЦВН.V1
+(разраб. Костин, пров. Пикоткин, М 1:10) программной оцифровкой векторных линий PDF;
+контрольные размеры Ø1026 / Ø1056 / 1326 / 1476 / 1514 / 1694 сошлись с точностью ≤ 1 мм.
+Объём и массы считаются от текущих габаритов; массы арматуры и рёбер — оценочные,
+плотность ПНД принята 950 кг/м³.</div>
+</div>
+
+<button id="tgl" title="Панель">≡</button>
+
+<div id="views">
+  <button class="btn" data-v="iso">Изометрия</button>
+  <button class="btn" data-v="front">Спереди</button>
+  <button class="btn" data-v="side">Сбоку</button>
+  <button class="btn" data-v="top">Сверху</button>
+  <button class="btn cut" id="cutbtn">Разрез</button>
+</div>
+<div id="legend"><b>ЛКМ</b> — вращение &nbsp;·&nbsp; <b>ПКМ</b> — панорама &nbsp;·&nbsp; <b>Колесо</b> — зум</div>
+<div id="hud"></div>
+
+
+
+
+<script src="../../assets/vendor/three-r128.min.js"></script><script>
+(function(){
+"use strict";
+if(!window.THREE){document.getElementById('loader').textContent='three.js не загружен.';return;}
+
+/* =====================================================================
+   1. СПЕЦИФИКАЦИЯ ПО ЧЕРТЕЖУ МНТК.307132.011ВО (мм)
+   ---------------------------------------------------------------------
+   Ø обечайки наружн. 1026      высота обечайки        1476
+   Ø дна / крышки     1056      верх крышки            1514 (+38)
+   толщина ПНД        8         верх дых. клапана      1694 (+218)
+   вылет патрубков    150       габарит по фланцам     1326 = 1026+2*150
+   верхний пояс DN80  отм. 1376 (= 1476-100)  2 шт, 0 и 180 град
+   нижний  пояс DN80  отм. 138                2 шт, 0 и 180 град
+   DN20 2 шт, люк Двн 600, рёбра Ø950 4 шт, опора 30 мм 4 ребра
+   ===================================================================== */
+var BASE={D:1026,H:1476,SW:8,INS:30,LVL:85,
+          NU:2,DU:7,ZU:1376,AU:90,
+          NL:2,DL:7,ZL:138,AL:90,
+          HD:600,NT:2,DT:1,EXT:150};
+
+/* ГОСТ 33259-2015, PN10: Ду, наружн. Ø трубы ПНД, Ø фланца, число болтов */
+var DNT=[{dn:15,od:20,fd:95,nb:4},{dn:20,od:25,fd:105,nb:4},{dn:25,od:32,fd:115,nb:4},
+         {dn:32,od:40,fd:140,nb:4},{dn:40,od:50,fd:150,nb:4},{dn:50,od:63,fd:165,nb:4},
+         {dn:65,od:75,fd:185,nb:4},{dn:80,od:90,fd:200,nb:8},{dn:100,od:110,fd:220,nb:8},
+         {dn:125,od:140,fd:250,nb:8},{dn:150,od:160,fd:285,nb:8},{dn:200,od:225,fd:340,nb:8}];
+
+/* типовой ряд ёмкостей ПНД: подпись, Ø, H */
+var SERIES=[['1 м³',1026,1476],['2 м³',1200,1900],['5 м³',1700,2300],
+            ['10 м³',2000,3260],['25 м³',3000,3600]];
+
+var RHO_PE=950;        /* кг/м³, ПНД */
+var RHO_PU=45;         /* кг/м³, пенополиуретан */
+var RHO_W=1000;        /* кг/м³, вода */
+
+/* =====================================================================
+   2. ЦВЕТОВЫЕ СХЕМЫ
+   ===================================================================== */
+var PRESETS=[
+ {n:'ПНД чёрный',    c:{body:'#33383b',base:'#22282b',pipe:'#2b3134',hatch:'#3d4348',insul:'#d8d2c4',cut:'#8DC63F',water:'#2f8fd0',plate:'#ffffff',bg:'#ffffff'},m:10,r:66},
+ {n:'ПНД синий',     c:{body:'#1f5fa8',base:'#173f6d',pipe:'#2b3134',hatch:'#3d4348',insul:'#d8d2c4',cut:'#8DC63F',water:'#43b0e0',plate:'#ffffff',bg:'#ffffff'},m:12,r:60},
+ {n:'ПНД натурал.',  c:{body:'#dfe3e0',base:'#9aa39d',pipe:'#4a5257',hatch:'#8f979a',insul:'#d8d2c4',cut:'#6FA32C',water:'#3f9fd8',plate:'#ffffff',bg:'#ffffff'},m:8, r:72},
+ {n:'Wheil зелёный', c:{body:'#7fae3a',base:'#43601c',pipe:'#3a443c',hatch:'#4c5a44',insul:'#d8d2c4',cut:'#e8edf0',water:'#3f9fd8',plate:'#ffffff',bg:'#ffffff'},m:14,r:58},
+ {n:'RAL 7035',      c:{body:'#d3d5d1',base:'#7f8683',pipe:'#55595a',hatch:'#8b9190',insul:'#d8d2c4',cut:'#6FA32C',water:'#3f9fd8',plate:'#ffffff',bg:'#ffffff'},m:16,r:62},
+ {n:'RAL 5015 синий',c:{body:'#2b6ca3',base:'#17415f',pipe:'#3c464d',hatch:'#44525c',insul:'#d8d2c4',cut:'#8DC63F',water:'#57c0ea',plate:'#ffffff',bg:'#ffffff'},m:22,r:52},
+ {n:'Графит',        c:{body:'#4e565b',base:'#2b3135',pipe:'#262c2f',hatch:'#3a4145',insul:'#d8d2c4',cut:'#8DC63F',water:'#3f9fd8',plate:'#ffffff',bg:'#ffffff'},m:26,r:56},
+ {n:'Нержавейка',    c:{body:'#cdd5da',base:'#8c979d',pipe:'#8a949a',hatch:'#9aa4aa',insul:'#d8d2c4',cut:'#6FA32C',water:'#3f9fd8',plate:'#ffffff',bg:'#ffffff'},m:88,r:26}
+];
+var GK=['body','base','pipe','hatch','insul','cut','water'];
+var CC=GK.concat(['plate','bg']);
+var CK=['SEC','WAT','INSU','RIB','LUG','LG','BOLT','PLATE','ROT','EDG','DIM','GRD'];
+var FK=['D','H','SW','INS','LVL','NU','ZU','AU','NL','ZL','AL','HD','NT','EXT'];
+var SK=['DU','DL','DT'];
+var UNIT={D:' мм',H:' мм',SW:' мм',INS:' мм',LVL:' %',NU:' шт',ZU:' мм',AU:'°',
+          NL:' шт',ZL:' мм',AL:'°',HD:' мм',NT:' шт',EXT:' мм'};
+
+var P={preset:0,c:Object.assign({},PRESETS[0].c),metal:PRESETS[0].m,rough:PRESETS[0].r,
+       SEC:false,WAT:true,INSU:false,RIB:true,LUG:true,LG:true,BOLT:true,PLATE:true,
+       ROT:true,EDG:true,DIM:false,GRD:true};
+Object.keys(BASE).forEach(function(k){P[k]=BASE[k];});
+
+/* =====================================================================
+   3. СЦЕНА
+   ===================================================================== */
+var app=document.getElementById('app');
+var scene=new THREE.Scene(); scene.background=new THREE.Color(P.c.bg).convertSRGBToLinear();
+scene.fog=new THREE.Fog(P.c.bg,4000,20000);
+var camera=new THREE.PerspectiveCamera(38,1,10,120000);
+var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding; app.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xc4ccd1,0.78));
+var key=new THREE.DirectionalLight(0xffffff,1.05);
+key.position.set(3200,4600,3800); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+scene.add(key);
+var fill=new THREE.DirectionalLight(0x9fc4e0,0.38); fill.position.set(-3000,1800,-2600); scene.add(fill);
+var rim=new THREE.DirectionalLight(0x8DC63F,0.18); rim.position.set(-1400,900,3000); scene.add(rim);
+
+var Y0=-30;    /* низ опорного кольца */
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(60000,60000),new THREE.ShadowMaterial({opacity:0.20}));
+ground.rotation.x=-Math.PI/2; ground.position.y=Y0-1; ground.receiveShadow=true; scene.add(ground);
+var grid=new THREE.GridHelper(20000,40,0xb2bcc2,0xd8dee1);
+grid.position.y=Y0-1; grid.material.opacity=.85; grid.material.transparent=true; scene.add(grid);
+
+var tgt=new THREE.Vector3(0,700,0),
+    sph={r:4600,th:Math.PI*0.28,ph:Math.PI*0.40},drag=null,lx=0,ly=0,auto=true;
+function updCam(){var s=Math.sin(sph.ph),c=Math.cos(sph.ph);
+  camera.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*c,tgt.z+sph.r*s*Math.cos(sph.th));
+  camera.lookAt(tgt);
+  scene.fog.near=sph.r*0.85; scene.fog.far=sph.r*2.8;
+}
+var cv=renderer.domElement;
+cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+cv.addEventListener('pointerdown',function(e){drag=(e.button===2||e.shiftKey)?'pan':'rot';
+  lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointerup',function(e){drag=null;try{cv.releasePointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!drag)return;
+  var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  if(drag==='rot'){sph.th-=dx*0.006;sph.ph=Math.max(0.06,Math.min(Math.PI-0.06,sph.ph-dy*0.006));
+    auto=false;document.getElementById('ROT').checked=false;P.ROT=false;}
+  else{var k=sph.r*0.0011;var right=new THREE.Vector3(Math.cos(sph.th),0,-Math.sin(sph.th));
+    tgt.addScaledVector(right,-dx*k);tgt.y+=dy*k;}
+  updCam();});
+cv.addEventListener('wheel',function(e){e.preventDefault();
+  sph.r=Math.max(300,Math.min(60000,sph.r*(1+Math.sign(e.deltaY)*0.11)));updCam();},{passive:false});
+var pinch=0;
+cv.addEventListener('touchmove',function(e){if(e.touches.length===2){
+  var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  if(pinch){sph.r=Math.max(300,Math.min(60000,sph.r*pinch/d));updCam();} pinch=d; e.preventDefault();}},{passive:false});
+cv.addEventListener('touchend',function(){pinch=0;});
+
+/* =====================================================================
+   4. МАТЕРИАЛЫ
+   ===================================================================== */
+function plateTex(){
+  var c=document.createElement('canvas');c.width=1024;c.height=310;var g=c.getContext('2d');
+  function rr(x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);
+    g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  g.clearRect(0,0,1024,310);
+  g.fillStyle='#111619';rr(4,4,1016,302,44);g.fill();
+  g.strokeStyle='#8DC63F';g.lineWidth=11;rr(14,14,996,282,36);g.stroke();
+  g.fillStyle='#8DC63F';
+  for(var r=0;r<3;r++)for(var q=0;q<3;q++){var cx=96+q*54,cy=92+r*62;
+    g.beginPath();g.moveTo(cx,cy-25);g.bezierCurveTo(cx+20,cy-2,cx+18,cy+23,cx,cy+23);
+    g.bezierCurveTo(cx-18,cy+23,cx-20,cy-2,cx,cy-25);g.fill();}
+  var f1='700 146px "Segoe UI", Arial, sans-serif', f2='700 94px "Segoe UI", Arial, sans-serif';
+  g.font=f1;var w1=g.measureText('Wheil').width; g.font=f2;var w2=g.measureText('PRO').width;
+  var gap=28,x0=282+(1024-282-40-(w1+gap+w2))/2;
+  g.textBaseline='middle';
+  g.font=f1;g.fillStyle='#ffffff';g.fillText('Wheil',x0,156);
+  g.font=f2;g.fillStyle='#8DC63F';g.fillText('PRO',x0+w1+gap,166);
+  var t=new THREE.CanvasTexture(c);t.anisotropy=8;return t;
+}
+var PLATE_TEX=plateTex();
+function M(){return new THREE.MeshStandardMaterial({color:0xffffff,metalness:.5,roughness:.5,side:THREE.DoubleSide});}
+var MAT={plate:new THREE.MeshStandardMaterial({map:PLATE_TEX,metalness:.15,roughness:.42,
+                transparent:true,alphaTest:0.35,side:THREE.FrontSide,
+                polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),
+         glass:new THREE.MeshStandardMaterial({color:0xbfe6f5,metalness:.1,roughness:.15,
+                transparent:true,opacity:.30,side:THREE.DoubleSide}),
+         bolt:new THREE.MeshStandardMaterial({color:0x8c959b,metalness:.85,roughness:.35})};
+GK.forEach(function(k){MAT[k]=M();});
+MAT.water.transparent=true; MAT.water.opacity=.46;
+MAT.insul.transparent=true; MAT.insul.opacity=.72;
+var EDGE_MAT=new THREE.LineBasicMaterial({color:0x33393d,transparent:true,opacity:.85});
+
+function applyColors(){
+  var m=P.metal/100, r=Math.max(.08,P.rough/100);
+  GK.forEach(function(k){MAT[k].color.set(P.c[k]).convertSRGBToLinear();
+    MAT[k].metalness=m;MAT[k].roughness=r;});
+  MAT.pipe.metalness=Math.min(1,m+.30);
+  MAT.hatch.metalness=Math.min(1,m+.20);
+  MAT.cut.metalness=0.15; MAT.cut.roughness=0.55;
+  MAT.water.metalness=0.05; MAT.water.roughness=0.12;
+  MAT.insul.metalness=0.02; MAT.insul.roughness=0.95;
+  MAT.plate.color.set(P.c.plate).convertSRGBToLinear();
+  MAT.bolt.color.set('#8c959b').convertSRGBToLinear();
+  MAT.glass.color.set('#bfe6f5').convertSRGBToLinear();
+  scene.background.set(P.c.bg).convertSRGBToLinear(); scene.fog.color.copy(scene.background);
+}
+
+/* =====================================================================
+   5. ПРИМИТИВЫ
+   ===================================================================== */
+var root=new THREE.Group(); scene.add(root);
+var gS,gE,gD;
+var SEG=96, NOE=false, EX=[];
+
+function add(m,noEdge,ang){
+  m.castShadow=true;m.receiveShadow=true;gS.add(m);
+  if(!noEdge){var e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,ang||28),EDGE_MAT);
+    e.position.copy(m.position);e.rotation.copy(m.rotation);e.scale.copy(m.scale);
+    if(NOE){gS.add(e);e.visible=P.EDG;EX.push(e);}else{gE.add(e);}}
+  return m;
+}
+function box(w,h,d,mat,cx,cy,cz,ry,noEdge){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(Math.max(w,.5),Math.max(h,.5),Math.max(d,.5)),mat);
+  m.position.set(cx,cy,cz); if(ry)m.rotation.y=ry; return add(m,noEdge);
+}
+function cyl(r1,r2,h,mat,cx,cy,cz,rx,seg,noEdge){
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,Math.max(h,.4),seg||40),mat);
+  m.position.set(cx,cy,cz); if(rx)m.rotation.x=rx; return add(m,noEdge,34);
+}
+/* тело вращения по профилю [[r,y],...]; в разрезе — половина + плоские крышки */
+function lathe(pts,mat,sec,cutMat){
+  var v=pts.map(function(p){return new THREE.Vector2(Math.max(p[0],0.001),p[1]);});
+  var ph0=sec?Math.PI/2:0, phL=sec?Math.PI:Math.PI*2;
+  var g=new THREE.LatheGeometry(v,sec?Math.round(SEG/2):SEG,ph0,phL);
+  var m=new THREE.Mesh(g,mat); m.castShadow=true;m.receiveShadow=true;gS.add(m);
+  if(sec){
+    var sh=new THREE.Shape();
+    sh.moveTo(pts[0][0],pts[0][1]);
+    for(var i=1;i<pts.length;i++) sh.lineTo(pts[i][0],pts[i][1]);
+    sh.closePath();
+    var cg=new THREE.ShapeGeometry(sh);
+    [0,Math.PI].forEach(function(a){
+      var c=new THREE.Mesh(cg,cutMat||mat); c.rotation.y=a; c.castShadow=true; gS.add(c);
+    });
+  }
+  return m;
+}
+function ringEdge(r,y,sec){        /* контурная окружность для читаемости */
+  var pts=[],n=sec?49:97,ph0=sec?Math.PI/2:0,phL=sec?Math.PI:Math.PI*2;
+  for(var i=0;i<n;i++){var a=ph0+phL*i/(n-1);pts.push(new THREE.Vector3(Math.sin(a)*r,y,Math.cos(a)*r));}
+  gE.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),EDGE_MAT));
+}
+
+/* патрубок: втулка ПНД + свободный прижимной фланец, ось радиальная */
+function nozzleRad(a,y,dn,R,Ro,L,sec){
+  if(sec&&Math.cos(a)>0.02) return;
+  var g=new THREE.Group(); g.rotation.y=a; root.add(g);
+  var keep=gS; gS=new THREE.Group(); g.add(gS); NOE=true;
+  var r0=R-P.SW, r1=Ro+L;
+  cyl(dn.od/2,dn.od/2,r1-r0,MAT.pipe,0,y,(r0+r1)/2,Math.PI/2,32);
+  cyl(dn.od/2+13,dn.od/2+13,14,MAT.pipe,0,y,r1-32,Math.PI/2,36);
+  cyl(dn.fd/2,dn.fd/2,22,MAT.pipe,0,y,r1-11,Math.PI/2,44);
+  if(P.BOLT){var bc=dn.fd-42;
+    for(var i=0;i<dn.nb;i++){var t=Math.PI*2*i/dn.nb;
+      var bo=new THREE.Mesh(new THREE.CylinderGeometry(8,8,34,10),MAT.bolt);
+      bo.rotation.x=Math.PI/2; bo.position.set(Math.cos(t)*bc/2,y+Math.sin(t)*bc/2,r1-11);
+      bo.castShadow=true; gS.add(bo);}}
+  NOE=false; gS=keep;
+}
+/* вертикальный патрубок на крышке */
+function nozzleTop(a,r,yTop,dn,h){
+  var g=new THREE.Group(); g.rotation.y=a; root.add(g);
+  var keep=gS; gS=new THREE.Group(); g.add(gS); NOE=true;
+  cyl(dn.od/2,dn.od/2,h,MAT.pipe,0,yTop+h/2,r,0,28);
+  cyl(dn.od/2+11,dn.od/2+11,12,MAT.pipe,0,yTop+h-24,r,0,32);
+  cyl(dn.fd/2,dn.fd/2,20,MAT.pipe,0,yTop+h-8,r,0,40);
+  if(P.BOLT){var bc=dn.fd-42;
+    for(var i=0;i<dn.nb;i++){var t=Math.PI*2*i/dn.nb;
+      var bo=new THREE.Mesh(new THREE.CylinderGeometry(7,7,30,10),MAT.bolt);
+      bo.position.set(Math.cos(t)*bc/2,yTop+h-8,r+Math.sin(t)*bc/2);
+      bo.castShadow=true; gS.add(bo);}}
+  NOE=false; gS=keep;
+}
+
+/* =====================================================================
+   6. ГЕОМЕТРИЯ
+   ===================================================================== */
+var CALC={};
+function build(){
+  while(root.children.length) root.remove(root.children[0]);
+  gS=new THREE.Group();gE=new THREE.Group();gD=new THREE.Group();EX=[];
+  root.add(gS);root.add(gE);root.add(gD);
+  applyColors();
+
+  var D=P.D, H=P.H, s=P.SW, R=D/2, Rb=R+15, sec=P.SEC;
+  var ri=R-s;                       /* внутренний радиус */
+  var hi=Math.max(0,H-2*s);         /* внутренняя высота */
+
+  /* --- корпус: дно s, обечайка s, крышка s, борта Ø D+30 --- */
+  var body=[[0,0],[Rb,0],[Rb,s],[R,s],[R,H-s],[Rb,H-s],[Rb,H],[0,H],
+            [0,H-s],[ri,H-s],[ri,s],[0,s]];
+  lathe(body,MAT.body,sec,MAT.cut);
+  ringEdge(Rb,0,sec); ringEdge(Rb,s,sec); ringEdge(Rb,H-s,sec); ringEdge(Rb,H,sec);
+  ringEdge(R,s,sec); ringEdge(R,H-s,sec);
+
+  /* --- утеплитель ППУ: цилиндр + верх --- */
+  var ti=P.INS;
+  if(P.INSU&&ti>0){
+    var ins=[[Rb,0],[Rb+ti,0],[Rb+ti,H+ti],[0,H+ti],[0,H],[Rb,H]];
+    lathe(ins,MAT.insul,sec,MAT.insul);
+    ringEdge(Rb+ti,0,sec); ringEdge(Rb+ti,H+ti,sec);
+  }
+  var Ro=Rb+((P.INSU&&ti>0)?ti:0);   /* наружный радиус изделия */
+
+  /* --- жидкость --- */
+  var hl=hi*P.LVL/100;
+  if(P.WAT&&sec&&hl>1){
+    lathe([[0,s],[ri,s],[ri,s+hl],[0,s+hl]],MAT.water,true,MAT.water);
+  }
+
+  /* --- опорное кольцо 30 мм + 4 ребра (вид Г-Г) --- */
+  if(P.RIB){
+    lathe([[Rb-60,Y0],[Rb,Y0],[Rb,0],[Rb-60,0]],MAT.base,sec,MAT.cut);
+    for(var i=0;i<4;i++){
+      var a=Math.PI/4+i*Math.PI/2, Lr=Rb-60;
+      if(sec&&Math.cos(a)>0.02) continue;
+      var m=box(14,30,Lr,MAT.base,0,Y0/2,0,a,true);
+      m.position.set(Math.sin(a)*Lr/2,Y0/2,Math.cos(a)*Lr/2); m.rotation.y=a;
+    }
+    /* внутренние рёбра жёсткости под крышкой (вид А-А, Ø950 при Ø1026) */
+    var rr=ri*0.94;
+    lathe([[rr-s,H-s-110],[rr,H-s-110],[rr,H-s],[rr-s,H-s]],MAT.base,sec,MAT.cut);
+    for(var j=0;j<4;j++){
+      var b=j*Math.PI/2+Math.PI/4;
+      if(sec&&Math.cos(b)>0.02) continue;
+      var w=(ri-rr);
+      var mm=box(s,100,w,MAT.base,0,H-s-50,0,b,true);
+      mm.position.set(Math.sin(b)*(rr+w/2),H-s-50,Math.cos(b)*(rr+w/2));
+      mm.rotation.y=b;
+    }
+  }
+
+  /* --- люк технологический (поз. 4) --- */
+  var hr=P.HD/2, hRim=38, yTop=H;
+  lathe([[hr,yTop-s],[hr+s,yTop-s],[hr+s,yTop+hRim],[hr,yTop+hRim]],MAT.body,sec,MAT.cut);
+  lathe([[hr,yTop+hRim],[hr+60,yTop+hRim],[hr+60,yTop+hRim+18],[hr,yTop+hRim+18]],MAT.hatch,sec,MAT.cut);
+  lathe([[0,yTop+hRim+18],[hr+60,yTop+hRim+18],[hr+60,yTop+hRim+40],[0,yTop+hRim+40]],MAT.hatch,sec,MAT.cut);
+  ringEdge(hr+s,yTop+hRim,sec); ringEdge(hr+60,yTop+hRim+18,sec); ringEdge(hr+60,yTop+hRim+40,sec);
+  cyl(hr*0.30,hr*0.30,26,MAT.hatch,0,yTop+hRim+52,0,0,24);
+  if(P.BOLT){
+    for(var k=0;k<8;k++){var t=Math.PI*2*k/8, bcr=hr+38, bz=Math.sin(t)*bcr;
+      if(sec&&bz>2) continue;
+      var bo=new THREE.Mesh(new THREE.CylinderGeometry(9,9,48,10),MAT.bolt);
+      bo.position.set(Math.cos(t)*bcr,yTop+hRim+24,bz);
+      bo.castShadow=true; gS.add(bo);}
+  }
+  /* дыхательный клапан (поз. 5) — отм. +1694 при базовых габаритах */
+  var vr=Math.max(30,R*0.075), va=Math.PI*0.58, vx=Math.sin(va)*R*0.60, vz=Math.cos(va)*R*0.60;
+  if(!(sec&&vz>2)){
+    cyl(vr,vr,150,MAT.hatch,vx,yTop+75,vz,0,26);
+    cyl(vr*1.7,vr*1.7,26,MAT.hatch,vx,yTop+163,vz,0,30);
+  }
+
+  /* --- проушины 4 шт. L=220 --- */
+  if(P.LUG){
+    for(var q=0;q<4;q++){
+      var la=Math.PI/4+q*Math.PI/2;
+      if(sec&&Math.cos(la)>0.02) continue;
+      var lug=box(10,58,Math.min(220,D*0.22),MAT.base,0,yTop+29,0,la,true);
+      lug.position.set(Math.sin(la)*(R*0.72),yTop+29,Math.cos(la)*(R*0.72));
+      lug.rotation.y=la;
+    }
+  }
+
+  /* --- патрубки --- */
+  var du=DNT[P.DU], dl=DNT[P.DL], dt=DNT[P.DT], L=P.EXT;
+  var zu=Math.min(P.ZU,H-du.fd/2-20), zl=Math.min(P.ZL,H-dl.fd/2-20);
+  var i2;
+  for(i2=0;i2<P.NU;i2++) nozzleRad(P.AU*Math.PI/180+Math.PI*2*i2/Math.max(P.NU,1),zu,du,R,Ro,L,sec);
+  for(i2=0;i2<P.NL;i2++) nozzleRad(P.AL*Math.PI/180+Math.PI*2*i2/Math.max(P.NL,1),zl,dl,R,Ro,L,sec);
+  for(i2=0;i2<P.NT;i2++){
+    var ta=Math.PI*0.72+Math.PI*2*i2/Math.max(P.NT,1);
+    if(sec&&Math.cos(ta)>0.02) continue;
+    nozzleTop(ta,R*0.78,yTop,dt,110);
+  }
+
+  /* --- уровнемер (поз. 6): прозрачная трубка D25 на выносе 65 --- */
+  if(P.LG){
+    var ga=Math.PI*0.62, gr=Ro+65;
+    if(!(sec&&Math.cos(ga)>0.02)){
+      var gg=new THREE.Group(); gg.rotation.y=ga; root.add(gg);
+      var keep=gS; gS=new THREE.Group(); gg.add(gS); NOE=true;
+      var y1=Math.min(zl,zu), y2=Math.max(zl,zu);
+      var tube=new THREE.Mesh(new THREE.CylinderGeometry(13,13,Math.max(y2-y1,10),20),MAT.glass);
+      tube.position.set(0,(y1+y2)/2,gr); gS.add(tube);
+      var wl=s+hl;
+      if(P.WAT&&wl>y1){
+        var wt=new THREE.Mesh(new THREE.CylinderGeometry(11,11,Math.min(wl,y2)-y1,20),MAT.water);
+        wt.position.set(0,(y1+Math.min(wl,y2))/2,gr); gS.add(wt);
+      }
+      [y1,y2].forEach(function(yy){
+        cyl(14,14,gr-Ro+20,MAT.pipe,0,yy,(Ro+gr)/2,Math.PI/2,20);
+        cyl(19,19,16,MAT.pipe,0,yy,gr,0,20);
+      });
+      NOE=false; gS=keep;
+    }
+  }
+
+  /* --- шильд Wheil PRO: наклейка, изогнутая по обечайке --- */
+  if(P.PLATE&&!(sec&&Math.cos(Math.PI*0.30)>0.02)){
+    var pa=Math.PI*0.30, rP=Ro+2.5;
+    var pw=Math.min(D*0.52,560), phh=pw*0.31;
+    var th=Math.min(pw/rP,Math.PI*1.2);
+    var pg=new THREE.CylinderGeometry(rP,rP,phh,Math.max(24,Math.round(th*40)),1,true,pa-th/2,th);
+    var pl=new THREE.Mesh(pg,MAT.plate);
+    pl.position.set(0,H*0.55,0);
+    pl.castShadow=false; pl.receiveShadow=false; gS.add(pl);
+  }
+
+  /* --- расчёт --- */
+  var Vg=Math.PI/4*Math.pow(2*ri/1000,2)*(hi/1000);
+  var Vw=Vg*P.LVL/100;
+  var mShell=Math.PI*((D-s)/1000)*(s/1000)*(H/1000)*RHO_PE;
+  var mPlate=Math.PI/4*Math.pow(2*Rb/1000,2)*(s/1000)*RHO_PE;
+  var mPE=mShell+2*mPlate;
+  var mMisc=mPE*0.06;
+  var mIns=(P.INSU&&ti>0)?(Math.PI*((2*Rb+ti)/1000)*(ti/1000)*(H/1000)
+            +Math.PI/4*Math.pow(2*(Rb+ti)/1000,2)*(ti/1000))*RHO_PU:0;
+  var mDry=mPE+mMisc+mIns;
+  var mWet=mDry+Vw*RHO_W;
+  CALC={Vg:Vg,Vw:Vw,mDry:mDry,mWet:mWet,mPE:mPE+mMisc,mIns:mIns,
+        Do:2*Ro,Htot:H+hRim+65,ri:ri,hi:hi};
+
+  buildDim(Ro,H);
+  gE.visible=P.EDG; gD.visible=P.DIM; grid.visible=P.GRD; ground.visible=P.GRD;
+  var sc=key.shadow.camera;
+  sc.left=-D*1.4; sc.right=D*1.4; sc.top=H*1.6; sc.bottom=-H*0.6; sc.near=100; sc.far=20000;
+  sc.updateProjectionMatrix();
+  hud(); spec();
+}
+
+/* =====================================================================
+   7. РАЗМЕРЫ, HUD, ПАСПОРТ
+   ===================================================================== */
+function label(txt){
+  var c=document.createElement('canvas'),g=c.getContext('2d');
+  g.font='600 44px Segoe UI, Arial'; var w=Math.ceil(g.measureText(txt).width)+34;
+  c.width=w;c.height=76;g=c.getContext('2d');g.font='600 44px Segoe UI, Arial';
+  g.fillStyle='rgba(13,17,20,.86)';g.strokeStyle='#8DC63F';g.lineWidth=3;
+  g.beginPath();g.rect(2,2,w-4,72);g.fill();g.stroke();
+  g.fillStyle='#e8edf0';g.textBaseline='middle';g.fillText(txt,17,40);
+  var t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));
+  var k=Math.max(P.D,P.H)/1500;
+  sp.scale.set(c.width*k,c.height*k,1);return sp;
+}
+function dline(a,b,txt){
+  gD.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),
+    new THREE.LineBasicMaterial({color:0x8DC63F})));
+  var s=label(txt); s.position.set((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2); gD.add(s);
+}
+function buildDim(Ro,H){
+  var e=Math.max(P.D,P.H)*0.14;
+  dline(new THREE.Vector3(-Ro,Y0-e,0),new THREE.Vector3(Ro,Y0-e,0),'Ø'+Math.round(2*Ro)+' мм');
+  dline(new THREE.Vector3(Ro+e,0,0),new THREE.Vector3(Ro+e,H,0),H+' мм');
+  dline(new THREE.Vector3(Ro+e*1.7,0,0),new THREE.Vector3(Ro+e*1.7,CALC.Htot,0),
+        Math.round(CALC.Htot)+' мм общ.');
+}
+function f(x,n){return x.toFixed(n===undefined?0:n).replace('.',',');}
+function hud(){
+  document.getElementById('hud').innerHTML=
+    'Ø'+Math.round(CALC.Do)+' × '+P.H+' мм&nbsp; ·&nbsp; ПНД s='+P.SW+
+    '<br>объём геометрический &nbsp;<b>'+f(CALC.Vg,3)+' м³</b>'+
+    '<br>рабочий при '+P.LVL+ ' % &nbsp;<b>'+f(CALC.Vw,3)+' м³</b>';
+}
+function spec(){
+  var du=DNT[P.DU],dl=DNT[P.DL],dt=DNT[P.DT];
+  var rows=[
+   ['Тип','ЕЦВН — ёмк. цилиндр. вертик.'],
+   ['Материал','ПНД, s='+P.SW+' мм'],
+   ['Ø обечайки наружн.','Ø'+P.D+' мм'],
+   ['Ø дна и крышки','Ø'+(P.D+30)+' мм'],
+   ['Высота обечайки',P.H+' мм'],
+   ['Высота общая (с люком)',Math.round(CALC.Htot)+' мм'],
+   ['Габарит по фланцам','Ø'+Math.round(CALC.Do+2*P.EXT)+' мм'],
+   ['Внутр. Ø × H','Ø'+Math.round(2*CALC.ri)+' × '+Math.round(CALC.hi)+' мм'],
+   ['HI|Объём геометрический',f(CALC.Vg,3)+' м³'],
+   ['HI|Объём рабочий ('+P.LVL+' %)',f(CALC.Vw,3)+' м³'],
+   ['Патрубки верх. пояса',P.NU?P.NU+' × DN'+du.dn+' (отм. '+P.ZU+')':'нет'],
+   ['Патрубки ниж. пояса',P.NL?P.NL+' × DN'+dl.dn+' (отм. '+P.ZL+')':'нет'],
+   ['Патрубки на крышке',P.NT?P.NT+' × DN'+dt.dn:'нет'],
+   ['Люк технологический','Ø'+P.HD+' мм, 1 шт'],
+   ['Фланцы','ГОСТ 33259-2015, PN10'],
+   ['Утеплитель',(P.INSU&&P.INS>0)?('ППУ s='+P.INS+' мм'):'нет'],
+   ['Масса ПНД + арматура',f(CALC.mPE,0)+' кг'],
+   ['Масса утеплителя',f(CALC.mIns,0)+' кг'],
+   ['Масса сухая',f(CALC.mDry,0)+' кг'],
+   ['HI|Масса в работе',f(CALC.mWet,0)+' кг']
+  ];
+  document.getElementById('spec').innerHTML=rows.map(function(r){
+    var hi=r[0].indexOf('HI|')===0;
+    return '<tr'+(hi?' class="hi"':'')+'><td>'+r[0].replace('HI|','')+'</td><td>'+r[1]+'</td></tr>';
+  }).join('');
+}
+
+/* =====================================================================
+   8. ИНТЕРФЕЙС
+   ===================================================================== */
+var presWrap=document.getElementById('presets');
+PRESETS.forEach(function(p,i){
+  var b=document.createElement('button');
+  b.innerHTML='<span class="sw" style="background:'+p.c.body+'"></span>'+p.n;
+  b.addEventListener('click',function(){
+    P.preset=i;P.c=Object.assign({},p.c);P.metal=p.m;P.rough=p.r;
+    syncColors();applyColors();markPreset();});
+  presWrap.appendChild(b);
+});
+function markPreset(){[].forEach.call(presWrap.children,function(b,i){b.className=i===P.preset?'on':'';});}
+
+var serWrap=document.getElementById('series');
+SERIES.forEach(function(sv,i){
+  var b=document.createElement('button'); b.textContent=sv[0];
+  b.addEventListener('click',function(){P.D=sv[1];P.H=sv[2];
+    P.ZU=Math.max(200,P.H-100); P.ZL=138; syncFans();markSeries();build();fit();});
+  serWrap.appendChild(b);
+});
+function markSeries(){[].forEach.call(serWrap.children,function(b,i){
+  b.className=(P.D===SERIES[i][1]&&P.H===SERIES[i][2])?'on':'';});}
+
+SK.forEach(function(k){
+  var sel=document.getElementById(k);
+  DNT.forEach(function(d,i){var o=document.createElement('option');
+    o.value=i;o.textContent='DN'+d.dn+'  (труба Ø'+d.od+', фланец Ø'+d.fd+')';sel.appendChild(o);});
+  sel.addEventListener('change',function(e){P[k]=+e.target.value;build();});
+});
+function syncColors(){
+  CC.forEach(function(k){var el=document.getElementById('c_'+k); if(el)el.value=P.c[k];});
+  document.getElementById('metal').value=P.metal;
+  document.getElementById('rough').value=P.rough;
+  document.getElementById('metal_v').textContent=P.metal+'%';
+  document.getElementById('rough_v').textContent=P.rough+'%';
+}
+function syncFans(){
+  FK.forEach(function(k){var el=document.getElementById(k); if(!el)return;
+    el.value=P[k]; document.getElementById(k+'_v').textContent=P[k]+(UNIT[k]||'');});
+  SK.forEach(function(k){document.getElementById(k).value=P[k];});
+  document.getElementById('ZU').max=P.H; document.getElementById('ZL').max=P.H;
+  CK.forEach(function(k){var el=document.getElementById(k); if(el)el.checked=P[k];});
+  document.getElementById('cutbtn').className='btn cut'+(P.SEC?' on':'');
+}
+CC.forEach(function(k){
+  var el=document.getElementById('c_'+k); if(!el)return;
+  el.addEventListener('input',function(e){P.c[k]=e.target.value;P.preset=-1;markPreset();applyColors();});
+});
+['metal','rough'].forEach(function(k){
+  document.getElementById(k).addEventListener('input',function(e){
+    P[k]=+e.target.value;document.getElementById(k+'_v').textContent=P[k]+'%';
+    P.preset=-1;markPreset();applyColors();});
+});
+FK.forEach(function(k){
+  var el=document.getElementById(k); if(!el)return;
+  el.addEventListener('input',function(e){
+    P[k]=+e.target.value;
+    document.getElementById(k+'_v').textContent=P[k]+(UNIT[k]||'');
+    if(k==='H'){document.getElementById('ZU').max=P.H;document.getElementById('ZL').max=P.H;}
+    markSeries(); build();});
+});
+CK.forEach(function(k){
+  var el=document.getElementById(k); if(!el)return;
+  el.addEventListener('change',function(e){
+    P[k]=e.target.checked;
+    if(k==='ROT'){auto=P[k];}
+    else if(k==='EDG'){gE.visible=P[k];EX.forEach(function(e){e.visible=P[k];});}
+    else if(k==='DIM'){gD.visible=P[k];}
+    else if(k==='GRD'){grid.visible=P[k];ground.visible=P[k];}
+    else {if(k==='SEC')document.getElementById('cutbtn').className='btn cut'+(P.SEC?' on':'');build();}
+  });
+});
+document.getElementById('cutbtn').addEventListener('click',function(){
+  P.SEC=!P.SEC; document.getElementById('SEC').checked=P.SEC;
+  this.className='btn cut'+(P.SEC?' on':'');
+  if(P.SEC){auto=false;document.getElementById('ROT').checked=false;P.ROT=false;
+    setFov(34);tgt.set(0,(CALC.Htot||P.H)*0.40,0);sph.th=Math.PI*0.10;sph.ph=Math.PI*0.46;
+    sph.r=VR()*2.9;updCam();}
+  build();});
+document.getElementById('reset').addEventListener('click',function(){
+  P.preset=0;P.c=Object.assign({},PRESETS[0].c);P.metal=PRESETS[0].m;P.rough=PRESETS[0].r;
+  Object.keys(BASE).forEach(function(k){P[k]=BASE[k];});
+  P.SEC=false;P.WAT=true;P.INSU=false;P.RIB=true;P.LUG=true;P.LG=true;P.BOLT=true;P.PLATE=true;
+  P.ROT=true;P.EDG=true;P.DIM=false;P.GRD=true;
+  syncColors();syncFans();markPreset();markSeries();build();setView('iso');
+  auto=true;document.getElementById('ROT').checked=true;P.ROT=true;});
+document.getElementById('png').addEventListener('click',function(){
+  renderer.render(scene,camera);
+  var a=document.createElement('a');a.download='ECVN_'+P.D+'x'+P.H+'_3D.png';
+  a.href=renderer.domElement.toDataURL('image/png');a.click();});
+document.getElementById('tgl').addEventListener('click',function(){
+  document.getElementById('ui').classList.toggle('hidden');onResize();});
+
+function setFov(f){camera.fov=f;camera.updateProjectionMatrix();}
+function VR(){return Math.max(P.D*1.15+P.EXT*2,(CALC.Htot||P.H)*1.02);}
+function fit(){sph.r=VR()*2.4;tgt.set(0,(CALC.Htot||P.H)*0.45,0);updCam();}
+function setView(v){
+  auto=false;document.getElementById('ROT').checked=false;P.ROT=false;
+  var R=VR(), Ht=CALC.Htot||P.H;
+  if(v==='iso'){setFov(36);tgt.set(0,Ht*0.45,0);sph.th=Math.PI*0.28;sph.ph=Math.PI*0.40;sph.r=R*2.7;}
+  else if(v==='top'){setFov(10);tgt.set(0,Ht*0.5,0);sph.th=0;sph.ph=0.02;sph.r=R*9.0;}
+  else{setFov(10);tgt.set(0,Ht*0.5,0);sph.ph=Math.PI/2;sph.r=R*9.0;
+    sph.th=v==='front'?0:Math.PI/2;}
+  updCam();
+}
+[].forEach.call(document.querySelectorAll('#views .btn[data-v]'),function(b){
+  b.addEventListener('click',function(){setView(b.dataset.v);});});
+window.__cam=function(th,ph,r,tx,ty,tz,fov){
+  auto=false;document.getElementById('ROT').checked=false;P.ROT=false;
+  if(fov)setFov(fov); sph.th=th;sph.ph=ph;sph.r=r;tgt.set(tx,ty,tz);updCam();};
+window.__set=function(o){Object.keys(o).forEach(function(k){P[k]=o[k];});syncFans();build();};
+
+function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);}
+addEventListener('resize',onResize);
+
+var clock=new THREE.Clock();
+function loop(){
+  requestAnimationFrame(loop);
+  var dt=clock.getDelta();
+  if(auto){sph.th+=dt*0.20;updCam();}
+  renderer.render(scene,camera);
+}
+syncColors();syncFans();markPreset();markSeries();build();onResize();setView('iso');
+auto=true;document.getElementById('ROT').checked=true;P.ROT=true;
+document.getElementById('loader').style.display='none';
+loop();
+})();
+</script><script>(function(){
+  'use strict';
+  function tell(payload){ if(parent!==self) parent.postMessage(Object.assign({ccViewer:true},payload),'*'); }
+  document.addEventListener('keydown', function(ev){
+    if(ev.key==='Escape'&&!document.querySelector('dialog[open]')&&!document.fullscreenElement)tell({close:true});
+  },true);
+  document.addEventListener('click',function(e){
+    const link=e.target.closest('a[data-go],a[data-part-link]');
+    if(!link)return;
+    e.preventDefault();
+    tell({path:link.dataset.go||link.getAttribute("href")})
+  });
+  const scene=document.querySelector('main.training,main.ct-app');
+  if (scene){
+    let last=0;
+    function fit(){
+      const height=Math.ceil(scene.getBoundingClientRect().height)+2;
+      if(height!==last&&height>240){last=height;tell({height})}
+    }
+    new ResizeObserver(fit).observe(scene);
+    window.addEventListener('load',fit);fit();
+  }
+})();</script></body>
+</html>
