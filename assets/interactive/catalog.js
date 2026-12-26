@@ -24,6 +24,12 @@
   if (tank) {
     el('config').href = id + '.html?v=20261226.2';
     el('config').hidden = false;
+    el('config').onclick = event => {
+      // The separate engineering configurator uses WebGL shadows and materials.
+      if (viewer ? viewer.webgl : supportsWebGL()) return;
+      event.preventDefault();
+      status.textContent='Для настройки ёмкости нужен WebGL. Вращение, масштаб и разрез доступны здесь.';
+    };
   }
   let section = false, viewer;
   const hint = 'Нажмите на рисунок, чтобы открыть 3D-модель';
@@ -145,13 +151,33 @@
     return root;
   }
 
-  function display(root) {
-    const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:'low-power'});
+  function contextFor(canvas,options) {
+    try { return canvas.getContext('webgl2',options) || canvas.getContext('webgl',options); }
+    catch { return null; }
+  }
+  function supportsWebGL() {
+    const gl=contextFor(document.createElement('canvas'));
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return !!gl;
+  }
+  async function createRenderer() {
+    const canvas = document.createElement('canvas');
+    const options = {antialias:true, powerPreference:'low-power'};
+    const context = contextFor(canvas,options);
+    if (!context) {
+      await load('catalog-cpu.js?v=20261226.3');
+      return window.createCatalogCanvasRenderer(THREE);
+    }
+    const renderer = new THREE.WebGLRenderer({canvas,context,...options});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.65));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = !factory ? .68 : factory==='crossflow' || factory==='steelTank' ? .82 : 1;
     renderer.localClippingEnabled = !factory;
+    return renderer;
+  }
+  async function display(root) {
+    const renderer = await createRenderer();
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xffffff);
     scene.add(root,new THREE.HemisphereLight(0xffffff,0x8b99a7,1.1));
@@ -255,7 +281,7 @@
       status.textContent='Просмотр прерван. Нажмите на рисунок, чтобы открыть модель снова.';
     });
     function setSection(on) { root.userData.setCutaway(on); render(); }
-    return {canvas,resize,reset,setSection};
+    return {canvas,resize,reset,setSection,webgl:renderer instanceof THREE.WebGLRenderer};
   }
 
   function showPoster() {
@@ -273,7 +299,7 @@
     try {
       if (!viewer) {
         await load('../vendor/three-r128.min.js');
-        viewer=display(await geometry());
+        viewer=await display(await geometry());
       }
       start.hidden=preview.hidden=true;
       tools.hidden=viewer.canvas.hidden=false;
