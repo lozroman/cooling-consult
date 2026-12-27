@@ -763,8 +763,8 @@ function makeEnvironment(){
  if(large){for(let x of [-1.01,1.01])for(let z of [-.92,.963]){patch(x,z,1.05,.86,.27);patch(x,z,.64,.59,.22)}patch(.06,.03,5.6,5.4,.073)}
  onFrame=false;
  {patch(0,.034,4.78,4.34,.235);patch(0,0,3.8,4.17,.23);if(large)for(let x of [-1.01,1.01])patch(x,.03,.934,3.84,.32)}
- const palette=large?{paint:0xc4d2da,paintEdge:0x879eae,paintLight:0xdce9ec,steel:0x658095,zinc:0xa7bbc7,darkSteel:0x334e61,motor:0x517088,motorDark:0x304a5e,hdpe:0x213e4d,hdpeEdge:0x506f81}:{paint:0xb0bfbe,paintEdge:0x71898e,blade:0x9cad9d,darkSteel:0x364952};
- for(let [k,val] of Object.entries(palette))mats[k].color.setHex(val).convertSRGBToLinear();
+ const palette={paint:0xb7ccdc,paintEdge:0x55748f,paintLight:0xd6e5f1,steel:0x5e7a91,zinc:0x9eb6c7,darkSteel:0x33485b,motor:0x1b6098,motorDark:0x1f4569,blade:0x3477aa,hdpe:0x21394b,hdpeEdge:0x506c84,deck:0x6e8799,blue:0x2086c6};
+ for(let [k,val] of Object.entries(palette))if(mats[k])mats[k].color.setHex(val).convertSRGBToLinear();
  for(let m of Object.values(mats))m.envMapIntensity=.333;
 }
 const contacts=[];
@@ -772,7 +772,7 @@ function studioPaper(){
  // The studio backdrop stays bright independently of the metal exposure.
  const m=new THREE.ShaderMaterial({depthWrite:false,depthTest:false,toneMapped:false,
   vertexShader:'varying vec2 q; void main(){ q=uv; gl_Position = vec4(position.xy,0.99999,1.0); }',
-  fragmentShader:'varying vec2 q; void main(){float h=smoothstep(.04,1.,q.y);vec3 c=mix(vec3(.871,.916,.938),vec3(.994,.997,1.),h);c+=.035*exp(-dot(q-vec2(.45,.5),q-vec2(.45,.5))*7.); gl_FragColor=vec4(c,1.); }'});
+  fragmentShader:'void main(){gl_FragColor=vec4(1.0);}'});
  const back=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);back.frustumCulled=false;back.renderOrder=-1000;scene.add(back)
 }
 function finishMaterials(){
@@ -1113,7 +1113,7 @@ function setCam(bounds,th,ph,instant=false,detail=false){
  dirty=true
 }
 function fit(name='iso',instant=false){
- const cfg=name==='iso'&&extended&&!large&&state.mode==='exterior'&&!state.dimensions?[2.45,1.12]:euler[name]||euler.iso;
+ const cfg=name==='iso'&&extended&&!large?[-.5181,1.1685]:euler[name]||euler.iso;
  const k=state.mode==='explode'&&!state.solo?state.explode:0;
  let b=new THREE.Box3();
  if(state.solo)b.copy(partBounds[state.solo]);
@@ -1309,13 +1309,27 @@ function drawFrame(now){
 function renderNow(){
  updateMovement(1,true);updateCamera(1);root.updateMatrixWorld(true);updateFlowCurves(true);updateFlows(clock);updateFinish();renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);updateLabels();updateAxes()
 }
+function softwareViewer(){
+ const bar=document.createElement('nav'),frame=document.createElement('iframe');
+ bar.className='soft-tower-bar';bar.setAttribute('aria-label','Конфигурация градирни');
+ frame.title='Градирня '+designation;frame.id='stage';frame.allowFullscreen=true;
+ const buttons=[...document.querySelectorAll('button[data-variant]')];
+ const update=(variant)=>{
+  document.body.dataset.config=variant;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.variant===variant));
+  frame.src='promholod.html?model=g-'+(large?'100':'60')+'-web&variant='+variant;
+ };
+ for(const b of buttons){b.onclick=()=>update(b.dataset.variant);bar.append(b)}
+ document.body.replaceChildren(bar,frame);document.body.classList.add('soft-tower');
+ update('base');document.body.dataset.ready='true'
+}
 function start(){
  try{
   scene=new THREE.Scene();
   const c=document.createElement('canvas');c.width=32;c.height=512;const cx=c.getContext('2d'),bg=cx.createLinearGradient(0,0,0,512);
-  bg.addColorStop(0,'#ffffff');bg.addColorStop(.52,'#f2f7fa');bg.addColorStop(1,'#e3edf2');cx.fillStyle=bg;cx.fillRect(0,0,32,512);const bt=new THREE.CanvasTexture(c);bt.encoding=THREE.sRGBEncoding;studioPaper();
+  bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#ffffff');cx.fillStyle=bg;cx.fillRect(0,0,32,512);const bt=new THREE.CanvasTexture(c);bt.encoding=THREE.sRGBEncoding;studioPaper();
   camera=new THREE.PerspectiveCamera(24,1,.04,110);
-  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(_){softwareViewer();return}
   renderer.setPixelRatio(Math.min(2,Math.max(devicePixelRatio||1,innerWidth<=950?1.8:1.55)));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.97;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
   $('view').appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','3D-модель '+designation);

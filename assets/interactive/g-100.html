@@ -728,7 +728,14 @@ noscript{position:fixed;inset:0;z-index:90;display:grid;place-content:center;bac
 </style>
 
 
-</head>
+<style>
+body,.stage,#stage,#view{background:#fff}
+body.soft-tower{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding:0;gap:0}
+.soft-tower-bar{display:flex;justify-content:center;gap:4px;padding:5px;border-bottom:1px solid #d5e0ea}
+.soft-tower-bar button{background:#eef4f9;color:#274961;font-weight:600;padding:7px 14px;border-radius:6px;min-height:32px}
+.soft-tower-bar button[aria-pressed=true]{color:white;background:#165995}
+body.soft-tower iframe#stage{display:block;position:static;flex:1;min-height:0;border:0;width:100%;margin:0}
+</style></head>
 <body data-config="base" data-tower="100">
 <header>
 <a aria-label="ПРОМХОЛОД. Вернуться ко всем моделям" class="brand" href="#back61"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i></span><div>ПРОМХОЛОД<small>← Все модели</small></div></a>
@@ -816,7 +823,7 @@ noscript{position:fixed;inset:0;z-index:90;display:grid;place-content:center;bac
 </div>
 <div id="toast" role="status"></div>
 
-<script src="../../assets/vendor/three-r128.min.js"></script><script src="../../assets/training/g-series/viewer.js"></script><script>
+<script src="../../assets/vendor/three-r128.min.js"></script><script src="../../assets/training/g-series/viewer.js?v=20261227.2"></script><script>
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#back61"]')){e.preventDefault();parent.postMessage({ccViewer:true,path:'#/engineering/training'},'*')}});document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage({ccViewer:true,close:true},'*')});
 </script></body>
 </html>

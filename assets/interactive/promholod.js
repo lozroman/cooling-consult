@@ -115,10 +115,46 @@ function parse(a){
  const len=uint();model=JSON.parse(new TextDecoder().decode(read(Uint8Array,len)));S=model.size;
  for(let j=0;j<model.geo;j++){
   const n=uint(),k=uint(),g=new T.BufferGeometry();
-  g.setAttribute('position',new T.BufferAttribute(read(Float32Array,3*n),3));
-  g.setAttribute('normal',new T.BufferAttribute(read(Int16Array,3*n),3,true));g.setIndex(new T.BufferAttribute(read(n<65536?Uint16Array:Uint32Array,k),1));g.computeBoundingBox();g.computeBoundingSphere();geos.push(g)
+  if(model.packed===1){
+   // Section-local coordinates and indices are delta coded, then stored in byte planes.
+   const unit=dv.getFloat32(pos,true);pos+=4;
+   const coords=new Float32Array(3*n),idx=n<65536?new Uint16Array(k):new Uint32Array(k);
+   for(let axis=0;axis<3;axis++){
+    let last=0;
+    for(let i=0;i<n;i++){
+     const off=pos+i+axis*n;
+     last=(last+a[off]+(a[off+3*n]<<8))<<16>>16;
+     coords[i*3+axis]=unit*last;
+    }
+   }
+   pos+=6*n;
+   const normals=new Int8Array(3*n);
+   for(let i=0;i<n;i++)for(let axis=0;axis<3;axis++)normals[3*i+axis]=a[pos+i+n*axis];
+   pos+=3*n;
+   let last=0;
+   for(let i=0;i<k;i++){
+    const p=pos+i;
+    let delta=a[p]+(a[p+k]<<8);
+    if(idx.BYTES_PER_ELEMENT===4)delta+=a[p+2*k]*65536+a[p+3*k]*16777216;
+    last=idx[i]=(idx.BYTES_PER_ELEMENT===2?(last+delta)&65535:(last+delta)>>>0);
+    if(last>=n)throw Error('Некорректный индекс вершины');
+   }
+   pos+=idx.BYTES_PER_ELEMENT*k;
+   g.setAttribute('position',new T.BufferAttribute(coords,3));
+   g.setAttribute('normal',new T.BufferAttribute(normals,3,true));
+   g.setIndex(new T.BufferAttribute(idx,1));
+  }else{
+   g.setAttribute('position',new T.BufferAttribute(read(Float32Array,3*n),3));
+   g.setAttribute('normal',new T.BufferAttribute(read(Int16Array,3*n),3,true));g.setIndex(new T.BufferAttribute(read(n<65536?Uint16Array:Uint32Array,k),1));
+  }
+  g.computeBoundingBox();g.computeBoundingSphere();geos.push(g)
  }
  if(pos!==a.length)throw Error('Повреждены данные геометрии');
+ if(model.variants&&new URLSearchParams(location.search).get('variant')!=='plus'){
+  const included=model.variants.base,values=new Map(included.map((k,i)=>[k,i]));
+  model.view=[.519,-.855,.324];model.groups=included.map(i=>model.groups[i]);
+  model.parts=model.parts.filter(p=>values.has(p[1])).map(p=>{p[1]=values.get(p[1]);return p});
+ }
  groups=model.groups.map((g,id)=>({n:g.n,id,items:[],e:v(g.e),open:false,isGroup:true}));
  nodes=model.parts.map(([n,gi,geom,m,origin,q,ex,sk],id)=>{
   let root=groups[gi],p={id,n,m,gi,root,pos:v(origin),ex:v(ex),skin:!!sk,delta:new V(),hidden:false,ghost:false};
@@ -371,7 +407,7 @@ async function start(){
  const [bytes]=await Promise.all([unpack('../models/'+slug+'.bin'),setup()]);
  parse(bytes);
  txt('title',model.title);txt('sub',model.sub);
- const info=plural(groups.length,'узел','узла','узлов')+'  ·  '+plural(nodes.length,'деталь','детали','деталей');
+ const info=plural(groups.length,'узел','узла','узлов')+'  ·  '+(model.packed?plural(nodes.length,'элемент','элемента','элементов'):plural(nodes.length,'деталь','детали','деталей'));
  txt('stats',info);txt('summary',info);
  document.title=model.title+' · ПРОМХОЛОД';
  host.setAttribute('aria-label',model.title);

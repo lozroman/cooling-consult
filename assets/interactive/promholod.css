@@ -148,3 +148,5 @@ dialog{color:inherit;border:0;border-radius:18px;padding:0;box-shadow:0 20px 70p
 @media(max-width:380px){.embedded #toggle span{display:none}.embedded #toggle{width:36px;padding:0}#tools{gap:3px;grid-template-columns:auto minmax(30px,1fr) 36px auto auto}#explode{width:95px}#tools #explode svg{display:none}#actions .ic{width:28px}#cuts{gap:1px;padding:4px}#nav{top:45%}}
 @media(max-height:460px){.embedded{--bar:40px}.embedded #titlebar{top:6px;right:12px}.embedded #reset{height:30px}#nav{right:7px;top:47%;padding:2px}#views{right:48px;max-height:80%;overflow:auto}#views button{padding:5px}}
 @media(max-height:310px){.embedded #titlebar{left:10px;right:auto;top:8px}.embedded #reset span{display:none}.embedded #nav{top:5px;transform:none}.embedded #nav .ic{height:25px}#bottom{bottom:4px;gap:3px}#selectbar,#cuts,#tools{padding:3px}#tools .btn{height:29px}#selectbar{max-width:calc(100% - 65px)}.foot{padding:3px}.foot button{height:27px!important}#stats{display:none}}
+
+html,body,#stage,#pending{background:#fff}#stage:before{display:none}#shade{opacity:.55}
