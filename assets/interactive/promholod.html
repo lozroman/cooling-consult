@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Разборная модель · ПРОМХОЛОД</title>
+<link rel="stylesheet" href="promholod.css">
+</head><body><header><div class="logo"><svg viewBox="0 0 40 44"><path fill="#0c3159" d="M20 0 39 11V33L20 44 1 33V11Z"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M20 7v30M7 14.5l26 15M7 29.5l26-15"/><path d="M15 10l5 4 5-4M7 20l6-2-1-6m-5 12 6 2-1 6" stroke="#52dbff"/><path d="M25 34l-5-4-5 4m18-10-6 2 1 6m5-12-6-2 1-6"/></g></svg><span class="logotext">ПРОМ<b>ХОЛОД</b></span></div>
+<span id="summary"></span><div class="fill"></div>
+<button id="help" class="ic" title="Как управлять" data-i="help"></button>
+<button hidden id="fullscreen" class="btn" title="Полноэкранный режим" data-i="full"><span class="hidetext">На весь экран</span></button>
+<button id="toggle" aria-controls="side" class="btn" title="Состав модели" data-i="tree"><span class="hidetext">Состав модели</span></button></header>
+<main><div id="stage"><div id="shade"></div><div id="scene" role="img" aria-label="Интерактивная 3D-модель"></div>
+<div id="titlebar"><div><h1 id="title">ПРОМХОЛОД</h1><p id="sub"></p></div><button id="reset" class="btn" data-i="reset" title="Вернуть исходное состояние"><span>Сбросить</span></button></div>
+<div id="nav" class="float">
+<button id="viewsBtn" class="ic" title="Стандартные виды" data-i="cube"></button>
+<button id="fit" class="ic" title="Вписать в окно" data-i="fit"></button><hr>
+<button id="plus" class="ic" title="Приблизить" data-i="plus"></button><button id="minus" class="ic" title="Отдалить" data-i="minus"></button><hr>
+<button id="spin" class="ic" title="Автовращение" data-i="spin"></button>
+</div><div id="views" class="float" hidden></div>
+<div id="bottom">
+<div id="isobar" class="row float" hidden><span>Изоляция</span><button id="uniso">Показать всё</button></div>
+<div id="selectbar" class="float" hidden><div id="seltext"><small></small><b></b></div><div class="row" id="actions">
+<button class="ic" id="up" title="Выбрать узел" data-i="tree"></button>
+<button class="ic" id="zoom" title="Приблизить выбранное" data-i="focus"></button>
+<button class="ic" id="only" title="Показать отдельно" data-i="solo"></button>
+<button class="ic" id="hide" title="Скрыть" data-i="eyeoff"></button>
+<button class="ic" id="ghost" title="Прозрачность" data-i="ghost"></button>
+<button class="ic" id="move" title="Перетащить выбранное в плоскости экрана" data-i="move"></button>
+<button class="ic" id="homepart" title="Убрать ручное смещение" data-i="reset"></button>
+<button class="ic" id="clear" title="Снять выделение" data-i="close"></button></div></div>
+<div id="cuts" class="row float" hidden><button data-a="0">X</button><button data-a="1">Y</button><button data-a="2">Z</button><input id="cutrange" type="range" min="0" max="100" value="50" aria-label="Глубина разреза"><button id="flip" data-i="swap" title="Сменить сторону"></button><button id="cutclose" title="Закрыть разрез" data-i="close"></button></div>
+<div id="tools" class="float"><button id="explode" class="btn blue" data-i="layers"><span>Разобрать</span></button>
+<input id="slider" type="range" min="0" max="120" value="0" aria-label="Степень разборки" title="Сборка, узлы, детали"><b id="percent" class="mono">0%</b><div class="sep"></div>
+<button id="inside" class="btn" title="Показать внутреннее устройство" data-i="inside"><span>Внутри</span></button><button class="btn" id="section" title="Разрез по плоскости" data-i="cut"><span>Разрез</span></button></div>
+</div><div id="pending" role="status">Открываем модель…</div>
+</div><div id="mask"></div>
+<aside id="side" hidden><div class="ahead"><div class="row"><h2>Состав модели</h2><button id="closepanel" data-i="close" title="Свернуть" class="ic"></button></div><div id="stats"></div>
+<label class="search"><i data-i="search"></i><input id="query" type="search" aria-label="Найти узел или деталь" placeholder="Найти узел или деталь" autocomplete="off"></label></div>
+<div id="tree"></div>
+<div class="foot"><button id="restore" class="btn" data-i="eye">Показать всё</button><p>Выберите узел в списке или деталь на модели. Стрелка раскрывает состав узла.</p></div></aside>
+</main>
+<dialog id="helpbox"><div class="row"><h2>Управление моделью</h2><button class="ic x" data-i="close" title="Закрыть"></button></div><article>
+<p><b>Обзор.</b> Вращайте модель пальцем или левой кнопкой мыши. Масштаб меняется двумя пальцами или колесом. Для сдвига используйте два пальца или правую кнопку.</p>
+<p><b>Разборка.</b> «Разобрать» раздвигает узлы. «Детали» разносит элементы внутри узлов. Для промежуточного положения используйте ползунок. «Внутри» снимает кожухи и открывает механизмы. В режиме «Разрез» выберите ось и перемещайте плоскость.</p>
+<p><b>Выбор.</b> Нажмите на деталь или название в списке. Двойной щелчок приближает. Значок глаза меняет видимость, куб показывает выбранное отдельно, полузакрашенный круг включает прозрачность.</p>
+<p><b>Перенос.</b> Выберите объект, нажмите на значок с четырьмя стрелками и потяните в окне модели. Повторное нажатие возвращает вращение. «Сбросить» возвращает исходную сборку.</p>
+<p><b>Клавиши.</b> F — приблизить, H — скрыть, T — прозрачность, I — изолировать, Esc — снять выделение, R — сбросить.</p>
+<p class="micro">ПРОМХОЛОД · Типовые конструкции для изучения устройства. Размеры, обозначения серий и показания приборов условные. Разборка иллюстративная.</p></article></dialog>
+<script src="../vendor/three-r160.min.js"></script>
+<script src="../vendor/fflate-0.8.2.js"></script>
+<script src="promholod.js"></script>
+</body></html>
