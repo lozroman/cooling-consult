@@ -321,7 +321,9 @@ footer .foot{padding:42px 0;grid-template-columns:repeat(2,minmax(0,1fr));column
 .blue .tools-quick svg{color:var(--blue)}.blue .formwrap{border-color:#dbe4ef}
 .case-card .thumb,.case-card .thumb img,.frame img{aspect-ratio:1.5848;background:white;mix-blend-mode:normal;object-fit:contain}
 .case-card .thumb{padding:0;box-shadow:0 6px 16px #16386108}
-.case-card .thumb img{object-fit:fill;transform:none!important}
+/* Project covers fill the card. Only the turbogenerator slide has a printed binding (17 of 2000 px). */
+.case-card .thumb img{clip-path:none;object-fit:fill;transform:none!important}
+.case-card .thumb img[data-asset="case30"]{transform:scale(1.011)!important;transform-origin:right center}
 .case-card:hover .thumb{border-color:#81a9e3}
 .frame img{width:100%;height:auto}.photo-large img,.light img{background:#fff;object-fit:contain}
 .photo-large:has(img[data-asset^=case]){max-width:min(100%,108vh);margin:auto}
