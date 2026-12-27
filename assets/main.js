@@ -14,6 +14,11 @@ P.push({"url":"https://www.cooling-consalt.ru/engineering/training/btp/","title"
 I['model-btp']=(document.body.dataset.prefix||'')+'assets/img/model-btp.webp';
 // Each collection entry has its own public page, cover and geometry.
 const trainingParts=[
+  {"model61":"ball-valve","title":"Шаровой кран DN 50","group":"Арматура и фильтры","viewer":"valves","intro":"Поверните рукоятку на 90° и посмотрите в разрезе, как отверстие в шаре совмещается с проходом трубы.","search":"запорная арматура кран шаровой запорный фланцевый полный проход шар седла рукоятка dn50 ду50","related":[12,7,14]},
+  {"model61":"wedge-gate-valve","title":"Клиновая задвижка DN 100","group":"Арматура и фильтры","viewer":"valves","intro":"Вращайте маховик и следите за подъёмом шпинделя. В разрезе видно, как клин выходит из седел и открывает проход.","search":"запорная арматура клиновая задвижка маховик выдвижной шпиндель клин фланцевая dn100 ду100","related":[12,7,14]},
+  {"model61":"butterfly-valve","title":"Дисковый поворотный затвор DN 150","group":"Арматура и фильтры","viewer":"valves","intro":"Выберите вид вдоль потока и поверните диск на 90°. В разрезе можно рассмотреть прилегание диска к манжете.","search":"запорная арматура затвор дисковый поворотный межфланцевый диск манжета рычаг dn150 ду150","related":[12,7,14]},
+  {"model61":"globe-valve","title":"Запорный клапан DN 65","group":"Арматура и фильтры","viewer":"valves","intro":"Откройте корпус в разрезе и проследите, как при вращении маховика тарелка поднимается над кольцевым седлом.","search":"запорная арматура клапан вентиль запорный фланцевый проходной тарелка седло шпиндель dn65 ду65","related":[12,7,14]},
+  {"model61":"knife-gate-valve","title":"Шиберная задвижка DN 150","group":"Арматура и фильтры","viewer":"valves","intro":"Включите прозрачность корпуса и откройте задвижку. Видно, как винт перемещает поперечину и поднимает плоский нож.","search":"запорная арматура шиберная ножевая задвижка нож винт маховик шибер dn150 ду150","related":[12,7,14]},
   {"model61":"open-direct-tower","title":"Открытая градирня с прямым приводом","group":"Градирни","intro":"В упрощённой модели видны основные узлы градирни. Снимите корпус и проследите путь воды от распределительных труб через ороситель до поддона.","search":"ПРОМХОЛОД градирни В упрощённой модели видны основные узлы градирни. Снимите корпус и проследите путь воды от распределительных труб через ороситель до поддона.","related":[9,48,14]},
   {"model61":"closed-axial-tower","title":"Закрытая градирня с осевым вентилятором","group":"Градирни","intro":"Снимите панели и рассмотрите трубный пучок. Выделите насос орошения, форсунки и каплеуловитель, чтобы увидеть путь воды от поддона и обратно.","search":"ПРОМХОЛОД градирни Снимите панели и рассмотрите трубный пучок. Выделите насос орошения, форсунки и каплеуловитель, чтобы увидеть путь воды от поддона и обратно.","related":[9,48,14]},
   {"model61":"hybrid-axial-tower","title":"Гибридная градирня","group":"Градирни","intro":"Сравните сухую секцию с оребрёнными трубами и орошаемый теплообменник. Выделите насос и распределитель воды над нижней секцией.","search":"ПРОМХОЛОД градирни Сравните сухую секцию с оребрёнными трубами и орошаемый теплообменник. Выделите насос и распределитель воды над нижней секцией.","related":[9,48,14]},
@@ -52,8 +57,14 @@ const trainingIds=trainingParts.map(item=>{
  return P.push({...item,url:P[0].url+'engineering/training/'+slug+'/',b:[['P',item.intro]]})-1;
 });
 const trainingSlugs=new Set(trainingParts.map(item=>item.model61));
+const valveSlugs=new Set(trainingParts.filter(item=>item.viewer==='valves').map(item=>item.model61));
 for(const key of ['model-g-60','model-g-100'])if(I[key])I[key]+='?v=20261227.2';
-const art=P[4].articles,services=P[2].groups61.flatMap(g=>g[3]),equipment=[9,10,6,7,11,8],models=[...trainingIds,btpId,74,110,75,263,264,76,77,78,79,80,81,82,265,83,109],refs=range(100,107);
+const modelGroups6={[btpId]:'Тепловые пункты',265:'Чиллеры',74:'Насосы',80:'Драйкулеры',82:'Чиллеры',83:'Компрессоры',109:'Компрессоры',110:'Насосы',75:'Градирни',263:'Градирни',264:'Градирни',76:'Градирни',77:'Градирни',78:'Градирни',79:'Градирни',81:'Градирни'};
+const modelGroup6=i=>modelGroups6[i]||P[i].group||'Другие модели';
+// Apply the same stable priority to the catalog, filters, and previous/next links.
+const modelPriority6=new Map([['Градирни',0],['Чиллеры',1]]);
+const modelRank6=i=>modelPriority6.get(modelGroup6(i))??2;
+const art=P[4].articles,services=P[2].groups61.flatMap(g=>g[3]),equipment=[9,10,6,7,11,8],models=[...trainingIds,btpId,74,110,75,263,264,76,77,78,79,80,81,82,265,83,109].sort((a,b)=>modelRank6(a)-modelRank6(b)),refs=range(100,107);
 const tasks=[14,12,17,15,16,13,18,19],calcs=P[14].calcs, cases=P[3].projects;
 const names={0:'Главная',2:'Инженерные услуги',3:'Кейсы',4:'Новости и статьи',5:'Оборудование',6:'Теплообменники',7:'Насосы',8:'Запасные части',9:'Градирни',10:'Чиллеры',11:'Ёмкости',12:'Типовые схемы',13:'Конструктор схем',14:'Калькуляторы',15:'Справочники',16:'Проектирование блоков оборотного водоснабжения',17:'Разборные 3D-модели',18:'Конструктор ТЗ',19:'Шаблоны документов',20:'Контакты',34:'Инженерный центр',48:'Типы градирен',73:'Выбор способа охлаждения',84:'Подбор теплообменника',98:'Температура мокрого термометра',99:'Испарение, продувка и подпитка'};
 function name(i){return names[i]||P[i]?.title||''}
@@ -494,12 +505,11 @@ const towerTypes=[
 
 
 const modelPhoto6=i=>P[i]?.model61?'model-'+P[i].model61:'train'+(i-74);
-const modelGroups6={[btpId]:'Тепловые пункты',265:'Чиллеры',74:'Насосы',80:'Драйкулеры',82:'Чиллеры',83:'Компрессоры',109:'Компрессоры',110:'Насосы'};
 function modelList(){
  const heading='Разборные 3D-модели для обучения';
  return `<div class="wrap flow m6-index">${crumb(heading,[34])}<div class="m6-lead"><h1>${heading}</h1><p>${safe(P[17].lead61)}</p></div>
  ${filters('Все модели',['Комплексные модели','Градирни','Чиллеры','Насосы','Драйкулеры','Компрессоры','Тепловые пункты','Холодильные установки','Арматура и фильтры','Ёмкости','Электродвигатели'])}
- <div class="m6-grid">${join(models,i=>`<a class="model m6-tile" ${filterAttr(modelGroups6[i]||P[i].group||'Градирни',name(i))} href="${path(i)}">
+ <div class="m6-grid">${join(models,i=>`<a class="model m6-tile" ${filterAttr(modelGroup6(i),name(i))} href="${path(i)}">
  <div class="m6-thumb">${imgs(modelPhoto6(i),name(i),trainingIds.includes(i)?'ph-cover':'')}</div><div class="m6-caption"><div>${P[i].group==='Комплексные модели'?'<span class="m6-complex">Комплексные модели</span>':''}<h3>${safe(name(i))}</h3><p class="train61">${safe(P[i].intro)}</p></div>${ic('right')}</div></a>`)}</div></div>`
 }
 function modelToolbar6(i){
@@ -887,6 +897,14 @@ function setExpanded(root,on){
  $('span',b).textContent=on?'Свернуть':'На весь экран';b.setAttribute('aria-label',$('span',b).textContent);document.body.classList.toggle('cc-lock',on);
  if(!on)b.focus({preventScroll:true})
 }
+function viewerHasOverlay(doc,id){
+ if(doc.fullscreenElement||doc.querySelector('dialog[open]'))return true;
+ if(valveSlugs.has(id)){
+  return doc.querySelector('#detailPill:not([hidden]),#properties:not([hidden]),#presets:not([hidden])')
+       || (doc.defaultView.innerWidth<=970 && doc.querySelector('#panel:not([hidden])'));
+ }
+ return trainingSlugs.has(id) && doc.querySelector('#selectbar:not([hidden]),#isobar:not([hidden]),#cuts:not([hidden]),#views:not([hidden]),body.drawer-open');
+}
 async function setNative(root,id){
  leaveNative();
  if(root.classList.contains('cc-max'))document.body.classList.add('cc-lock');
@@ -918,6 +936,7 @@ async function setNative(root,id){
   if(currentMode()){
     src=(document.body.dataset.prefix||'')+'assets/interactive/'+
       (catalog?'catalog.html?model='+encodeURIComponent(id):
+       valveSlugs.has(id)?'valves.html?model='+encodeURIComponent(id):
        trainingSlugs.has(id)?'promholod.html?model='+encodeURIComponent(id)+'&v=20261227.2':id+'.html'+(id==='g-60'||id==='g-100'?'?v=20261227.2':''))
   }else{
     const pack=await waitForFile6(id);
@@ -934,7 +953,7 @@ if(!pack)throw Error('missing data');
   frame.onload=()=>{
    if(id==='vertical-pump'||id==='screw-compressor'||id==='btp'||trainingSlugs.has(id)){
     const doc=frame.contentDocument;
-    if(doc)doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('cc-max')&&(!trainingSlugs.has(id)||!doc.querySelector('#selectbar:not([hidden]),#isobar:not([hidden]),#cuts:not([hidden]),#views:not([hidden]),body.drawer-open'))&&!doc.querySelector('dialog[open]')&&!doc.fullscreenElement)setExpanded(root,false)},true)
+    if(doc)doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('cc-max')&&!viewerHasOverlay(doc,id))setExpanded(root,false)},true)
    }
    requestAnimationFrame(()=>requestAnimationFrame(visible))};frame.src=src;
  }catch(e){
@@ -5218,7 +5237,7 @@ function relink(root=document){
  $$('a[href^="#/"]',root).forEach(a=>{let key=normalizeLink(a.getAttribute('href'));a.dataset.key=key;a.setAttribute('href',native?prefix+asFile(key):key)})
 }
 const ccBookmarks={"#/tipy-gradiren":{"estestvennaya-tyaga":"tipy-gradiren/estestvennaya-tyaga.html","draykuler":"tipy-gradiren/draykuler.html","ezhektsionnaya":"tipy-gradiren/ezhektsionnaya.html","zakrytaya":"tipy-gradiren/zakrytaya.html","avo":"tipy-gradiren/avo.html","protivotochnaya":"tipy-gradiren/protivotochnaya.html","modulnaya-otkrytaya":"tipy-gradiren/modulnaya-otkrytaya.html","bashennaya-zhelezobetonnaya":"tipy-gradiren/bashennaya-zhelezobetonnaya.html","orositelnaya":"tipy-gradiren/orositelnaya.html","sukhaya":"tipy-gradiren/sukhaya.html","perekrestnotochnaya":"tipy-gradiren/perekrestnotochnaya.html","gibridnaya":"tipy-gradiren/gibridnaya.html","stroitelnaya":"tipy-gradiren/stroitelnaya.html","bashennaya-karkasnaya":"tipy-gradiren/bashennaya-karkasnaya.html","otkrytaya":"tipy-gradiren/otkrytaya.html","ventilyatornaya":"tipy-gradiren/ventilyatornaya.html","isparitelnaya":"tipy-gradiren/isparitelnaya.html","bashennaya":"tipy-gradiren/bashennaya-zhelezobetonnaya.html","karkasnaya":"tipy-gradiren/bashennaya-karkasnaya.html","modulnaya":"tipy-gradiren/modulnaya-otkrytaya.html","poperechnotochnaya":"tipy-gradiren/perekrestnotochnaya.html"},"#/proekty":{"kondensat":"proekty/kondensat.html","frikuling":"proekty/frikuling.html","obvyazka-chillera":"proekty/obvyazka-chillera.html","turbogenerator-stavropol":"proekty/turbogenerator-stavropol.html","rezervirovanie":"proekty/rezervirovanie.html","komponovka-voronezh":"proekty/komponovka-voronezh.html","podmes":"proekty/podmes.html","kompressory-orenburg":"proekty/kompressory-orenburg.html","prokat":"proekty/prokat.html","vakuumnaya-pech":"proekty/vakuumnaya-pech.html","chiller-nn":"proekty/obvyazka-chillera.html","kompanovka-voronezh":"proekty/komponovka-voronezh.html"},"#/kalkulyatory":{"perevod-moshchnosti":"kalkulyatory/perevod-moshchnosti.html","smeshenie-vody":"kalkulyatory/smeshenie-vody.html","rashod-teplonositelya":"kalkulyatory/rashod-teplonositelya.html","mokryy-termometr":"kalkulyatory/mokryy-termometr.html","zapravka-s-trassoy":"kalkulyatory/zapravka-s-trassoy.html","skorost-v-trube":"kalkulyatory/skorost-v-trube.html","bufer-chillera":"kalkulyatory/bufer-chillera.html","temperatura-vody-na-vhode-v-kondensator":"kalkulyatory/temperatura-vody-na-vhode-v-kondensator.html","toki-elektrodvigatelya":"kalkulyatory/toki-elektrodvigatelya.html","chiller-i-kondensator":"kalkulyatory/chiller-i-kondensator.html","zatraty-na-resursy":"kalkulyatory/zatraty-na-resursy.html","diametr-truby":"kalkulyatory/diametr-truby.html","moshchnost-chillera-po-temperature-vozduha":"kalkulyatory/moshchnost-chillera-po-temperature-vozduha.html","sravnenie-chillerov":"kalkulyatory/sravnenie-chillerov.html","doliv-glikolya":"kalkulyatory/doliv-glikolya.html","okupaemost-chillera-s-gradirney":"kalkulyatory/okupaemost-chillera-s-gradirney.html","okupaemost-gradirni":"kalkulyatory/okupaemost-gradirni.html","izolyatsiya-ot-kondensata":"kalkulyatory/izolyatsiya-ot-kondensata.html","pereliv-baka-gradirni":"kalkulyatory/pereliv-baka-gradirni.html","vremya-nagreva":"kalkulyatory/vremya-nagreva.html","raschet-linii-podmesa":"kalkulyatory/raschet-linii-podmesa.html","potreblenie-elektroenergii-kompressora":"kalkulyatory/potreblenie-elektroenergii-kompressora.html","poteri-davleniya":"kalkulyatory/poteri-davleniya.html","napor-i-moshchnost-nasosa":"kalkulyatory/napor-i-moshchnost-nasosa.html","rasshiritelnyy-bak":"kalkulyatory/rasshiritelnyy-bak.html","teplovaya-moshchnost":"kalkulyatory/teplovaya-moshchnost.html","podpitka-gradirni":"kalkulyatory/podpitka-gradirni.html","kavitatsionnyy-zapas-npsh":"kalkulyatory/kavitatsionnyy-zapas-npsh.html","chasy-frikulinga":"kalkulyatory/chasy-frikulinga.html","zapravka-monobloka":"kalkulyatory/zapravka-monobloka.html"},"#/spravochniki":{"gidravlika":"spravochniki/gidravlika.html","teplonositeli":"spravochniki/teplonositeli.html","truby":"spravochniki/truby.html","klimat":"spravochniki/klimat.html","voda":"spravochniki/voda.html","vodopodgotovka":"spravochniki/vodopodgotovka.html","oborudovanie":"spravochniki/oborudovanie.html","fizicheskie-velichiny":"spravochniki/fizicheskie-velichiny.html"},"#/inzhenernyy-tsentr":{"skhemy":"tipovye-skhemy.html","raschety":"kalkulyatory.html","proektirovanie":"engineering/design/index.html","obuchenie":"engineering/training/index.html"}};
-const ccCategories={"#/engineering/training":{"complex":"Комплексные модели","towers":"Градирни","tanks":"Ёмкости","motors":"Электродвигатели"},"#/tipovye-skhemy":{"chillery":"Чиллер","gradirni":"Градирня","drycooler":"Драйкулер"},"#/novosti":{"gradirni-25":"Градирни","chillery-25":"Чиллеры и охладители","teplo-25":"Теплообменники","otrasli-25":"Отраслевые решения","proekt-25":"Проектирование и аудит","chillery":"Как выбрать чиллер?","gradirni":"Выбор и размещение градирен","zapasnye-chasti":"Запасные части"}};
+const ccCategories={"#/engineering/training":{"complex":"Комплексные модели","towers":"Градирни","chillers":"Чиллеры","valves":"Арматура и фильтры","tanks":"Ёмкости","motors":"Электродвигатели"},"#/tipovye-skhemy":{"chillery":"Чиллер","gradirni":"Градирня","drycooler":"Драйкулер"},"#/novosti":{"gradirni-25":"Градирни","chillery-25":"Чиллеры и охладители","teplo-25":"Теплообменники","otrasli-25":"Отраслевые решения","proekt-25":"Проектирование и аудит","chillery":"Как выбрать чиллер?","gradirni":"Выбор и размещение градирен","zapasnye-chasti":"Запасные части"}};
 function oldBookmark(){
  const route=document.body.dataset.route,id=location.hash.slice(1);
  if(!id||!route)return false;

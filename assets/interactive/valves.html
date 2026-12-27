@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Запорная арматура · ПРОМХОЛОД</title>
+<link rel="stylesheet" href="valves.css">
+</head><body>
+<header><div class="logo"><svg viewBox="0 0 40 44"><path fill="#0c3159" d="M20 0 39 11V33L20 44 1 33V11Z"/><g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M20 7v30M7 14.5l26 15M7 29.5l26-15"/><path d="M15 10l5 4 5-4M7 20l6-2-1-6m-5 12 6 2-1 6" stroke="#52dbff"/><path d="M25 34l-5-4-5 4m18-10-6 2 1 6m5-12-6-2 1-6"/></g></svg><span class="logotext">ПРОМ<b>ХОЛОД</b></span></div><span class="divider"></span><span class="cap">Запорная арматура</span><span class="grow"></span>
+<button id="help" class="iconbtn" data-icon="help" title="Управление и горячие клавиши"></button>
+<button id="full" class="iconbtn" data-icon="full" title="Во весь экран"></button>
+<button id="list" class="std" data-icon="tree" title="Состав модели"><span>Детали</span></button></header>
+<main><div id="stage">
+<div id="canvas"></div>
+<div id="titleBar"><div class="namewrap"><h1 id="name"></h1><small><span id="dn"></span><span id="kind"></span></small></div><button id="reset" data-icon="undo" class="std" title="Сбросить все настройки"><span class="shrink">Сброс</span></button></div>
+<div id="tools" class="float">
+<button data-icon="cube" id="views" class="iconbtn" title="Выбрать ракурс"></button>
+<div id="presets" class="float" hidden><button data-view="iso">Общий вид</button><button data-view="front">Спереди</button><button data-view="bore">Вдоль потока</button><button data-view="rear">Сзади</button><button data-view="top">Сверху</button><button data-view="inside">Крупно · затвор</button></div>
+<button data-icon="fit" id="fit" class="iconbtn" title="Вписать модель · F"></button><hr>
+<button data-icon="plus" id="zoomIn" class="iconbtn" title="Приблизить"></button><button data-icon="minus" id="zoomOut" class="iconbtn" title="Отдалить"></button><hr>
+<button data-icon="rotate" id="spin" class="iconbtn" title="Автовращение модели"></button>
+<button data-icon="camera" id="snap" class="iconbtn" title="Сохранить вид в PNG"></button></div>
+<div id="viewbar"><div id="formats" class="float">
+<button id="solid" data-icon="cube">Сборка</button><button id="slice" data-icon="slice">Разрез</button><button id="ghost" data-icon="half">Прозрачность</button><button id="explode" data-icon="explode">Разборка</button></div>
+<div id="settings" class="float" hidden>
+<div id="cutOptions" class="row"><div class="seg"><button id="bodyCut">Корпус</button><button id="allCut">Всё</button></div><div class="seg"><button data-axis="0">X</button><button data-axis="1">Y</button><button data-axis="2">Z</button></div><button class="iconbtn" data-icon="flip" id="flip" title="Развернуть сечение"></button></div>
+<div class="row small"><span id="vlabel"></span><input id="amount" type="range" min="0" max="100" step="0.1" aria-label="Глубина разреза или эффект"><b class="num" id="vout"></b><button id="vreset" class="iconbtn" data-icon="undo" title="Вернуть исходное значение"></button></div></div></div>
+<div id="detailPill" class="float" hidden><span id="selInfo"></span><button id="quickHide" class="iconbtn" data-icon="noeye" title="Скрыть деталь"></button><button id="quickDim" class="iconbtn" data-icon="half" title="Прозрачная деталь"></button><button id="quickSolo" class="iconbtn" data-icon="isolate" title="Только эта деталь"></button><button id="unpick" class="iconbtn" data-icon="x" title="Снять выделение"></button></div>
+<div id="message" hidden></div>
+<div class="float" id="dock">
+<div class="one"><span id="status">Закрыто</span><b id="percent" class="num">0 %</b><span id="measure" class="num"></span><span class="grow"></span>
+<button id="cycle" data-icon="repeat" title="Повторять цикл открытия и закрытия">Цикл</button>
+<button id="speed" class="num" title="Скорость движения">1×</button></div>
+<div class="row two"><button id="go" title="Запустить или остановить · Пробел" data-icon="play"></button>
+<button id="closeBtn" title="Закрыть арматуру">Закрыть</button><input id="slide" type="range" min="0" max="1000" value="0" aria-label="Положение арматуры"><button id="openBtn" title="Открыть арматуру">Открыть</button></div>
+</div>
+<div id="wait" role="status"><div><img id="loadingView" alt=""><span id="loadingText">Загружаем модель…</span><b id="progress"></b><button id="retry" hidden>Повторить загрузку</button></div></div></div>
+<aside id="panel" hidden><div id="paneltop"><div class="row pheadline">Состав модели<span class="counter" id="count"></span><span class="grow"></span><button class="iconbtn" data-icon="x" id="collapse" title="Закрыть список"></button></div>
+<p id="about"></p><label id="lookup"><span data-icon="search"></span><input type="search" id="search" placeholder="Найти деталь" autocomplete="off"></label></div>
+<div id="tree"></div>
+<div id="actionbar"><button id="all" data-icon="eye">Показать всё</button><button id="clear" data-icon="layers">Убрать эффекты</button></div>
+<div id="properties" hidden><div class="row"><div id="pname" class="grow"></div><button id="deselect" data-icon="x" class="iconbtn" title="Снять выделение"></button></div><div id="pinfo" class="muted"></div>
+<div class="row propaction"><button id="hide" data-icon="noeye">Скрыть</button><button id="solo" data-icon="isolate">Отдельно</button><button id="focus" class="iconbtn" data-icon="fit" title="Приблизить деталь"></button></div>
+<div class="row">Прозрачность<input type="range" min="0" max="96" step="1" value="0" id="alpha" aria-label="Прозрачность выбранной детали"><b id="pc" class="num"></b></div></div></aside>
+</main>
+<dialog id="guide"><div class="row"><h2 class="grow">Управление моделью</h2><button class="iconbtn" id="closeHelp" data-icon="x" title="Закрыть"></button></div>
+<p><b>Мышь</b> — вращайте левой кнопкой, сдвигайте правой, меняйте масштаб колесом. На сенсорном экране вращайте одним пальцем, масштабируйте и сдвигайте двумя.</p>
+<p><b>Детали</b> — щёлкните по элементу модели или названию в списке. Двойной щелчок приближает выбранное. У каждого узла и детали есть видимость и прозрачность.</p>
+<p><b>Разрез</b> — выберите корпус или все детали, ось и смещение плоскости. Кнопка со стрелками открывает противоположную сторону.</p>
+<p><b>Пробел</b> — пуск или пауза. <b>F</b> — вписать, <b>C</b> — разрез, <b>H</b> — скрыть, <b>Esc</b> — снять выделение. Шкала показывает долю механического хода.</p>
+<p class="muted small">Учебная модель. Размеры, кинематика вспомогательных деталей, зазоры и резьбы условны.</p></dialog>
+<script src="../vendor/three-r160.min.js"></script>
+<script src="../vendor/fflate-0.8.2.js"></script>
+<script src="promholod-canvas.js"></script>
+<script src="valves.js"></script>
+</body></html>
