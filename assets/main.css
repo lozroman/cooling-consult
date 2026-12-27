@@ -2391,6 +2391,9 @@ dialog.cc-full-film video{display:block;width:100%;height:auto;max-height:calc(9
 .svc-line{margin-top:clamp(34px,4vw,84px);padding-top:clamp(30px,3vw,64px);border-top:1px solid var(--line);align-items:start}
 .svc-line>div:first-child{position:sticky;top:calc(var(--top) + 32px)}
 .svc-line .sub{font-size:clamp(18px,1.35vw,26px);margin-top:20px;max-width:28em}
+.svc-line .svc-photo{display:block;width:100%;height:auto;aspect-ratio:20/11;object-fit:cover;border-radius:var(--round);margin-top:clamp(18px,1.9vw,34px);background:var(--ice)}
+@media(min-width:901px) and (max-width:1100px){.svc61 .svc-line{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+@media(max-width:900px),(max-height:650px),(min-aspect-ratio:12/5){.svc-line>div:first-child{position:static}}
 .svc-line h2,.s61-body h2{font-size:clamp(28px,2.7vw,52px)}
 .svc-line .rowlink{font-size:clamp(17px,1.37vw,27px);line-height:1.27;padding-block:19px}
 .svc-line .rowlink:first-child{border-top:none;padding-top:4px}

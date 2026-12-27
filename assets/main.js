@@ -1128,9 +1128,14 @@ const serviceImages61={obsledovanie:'team',teo:'cover0','soprovozhdenie-proekta'
 function timings61(){
  return `<div class="wrap performance61">${join(P[0].stats,([num,desc,more])=>`<div><strong>${safe(num)}</strong><span>${safe(desc)}</span><small>${safe(more.replace(':',''))}</small></div>`)}</div>`;
 }
+const serviceCovers61={
+  predpriyatiyam:imgs('cover-a2','Инженер проверяет параметры насосной станции на предприятии','svc-photo'),
+  proektirovshchikam:imgs('cover6','Проектировщик проверяет чертёж системы охлаждения с чиллерами','svc-photo'),
+  proizvoditelyam:imgs('cover-a3','Воздушный чиллер на платформе грузовика перед отправкой заказчику','svc-photo')
+};
 function serviceList(){
  return mainhtml(pagetop(name(2),'В каждой карточке указано, что входит в работу и какие документы вы получите.',[],'Услуги')+findField('Поиск по услугам')+filters('Все услуги',ccGroups.map(g=>g[0]))+
- `<div class="svc61">${join(ccGroups,([cat,_,desc,list,slug])=>`<section class="split svc-line" id="${slug}"><div><h2>${safe(cat)}</h2><p class="sub">${safe(desc)}</p></div><div class="lines">${join(list,i=>`<a class="rowlink" ${filterAttr(cat,[name(i),P[i].short,P[i].intro,...P[i].tasks.flat(2)].join(' '))} href="${path(i)}"><strong>${safe(P[i].short)}</strong>${ic('right')}</a>`)}</div></section>`)}</div>`+none)
+ `<div class="svc61">${join(ccGroups,([cat,_,desc,list,slug])=>`<section class="split svc-line" id="${slug}"><div><h2>${safe(cat)}</h2><p class="sub">${safe(desc)}</p>${serviceCovers61[slug]||''}</div><div class="lines">${join(list,i=>`<a class="rowlink" ${filterAttr(cat,[name(i),P[i].short,P[i].intro,...P[i].tasks.flat(2)].join(' '))} href="${path(i)}"><strong>${safe(P[i].short)}</strong>${ic('right')}</a>`)}</div></section>`)}</div>`+none)
 }
 function servicePage61(i){
  let x=P[i],g=ccGroups.find(v=>v[3].includes(i)),img=serviceImages61[path(i).slice(9)]||'draft';
