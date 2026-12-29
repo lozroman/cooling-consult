@@ -1067,14 +1067,25 @@ function searchResults(q){
 function search(){
  closeMenus();dialog('Поиск по сайту',`<div class="dialog-body">${findField('Услуги, статьи, оборудование или расчёты','global')}<div class="results" aria-live="polite"></div></div>`);searchResults('');$('[data-input=global]').focus()
 }
+// Project sheets keep their original asset keys even when slides are inserted.
+function caseAsset(j,n){return cases[j].assets?.[n] || 'case'+j+n}
+function stepFrame(step){
+ const gallery=$('.gallery');
+ if(!gallery)return;
+ const count=cases[+gallery.dataset.case].pics.length;
+ setFrame((+$('.frame.is',gallery).dataset.frame+step+count)%count)
+}
 let lightInfo;
 function light(k,title){
- let pics=k.startsWith('case'),j=+k[4],n=+k[5];lightInfo={pics,j,n};
- dialog(title,`<div class="light">${imgs(k,title)}</div><div class="light-footer">${pics?action('backpic','Предыдущее изображение','left'):''}<span>${pics?n+1+' / 5 &nbsp; · &nbsp; ':''}Нажмите на изображение для изменения масштаба</span>${pics?action('nextpic','Следующее изображение','right'):''}</div>`,true)
+ const j=k.startsWith('case')?+k[4]:-1;
+ const n=cases[j]?.pics.findIndex((_,i)=>caseAsset(j,i)===k)??-1;
+ const pics=n>=0;
+ lightInfo={pics,j,n};
+ dialog(title,`<div class="light">${imgs(k,title)}</div><div class="light-footer">${pics?action('backpic','Предыдущее изображение','left'):''}<span>${pics?n+1+' / '+cases[j].pics.length+' &nbsp; · &nbsp; ':''}Нажмите на изображение для изменения масштаба</span>${pics?action('nextpic','Следующее изображение','right'):''}</div>`,true)
 }
-function turnPic(step){if(!lightInfo?.pics)return;let {j,n}=lightInfo;n=(n+step+5)%5;light('case'+j+n,cases[j].pics[n][0]);if($('.gallery'))setFrame(n)}
+function turnPic(step){if(!lightInfo?.pics)return;let {j,n}=lightInfo;const len=cases[j].pics.length;n=(n+step+len)%len;light(caseAsset(j,n),cases[j].pics[n][0]);if($('.gallery'))setFrame(n)}
 function setFrame(n){
- const g=$('.gallery');$('#active-photo').innerHTML=casePhoto(+g.dataset.case,n);paint($('#active-photo'));$$('.frame',g).forEach((el,k)=>el.classList.toggle('is',n===k));
+ const g=$('.gallery');$('#active-photo').innerHTML=casePhoto(+g.dataset.case,n);paint($('#active-photo'));$$('.frame',g).forEach((el,k)=>{el.classList.toggle('is',n===k);el.setAttribute('aria-pressed',String(n===k))});
 }
 function download(t,f){
  const el=document.createElement('a');let url=URL.createObjectURL(new Blob(['\uFEFF',t],{type:'text/plain;charset=utf-8'}));el.href=url;el.download=f+'.txt';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)
@@ -1142,11 +1153,11 @@ document.addEventListener('keydown',e=>{
  if(!['ArrowLeft','ArrowRight'].includes(e.key)||$('.cc-full-film[open]'))return;
  let n=e.key==='ArrowLeft'?-1:1;
  if($('.hero')&&$('.hero').getBoundingClientRect().bottom>200)changeSlide(slide+n);
- if($('.gallery'))setFrame((+$('.frame.is').dataset.frame+n+5)%5)
+ if($('.gallery'))stepFrame(n)
 });
 let sx,sy;
 document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(!e.target.closest('.hero,.gallery')||$('.cc-full-film[open]'))return;let dx=sx-e.changedTouches[0].clientX,dy=sy-e.changedTouches[0].clientY;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.65){let n=dx>0?1:-1;if($('.hero'))changeSlide(slide+n);else setFrame((+$('.frame.is').dataset.frame+n+5)%5)}},{passive:true});
+document.addEventListener('touchend',e=>{if(!e.target.closest('.hero,.gallery')||$('.cc-full-film[open]'))return;let dx=sx-e.changedTouches[0].clientX,dy=sy-e.changedTouches[0].clientY;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.65){let n=dx>0?1:-1;if($('.hero'))changeSlide(slide+n);else stepFrame(n)}},{passive:true});
 
 const serviceImages61={obsledovanie:'team',teo:'cover0','soprovozhdenie-proekta':'case50','ekspertnoe-zaklyuchenie':'cover-a1',kontseptsiya:'hero','proverka-rd':'cover6',tz:'gauge','ekspertiza-tkp':'draft','tendery-otbor':'cover-c1',pretenzii:'cover-b3',modernizatsiya:'case40',priemka:'plant',otr:'case20','razdel-hs':'case02',gidravlika:'gauge',balans:'cover-a4',skhemy:'case42',podbor:'cover-a2','oprosnye-listy':'cover-c2',komponovka:'case60',avtomatizatsiya:'case64','smezhnye-razdely':'case80',analogi:'cover-a3','nestandartnye-resheniya':'case70','inzhenernaya-podderzhka':'team','programmy-podbora':'cover-c4','uchastie-v-torgah':'cover-c5',tkp:'draft','3d':'case30',katalogi:'case51',tehdok:'case81','razreshitelnaya-dokumentatsiya':'cover-c0',sertifikatsiya:'cover-b5',tendery:'cover-c3',obuchenie:'model-abhm','tipovye-resheniya':'case52','konkurentnyy-analiz':'cover-b1'};
 function timings61(){
@@ -1189,19 +1200,19 @@ function read61(i){
 }
 function caseCard(j){
  const c=cases[j];
- return `<a class="case-card" ${filterAttr(c.meta[0],[c.tag,c.title,c.intro,...c.detail.flat(2),...c.pics.flat()].join(' '))} href="${path(3)}?case=${j}">${thumb('case'+j+0,c.title)}<span class="meta">${safe(c.meta.slice(1).join(' · '))}</span><h3>${safe(c.title)}</h3><p>${safe(c.intro)}</p></a>`
+ return `<a class="case-card" ${filterAttr(c.meta[0],[c.tag,c.title,c.intro,...c.detail.flat(2),...c.pics.flat()].join(' '))} href="${path(3)}?case=${j}">${thumb(caseAsset(j,0),c.title)}<span class="meta">${safe(c.meta.slice(1).join(' · '))}</span><h3>${safe(c.title)}</h3><p>${safe(c.intro)}</p></a>`
 }
 function portfolio(){
  return mainhtml(pagetop('Кейсы',P[3].lead61)+findField('Поиск по городу, услуге или оборудованию')+`<div class="grid two library-grid cases61">${join([4,5,6,7,8,9,0,1,2,3],caseCard)}</div>`+none+`<section>${head('Применение теплообменников',90,'Все примеры')}${linkList([108,111,112,113])}</section>`)
 }
 function casePhoto(j,n){
  const [a,b,val,lbl]=cases[j].pics[n];
- return photo(`case${j}${n}`,a)+`<div class="photo-words desc61"><div><h3>${safe(a)}</h3><p>${safe(b)}</p></div>${val?`<div class="p61-metric"><strong>${safe(val)}</strong><p>${safe(lbl)}</p></div>`:''}</div>`
+ return photo(caseAsset(j,n),a)+`<div class="photo-words desc61"><div><h3>${safe(a)}</h3><p>${safe(b)}</p></div>${val?`<div class="p61-metric"><strong>${safe(val)}</strong><p>${safe(lbl)}</p></div>`:''}</div>`
 }
 function project(j){
  const c=cases[j];
  return mainhtml(crumb(c.meta[1],[3])+`<div class="pagelead">${eyebrow(safe(c.tag))}<h1>${safe(c.title)}</h1><p class="sub">${safe(c.intro)}</p></div>
- <div class="gallery" data-case="${j}"><div id="active-photo" aria-live="polite">${casePhoto(j,0)}</div><div class="film">${join(c.pics,([a],n)=>`<button class="frame ${!n?'is':''}" data-frame="${n}" aria-label="${safe(a)}">${imgs(`case${j}${n}`,a)}</button>`)}</div></div>
+ <div class="gallery" data-case="${j}"><div id="active-photo" aria-live="polite">${casePhoto(j,0)}</div><div class="film">${join(c.pics,([a],n)=>`<button class="frame ${!n?'is':''}" data-frame="${n}" aria-pressed="${n===0}" aria-label="${safe(a)}">${imgs(caseAsset(j,n),a)}</button>`)}</div></div>
  ${c.note?`<p class="note61">${safe(c.note)}</p>`:''}<div class="story prose project61">${join(c.detail,([title,caption,paras])=>`<section>${eyebrow(safe(title))}<h2>${safe(caption)}</h2>${join(paras,t=>`<p>${safe(t)}</p>`)}</section>`)}</div>
  <div class="related">${head('По теме',3,'Все кейсы')}${linkList([c.related])}<div class="grid two">${caseCard(j===3?4:j===9?0:j+1)}${caseCard(j===2?4:j===3?5:j===8?0:j===9?1:j+2)}</div></div>`)
 }
